@@ -67,14 +67,7 @@ export default function YebangjeopjongPage() {
           external: true,
         },
       ]}
-      related={[
-        { title: "초등 입학·학년 계산기", href: "/tools/chodeung-iphak/" },
-        {
-          title: "2026-2027절기 어린이 인플루엔자 무료 예방접종 대상과 기간, 2회 접종 안내",
-          href: "/blog/2026-2027jeolgi-eorini-inpeulluenza-muryo-yebangjeopjong-daesang-gigan-2hoe-jeopjong-annae/",
-        },
-        { title: "툴 모음", href: "/tools/" },
-      ]}
+      toolId={tool.id}
       explanation={
         <>
           <p>

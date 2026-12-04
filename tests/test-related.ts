@@ -1,0 +1,114 @@
+import { HOME_TOOLS, getTool } from "../src/lib/tools";
+import {
+  RELATED_POST_MAX,
+  buildRelatedCatalog,
+  relatedItemsFor,
+  relatedPostsFor,
+  relatedToolsFor,
+} from "../src/lib/related";
+import { type Post } from "../src/lib/posts";
+import { getListedPosts, isListedPost } from "../src/lib/topic";
+
+let failed = 0;
+
+function eq(actual: unknown, expected: unknown, label: string) {
+  const left = JSON.stringify(actual);
+  const right = JSON.stringify(expected);
+  if (left !== right) {
+    failed += 1;
+    console.error(`FAIL ${label}\n  expected: ${right}\n  actual:   ${left}`);
+  } else {
+    console.log(`ok   ${label}`);
+  }
+}
+
+eq(
+  HOME_TOOLS.map((tool) => tool.id),
+  ["timetable", "kidgame", "chodeung-iphak", "yebangjeopjong", "fieldtrip"],
+  "홈 툴 순서는 시간표, 닌텐도, 입학, 예방접종, 체험학습이다",
+);
+
+const vaccination = getTool("yebangjeopjong")!;
+eq(
+  relatedToolsFor(vaccination).map((tool) => tool.id),
+  ["chodeung-iphak", "timetable"],
+  "예방접종 관련 툴은 입학과 시간표다",
+);
+
+const school = getTool("chodeung-iphak")!;
+eq(
+  relatedToolsFor(school).map((tool) => tool.id),
+  ["timetable", "yebangjeopjong"],
+  "입학 관련 툴은 시간표와 예방접종이다",
+);
+
+const listed = getListedPosts();
+const vaxPosts = relatedPostsFor(vaccination, listed);
+eq(vaxPosts.length, RELATED_POST_MAX, "예방접종 관련 글은 4편이다");
+eq(
+  vaxPosts[0].slug,
+  "2026-2027jeolgi-eorini-inpeulluenza-muryo-yebangjeopjong-daesang-gigan-2hoe-jeopjong-annae",
+  "예방접종 첫 글은 인플루엔자 접종 안내이다",
+);
+eq(
+  vaxPosts[1].slug,
+  "2027hagnyeondo-chodeunghakgyo-chwihak-tongjiseo-balgeup-sigi-yebisojip-iphak-yeongi-sincheong-bangbeop",
+  "예방접종 둘째 글은 취학통지서이다",
+);
+eq(
+  vaxPosts.slice(2).map((post) => post.slug),
+  [
+    "nintendo-switch-online-paemilli-peullaen",
+    "switch-bohoja-seoljeong",
+  ],
+  "모자란 자리는 최신 목록 글로 채운다",
+);
+
+const schoolPosts = relatedPostsFor(school, listed);
+eq(
+  schoolPosts.slice(0, 2).map((post) => post.slug),
+  [
+    "2027hagnyeondo-chodeunghakgyo-chwihak-tongjiseo-balgeup-sigi-yebisojip-iphak-yeongi-sincheong-bangbeop",
+    "chodeung-neulbom-hakgyo-sincheong-bangbeop-daesang-unyeong-sigan-biyong-banghak-jung-iyong",
+  ],
+  "입학 관련 글은 취학통지서와 늘봄학교가 먼저다",
+);
+eq(schoolPosts.length, 4, "입학 관련 글도 4편이다");
+
+function sample(overrides: Partial<Post> & Pick<Post, "slug" | "title" | "date">): Post {
+  return {
+    category: "교육",
+    thumbnailAlt: "",
+    html: "<p>본문</p>",
+    description: "",
+    links: [],
+    ...overrides,
+  };
+}
+
+const fallbackOnly = relatedPostsFor(getTool("taro")!, [
+  sample({ slug: "a-new", title: "초등학생 숙제 도와주기", date: "2026-12-04" }),
+  sample({ slug: "b-old", title: "아이 간식 준비", date: "2026-11-01" }),
+  sample({ slug: "c-mid", title: "육아 일기", date: "2026-11-15" }),
+]);
+eq(
+  fallbackOnly.map((post) => post.slug),
+  ["a-new", "c-mid", "b-old"],
+  "키워드가 하나도 안 맞으면 최신 목록 글 순으로 채운다",
+);
+
+const catalog = buildRelatedCatalog();
+const vax = catalog.tools.yebangjeopjong;
+eq(vax.relatedTools.map((item) => item.title), ["초등 입학·학년 계산기", "초등 시간표"], "catalog 예방접종 툴 제목");
+eq(vax.relatedTools[1].url, "https://timetable.mymallow.cloud/", "외부 툴 주소는 그대로 둔다");
+eq(vax.relatedTools[0].url, "https://mymallow.cloud/tools/chodeung-iphak/", "내부 툴 주소는 절대 경로다");
+eq(vax.relatedTools[0].thumb, "https://mymallow.cloud/images/tools/chodeung-iphak-thumb.png", "툴 썸네일은 절대 경로다");
+eq(Boolean(vax.relatedPosts[0].url.startsWith("https://mymallow.cloud/blog/")), true, "글 주소는 블로그 절대 경로다");
+eq(relatedItemsFor("yebangjeopjong").posts.length, 4, "relatedItemsFor도 같은 글을 고른다");
+eq(listed.every(isListedPost), true, "테스트에 쓴 목록 글은 모두 주제 글이다");
+
+if (failed) {
+  console.error(`\n${failed} failed`);
+  process.exit(1);
+}
+console.log("\nall passed");

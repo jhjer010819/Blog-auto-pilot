@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { postPath } from "@/lib/paths";
 import { homePosts } from "@/lib/home";
 import type { Post } from "@/lib/posts";
 import { SITE_NAME } from "@/lib/site";
 import { FEATURED_TOOLS, HOME_TOOLS, isExternalTool, type Tool } from "@/lib/tools";
-import { formatPublishedDate } from "@/lib/format";
 import { HomeToolCarousel } from "./home-tool-carousel";
 import { MediaImage } from "./media-image";
-import { PostThumb } from "./post-thumb";
+import { PostRow } from "./post-row";
+import { ToolRow } from "./tool-row";
 
 export function HomeSections({ posts }: { posts: Post[] }) {
   const latest = homePosts(posts);
@@ -113,57 +112,6 @@ function ToolList() {
   );
 }
 
-function ToolRow({ tool }: { tool: Tool }) {
-  const thumb = tool.thumb ?? tool.image;
-  const body = (
-    <>
-      {thumb ? (
-        <MediaImage
-          src={thumb}
-          alt=""
-          className="h-11 w-11 shrink-0 rounded-md object-cover sm:h-12 sm:w-12"
-        />
-      ) : (
-        <span
-          aria-hidden="true"
-          className="h-11 w-11 shrink-0 rounded-md sm:h-12 sm:w-12"
-          style={{ background: tool.theme.soft, border: `1px solid ${tool.theme.border}` }}
-        />
-      )}
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[14px] font-bold leading-5 tracking-[-0.03em] text-[#121417]">
-          {tool.name}
-        </span>
-        <span className="mt-0.5 block truncate text-[12px] leading-4 text-[#8b93a1] sm:text-[13px] sm:leading-5">
-          {tool.description}
-        </span>
-      </span>
-      <span aria-hidden="true" className="shrink-0 text-[16px] font-semibold text-[#c5cdd6]">
-        ›
-      </span>
-    </>
-  );
-
-  const className = "flex items-center gap-3 border-b border-[#e8edf3] py-3";
-
-  if (tool.live && tool.href) {
-    if (isExternalTool(tool)) {
-      return (
-        <a href={tool.href} target="_blank" rel="noopener noreferrer" className={className}>
-          {body}
-        </a>
-      );
-    }
-    return (
-      <Link href={tool.href} className={className}>
-        {body}
-      </Link>
-    );
-  }
-
-  return <div className={className}>{body}</div>;
-}
-
 function LatestSection({ posts }: { posts: Post[] }) {
   return (
     <section aria-labelledby="latest-heading">
@@ -191,23 +139,5 @@ function LatestSection({ posts }: { posts: Post[] }) {
         </div>
       )}
     </section>
-  );
-}
-
-function PostRow({ post }: { post: Post }) {
-  return (
-    <Link href={postPath(post.slug)} className="flex items-center gap-3 border-b border-[#e8edf3] py-3">
-      <PostThumb post={post} className="h-11 w-[62px] shrink-0 rounded-md sm:h-12 sm:w-[72px]" />
-      <span className="min-w-0 flex-1">
-        <span className="line-clamp-2 block text-[14px] font-bold leading-5 tracking-[-0.03em] text-[#121417]">
-          {post.title}
-        </span>
-        <span className="mt-0.5 block text-[11px] text-[#8b93a1]">
-          {post.category}
-          <span aria-hidden="true"> · </span>
-          <time dateTime={post.date}>{formatPublishedDate(post.date)}</time>
-        </span>
-      </span>
-    </Link>
   );
 }

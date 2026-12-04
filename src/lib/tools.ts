@@ -16,6 +16,10 @@ export type Tool = {
   thumb?: string;
   imageAlt: string;
   theme: ToolTheme;
+  /** 관련 글을 고를 때 제목·설명·분류·tags에서 찾는 말. */
+  topicKeywords: string[];
+  /** 하단 ‘같이 보면 좋은’에 보여줄 다른 툴 id. 최대 2개. */
+  relatedToolIds: string[];
 };
 
 export const TOOLS: Tool[] = [
@@ -30,6 +34,8 @@ export const TOOLS: Tool[] = [
     thumb: "/images/tools/kidgame-thumb.png",
     imageAlt: "닌텐도 게임 추천 일러스트",
     theme: { accent: "#e11d48", soft: "#fff1f2", text: "#be123c", border: "#fecdd3" },
+    topicKeywords: ["닌텐도", "스위치", "게임"],
+    relatedToolIds: ["timetable", "fieldtrip"],
   },
   {
     id: "chodeung-iphak",
@@ -41,6 +47,8 @@ export const TOOLS: Tool[] = [
     thumb: "/images/tools/chodeung-iphak-thumb.png",
     imageAlt: "초등 입학·학년 계산기 일러스트",
     theme: { accent: "#2563eb", soft: "#eff6ff", text: "#1d4ed8", border: "#bfdbfe" },
+    topicKeywords: ["입학", "취학", "예비소집", "학년도", "늘봄"],
+    relatedToolIds: ["timetable", "yebangjeopjong"],
   },
   {
     id: "yebangjeopjong",
@@ -52,6 +60,8 @@ export const TOOLS: Tool[] = [
     thumb: "/images/tools/yebangjeopjong-thumb.png",
     imageAlt: "영유아·아이 예방접종 일정 계산기 일러스트",
     theme: { accent: "#0f766e", soft: "#f0fdfa", text: "#0f766e", border: "#99f6e4" },
+    topicKeywords: ["예방접종", "접종", "인플루엔자", "독감", "백신", "취학"],
+    relatedToolIds: ["chodeung-iphak", "timetable"],
   },
   {
     id: "fieldtrip",
@@ -64,6 +74,8 @@ export const TOOLS: Tool[] = [
     thumb: "/images/tools/fieldtrip-thumb.png",
     imageAlt: "교외체험학습 문장 메이커 일러스트",
     theme: { accent: "#16a34a", soft: "#f0fdf4", text: "#15803d", border: "#bbf7d0" },
+    topicKeywords: ["체험학습", "현장학습", "교외체험", "나들이", "체험"],
+    relatedToolIds: ["timetable", "chodeung-iphak"],
   },
   {
     id: "taro",
@@ -76,6 +88,8 @@ export const TOOLS: Tool[] = [
     thumb: "/images/tools/taro-thumb.png",
     imageAlt: "타로 일러스트",
     theme: { accent: "#7c3aed", soft: "#f5f3ff", text: "#6d28d9", border: "#ddd6fe" },
+    topicKeywords: ["타로", "운세"],
+    relatedToolIds: ["kidgame", "timetable"],
   },
   {
     id: "timetable",
@@ -88,16 +102,30 @@ export const TOOLS: Tool[] = [
     thumb: "/images/tools/timetable-thumb.png",
     imageAlt: "초등 시간표 일러스트",
     theme: { accent: "#d97706", soft: "#fffbeb", text: "#b45309", border: "#fde68a" },
+    topicKeywords: ["시간표", "늘봄", "수업", "교시"],
+    relatedToolIds: ["chodeung-iphak", "fieldtrip"],
   },
 ];
 
-/** 홈 목록. 타로는 /tools/에만 둔다. */
-export const HOME_TOOLS = TOOLS.filter((tool) => tool.live && tool.href && tool.id !== "taro");
+/** 홈 목록 순서: 시간표, 닌텐도, 입학, 예방접종, 체험학습. 타로는 /tools/에만 둔다. */
+export const HOME_TOOL_IDS = [
+  "timetable",
+  "kidgame",
+  "chodeung-iphak",
+  "yebangjeopjong",
+  "fieldtrip",
+] as const;
+
+export const HOME_TOOLS = HOME_TOOL_IDS.map((id) => getTool(id)!);
 
 /** 캐러셀은 기존 네 개만 유지한다. */
 export const FEATURED_TOOLS = HOME_TOOLS.filter((tool) => tool.id !== "timetable");
 
 export const FEATURED_TOOL = FEATURED_TOOLS[0] ?? HOME_TOOLS[0];
+
+export function getTool(id: string) {
+  return TOOLS.find((tool) => tool.id === id);
+}
 
 export function isExternalTool(tool: Tool) {
   return Boolean(tool.external && tool.href);
