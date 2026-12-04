@@ -9,6 +9,7 @@ import { hasRenderableImage } from "@/lib/home";
 import { localImageSize } from "@/lib/image-size";
 import { categoryPath, pageUrl, postPath } from "@/lib/paths";
 import { getPost, getPosts, type Post } from "@/lib/posts";
+import { relatedLinksFor } from "@/lib/topic";
 import {
   absoluteUrl,
   defaultOgImage,
@@ -86,6 +87,7 @@ export default async function PostPage({ params }: PostPageProps) {
   const page = pageUrl(postPath(post.slug));
   const published = seoulDateTime(post.date);
   const image = shareImage(post);
+  const related = relatedLinksFor(post);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -138,9 +140,9 @@ export default async function PostPage({ params }: PostPageProps) {
           <PostThumb post={post} eager alt={post.thumbnailAlt} className="mt-6 aspect-[16/9] w-full rounded-[18px]" />
         ) : null}
         <div className="post-body mt-8" dangerouslySetInnerHTML={{ __html: post.html }} />
-        {post.links.length > 0 ? (
+        {related.length > 0 ? (
           <div className="mt-8">
-            <RelatedLinks links={post.links} />
+            <RelatedLinks links={related} />
           </div>
         ) : null}
       </article>

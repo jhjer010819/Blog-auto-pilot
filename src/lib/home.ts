@@ -1,6 +1,7 @@
 import { categoriesInUse } from "./categories";
 import { localImageSize } from "./image-size";
 import type { Post } from "./posts";
+import { isListedPost } from "./topic";
 
 export const LATEST_COUNT = 6;
 export const HOME_POST_COUNT = 4;
@@ -25,35 +26,11 @@ export type CategoryBox = {
 };
 
 export function latestPosts(posts: Post[]) {
-  return posts.slice(0, LATEST_COUNT);
+  return posts.filter(isListedPost).slice(0, LATEST_COUNT);
 }
 
-const PREFERRED_HOME_TOPIC =
-  /초등|육아|닌텐도|스위치|어린이|취학|늘봄|입학|체험학습/;
-
 export function homePosts(posts: Post[]) {
-  const preferred = posts.filter((post) =>
-    PREFERRED_HOME_TOPIC.test(`${post.title} ${post.category}`),
-  );
-  const picked: Post[] = [];
-  const seen = new Set<string>();
-
-  for (const post of preferred) {
-    if (picked.length >= HOME_POST_COUNT) break;
-    picked.push(post);
-    seen.add(post.slug);
-  }
-
-  if (picked.length < HOME_POST_COUNT) {
-    for (const post of posts) {
-      if (picked.length >= HOME_POST_COUNT) break;
-      if (seen.has(post.slug)) continue;
-      picked.push(post);
-      seen.add(post.slug);
-    }
-  }
-
-  return picked;
+  return posts.filter(isListedPost).slice(0, HOME_POST_COUNT);
 }
 
 export function hasRenderableImage(post: Post) {
@@ -72,6 +49,7 @@ export function photoPosts(posts: Post[]) {
 }
 
 export function categoryBoxes(posts: Post[]): CategoryBox[] {
+  posts = posts.filter(isListedPost);
   if (categoriesInUse(posts).length < 2) return [];
 
   const byCategory = new Map<string, Post[]>();

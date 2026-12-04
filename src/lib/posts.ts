@@ -35,6 +35,8 @@ export type Post = {
   html: string;
   description: string;
   links: PostLink[];
+  tags?: string[];
+  listed?: boolean;
 };
 
 let cached: Post[] | null = null;
@@ -80,6 +82,8 @@ export function parsePostSource(fileName: string, source: string): Post {
     links: meta.links.map((link) =>
       link.external ? link : { ...link, href: publicHref(link.href) },
     ),
+    tags: meta.tags,
+    listed: meta.listed,
   };
 }
 
@@ -138,6 +142,8 @@ type CleanMeta = {
   thumbnailAlt: string;
   description?: string;
   links: PostLink[];
+  tags?: string[];
+  listed?: boolean;
 };
 
 function assertMeta(fileName: string, value: unknown): CleanMeta {
@@ -175,7 +181,28 @@ function assertMeta(fileName: string, value: unknown): CleanMeta {
       meta.links !== undefined ? meta.links : meta.related,
       meta.links !== undefined ? "links" : "related",
     ),
+    tags: readTags(fileName, meta.tags),
+    listed: readListed(fileName, meta.listed),
   };
+}
+
+function readListed(fileName: string, value: unknown) {
+  if (value === undefined) return undefined;
+  if (typeof value !== "boolean") {
+    throw new Error(`${fileName}: listed는 true 또는 false여야 합니다.`);
+  }
+  return value;
+}
+
+function readTags(fileName: string, value: unknown) {
+  if (value === undefined) return undefined;
+  if (!Array.isArray(value)) {
+    throw new Error(`${fileName}: tags는 문자열 배열이어야 합니다.`);
+  }
+  if (value.length > 12) {
+    throw new Error(`${fileName}: tags는 12개까지입니다.`);
+  }
+  return value.map((item, index) => requiredString(fileName, item, `tags[${index}]`, 40));
 }
 
 function readThumbnail(fileName: string, meta: Record<string, unknown>) {

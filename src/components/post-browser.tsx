@@ -2,7 +2,8 @@ import Link from "next/link";
 import { categoriesInUse, categorySlug } from "@/lib/categories";
 import { formatPublishedDate } from "@/lib/format";
 import { categoryPath, postPath } from "@/lib/paths";
-import { getPosts, type Post } from "@/lib/posts";
+import type { Post } from "@/lib/posts";
+import { getListedPosts } from "@/lib/topic";
 import { PostThumb } from "./post-thumb";
 
 export function PostBrowser({
@@ -16,7 +17,7 @@ export function PostBrowser({
   posts: Post[];
   active?: string;
 }) {
-  const categories = categoriesInUse(getPosts());
+  const categories = categoriesInUse(getListedPosts());
 
   return (
     <div className="mx-auto w-full max-w-[760px] px-4 py-8 sm:px-6 sm:py-10">
