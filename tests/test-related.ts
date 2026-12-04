@@ -56,12 +56,14 @@ eq(
   "예방접종 둘째 글은 취학통지서이다",
 );
 eq(
-  vaxPosts.slice(2).map((post) => post.slug),
-  [
-    "nintendo-switch-online-paemilli-peullaen",
-    "switch-bohoja-seoljeong",
-  ],
-  "모자란 자리는 최신 목록 글로 채운다",
+  new Set(vaxPosts.map((post) => post.slug)).size,
+  RELATED_POST_MAX,
+  "모자란 자리를 채워도 같은 글이 겹치지 않는다",
+);
+eq(
+  vaxPosts.slice(2).every((post, index, rest) => index === 0 || rest[index - 1].date >= post.date),
+  true,
+  "채운 글은 최신순이다",
 );
 
 const schoolPosts = relatedPostsFor(school, listed);

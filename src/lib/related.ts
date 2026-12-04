@@ -1,3 +1,4 @@
+import { formatPublishedDate } from "./format";
 import { postPath } from "./paths";
 import { getPosts, type Post } from "./posts";
 import { absoluteUrl } from "./site";
@@ -12,6 +13,8 @@ export type RelatedLinkItem = {
   url: string;
   thumb: string | null;
   desc: string;
+  /** 글 줄 아래에 작게 보여 줄 "분류 · 날짜". 툴에는 없다. */
+  meta?: string;
 };
 
 export type RelatedToolEntry = {
@@ -92,6 +95,7 @@ export function relatedPostItem(post: Post): RelatedLinkItem {
     url: absoluteUrl(postPath(post.slug)),
     thumb: asAbsolute(post.thumbnail),
     desc: post.description,
+    meta: `${post.category} · ${formatPublishedDate(post.date)}`,
   };
 }
 
