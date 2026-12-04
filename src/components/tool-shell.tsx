@@ -1,0 +1,180 @@
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { serializeJsonLd, SITE_NAME, SITE_URL } from "@/lib/site";
+
+export type FaqItem = { question: string; answer: string };
+export type RelatedLink = { href: string; title: string; external?: boolean };
+
+export function toolJsonLd({
+  name,
+  description,
+  path,
+  faqs,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  faqs: FaqItem[];
+}) {
+  const url = `${SITE_URL}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        name,
+        url,
+        description,
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Any",
+        inLanguage: "ko-KR",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
+        publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "홈", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "툴", item: `${SITE_URL}/tools/` },
+          { "@type": "ListItem", position: 3, name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+export function ToolShell({
+  name,
+  description,
+  path,
+  accent,
+  kicker,
+  faqs,
+  sources,
+  related,
+  children,
+  explanation,
+  example,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  accent: string;
+  kicker: string;
+  faqs: FaqItem[];
+  sources: RelatedLink[];
+  related: RelatedLink[];
+  children: ReactNode;
+  explanation: ReactNode;
+  example: ReactNode;
+}) {
+  const jsonLd = toolJsonLd({ name, description, path, faqs });
+
+  return (
+    <main className="flex-1 bg-[#f4f7fb]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
+      <div className="mx-auto flex w-full max-w-[800px] flex-col gap-4 px-4 py-6 sm:px-6 sm:py-10">
+        <nav aria-label="빵 부스러기" className="px-1 text-[13px] text-[#6b7280]">
+          <ol className="flex flex-wrap items-center gap-1">
+            <li>
+              <Link href="/" className="font-semibold hover:text-[#0b8ec8]">
+                홈
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link href="/tools/" className="font-semibold hover:text-[#0b8ec8]">
+                툴
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li className="font-semibold text-[#121417]">{name}</li>
+          </ol>
+        </nav>
+
+        <header className="overflow-hidden rounded-[22px] border border-[#e8edf3] bg-white shadow-[0_10px_32px_rgba(18,20,23,0.05)]">
+          <div className="h-[5px]" style={{ background: accent }} />
+          <div className="px-5 py-6 sm:px-8 sm:py-8">
+            <p className="text-[14px] font-bold" style={{ color: accent }}>
+              {kicker}
+            </p>
+            <h1 className="mt-2 text-[1.55rem] font-extrabold leading-[1.35] tracking-[-0.03em] text-[#121417] sm:text-[2rem]">
+              {name}
+            </h1>
+            <p className="mt-3 text-[15px] leading-7 text-[#5c6675]">{description}</p>
+          </div>
+        </header>
+
+        {children}
+
+        <Section title="이 계산기가 하는 일">{explanation}</Section>
+        <Section title="계산 예시">{example}</Section>
+
+        <Section title="자주 묻는 질문">
+          <dl className="flex flex-col gap-5">
+            {faqs.map((faq) => (
+              <div key={faq.question}>
+                <dt className="text-[16px] font-extrabold tracking-[-0.03em] text-[#121417]">{faq.question}</dt>
+                <dd className="mt-1.5 text-[15px] leading-7 text-[#3f4754]">{faq.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Section title="출처">
+          <ul className="flex flex-col gap-2">
+            {sources.map((link) => (
+              <li key={link.href}>
+                <SourceLink link={link} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section title="함께 보면 좋아요">
+          <ul className="flex flex-col gap-2">
+            {related.map((link) => (
+              <li key={link.href}>
+                <SourceLink link={link} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </div>
+    </main>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="rounded-[22px] border border-[#e8edf3] bg-white px-5 py-6 shadow-[0_8px_28px_rgba(18,20,23,0.04)] sm:px-8 sm:py-8">
+      <h2 className="text-[18px] font-extrabold tracking-[-0.03em] text-[#121417] sm:text-[20px]">{title}</h2>
+      <div className="mt-3 space-y-3 text-[15px] leading-7 text-[#3f4754]">{children}</div>
+    </section>
+  );
+}
+
+function SourceLink({ link }: { link: RelatedLink }) {
+  const className = "font-semibold text-[#0b8ec8] underline-offset-2 hover:underline";
+  if (link.external) {
+    return (
+      <a href={link.href} target="_blank" rel="noopener noreferrer" className={className}>
+        {link.title}
+      </a>
+    );
+  }
+  return (
+    <Link href={link.href} className={className}>
+      {link.title}
+    </Link>
+  );
+}

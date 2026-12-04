@@ -18,16 +18,19 @@ export function ToolVisual({
   className,
   alt = "",
   eager = false,
+  compact = false,
 }: {
   tool: Tool;
   className?: string;
   alt?: string;
   eager?: boolean;
+  compact?: boolean;
 }) {
-  if (tool.image) {
+  const src = compact ? tool.thumb ?? tool.image : tool.image ?? tool.thumb;
+  if (src) {
     return (
       <MediaImage
-        src={tool.image}
+        src={src}
         alt={alt}
         loading={eager ? "eager" : "lazy"}
         className={`object-cover ${className ?? ""}`}
@@ -38,9 +41,10 @@ export function ToolVisual({
   return (
     <span
       aria-hidden="true"
-      className={`grid place-items-center bg-gradient-to-br from-[#e7f6fd] via-white to-[#dff3fb] text-[#0b4a66] ${className ?? ""}`}
+      className={`grid place-items-center ${className ?? ""}`}
+      style={{ background: tool.theme.soft, color: tool.theme.accent }}
     >
-      <svg viewBox="0 0 48 48" className="h-[58%] w-auto" fill="none">
+      <svg viewBox="0 0 48 48" className="h-16 w-auto sm:h-[72px]" fill="none">
         <rect x="8" y="10" width="32" height="28" rx="4" stroke="currentColor" strokeWidth="2.4" />
         <path d="M8 18h32M18 10v8M30 10v8" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
@@ -65,7 +69,7 @@ function ToolRankList({ tools, headingId }: { tools: Tool[]; headingId: string }
               <span className="w-5 shrink-0 text-[16px] font-black tabular-nums text-[#121417]">
                 {index + 1}
               </span>
-              <ToolVisual tool={tool} className="h-12 w-12 shrink-0 rounded-xl" />
+              <ToolVisual tool={tool} compact className="h-12 w-12 shrink-0 rounded-xl" />
               <span className="min-w-0 flex-1">
                 <span className="flex items-start justify-between gap-2">
                   <span className="text-[14px] font-bold leading-5 tracking-[-0.02em] text-[#121417]">
@@ -81,12 +85,12 @@ function ToolRankList({ tools, headingId }: { tools: Tool[]; headingId: string }
           );
           const className = "flex items-center gap-2.5 rounded-2xl px-1 py-1.5";
           return (
-            <li key={tool.name}>
+            <li key={tool.id}>
               {tool.live && tool.href ? (
                 <a
                   href={tool.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={tool.external ? "_blank" : undefined}
+                  rel={tool.external ? "noopener noreferrer" : undefined}
                   className={`${className} transition-colors hover:bg-[#f5fbfe]`}
                 >
                   {body}
