@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { serializeJsonLd, SITE_NAME, SITE_URL } from "@/lib/site";
+import { ToolRelatedFooter } from "./tool-related-footer";
 
 export type FaqItem = { question: string; answer: string };
 export type RelatedLink = { href: string; title: string; external?: boolean };
@@ -60,7 +61,7 @@ export function ToolShell({
   kicker,
   faqs,
   sources,
-  related,
+  toolId,
   children,
   explanation,
   example,
@@ -72,7 +73,7 @@ export function ToolShell({
   kicker: string;
   faqs: FaqItem[];
   sources: RelatedLink[];
-  related: RelatedLink[];
+  toolId: string;
   children: ReactNode;
   explanation: ReactNode;
   example: ReactNode;
@@ -140,15 +141,7 @@ export function ToolShell({
           </ul>
         </Section>
 
-        <Section title="함께 보면 좋아요">
-          <ul className="flex flex-col gap-2">
-            {related.map((link) => (
-              <li key={link.href}>
-                <SourceLink link={link} />
-              </li>
-            ))}
-          </ul>
-        </Section>
+        <ToolRelatedFooter toolId={toolId} />
       </div>
     </main>
   );

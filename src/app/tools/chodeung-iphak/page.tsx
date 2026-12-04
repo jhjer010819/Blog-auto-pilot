@@ -67,18 +67,7 @@ export default function ChodeungIphakPage() {
           external: true,
         },
       ]}
-      related={[
-        { title: "영유아·아이 예방접종 일정 계산기", href: "/tools/yebangjeopjong/" },
-        {
-          title: "2027학년도 초등학교 취학통지서 발급 시기와 예비소집, 입학 연기 신청 방법",
-          href: "/blog/2027hagnyeondo-chodeunghakgyo-chwihak-tongjiseo-balgeup-sigi-yebisojip-iphak-yeongi-sincheong-bangbeop/",
-        },
-        {
-          title: "초등 늘봄학교 신청 방법과 대상, 운영 시간·비용과 방학 중 이용",
-          href: "/blog/chodeung-neulbom-hakgyo-sincheong-bangbeop-daesang-unyeong-sigan-biyong-banghak-jung-iyong/",
-        },
-        { title: "툴 모음", href: "/tools/" },
-      ]}
+      toolId={tool.id}
       explanation={
         <>
           <p>
