@@ -43,7 +43,7 @@ POSTS_DIR = Path("content") / "posts"
 DEFAULT_INPUT = Path("inbox") / "post.md"
 META_SCRIPT_ID = "post-meta"
 REQUIRED_META_KEYS = ("title", "category", "date", "cover", "related")
-OPTIONAL_META_KEYS = frozenset({"description"})
+OPTIONAL_META_KEYS = frozenset({"description", "listed", "tags"})
 RELATED_LIMIT = 3
 # 글의 목적으로 고르는 닫힌 분류. 1단계 트렌드 통 이름(realtime_trending 등)은 분류가 아니다.
 ALLOWED_CATEGORIES = (
@@ -362,6 +362,12 @@ def publish(args: argparse.Namespace) -> Path | None:
     }
     if description and len(description) <= DESCRIPTION_HARD_MAX:
         meta["description"] = description
+    listed = parse_listed_flag(front_matter.get("listed"))
+    if listed is not None:
+        meta["listed"] = listed
+    tags = parse_tags_field(front_matter.get("tags"))
+    if tags:
+        meta["tags"] = tags
     document_html = render_post_file(meta, body_html)
     destination = root / POSTS_DIR / f"{slug}.html"
     length = manuscript_length(full_markdown)
@@ -846,11 +852,49 @@ def _without_disclaimer_class(attrs: str) -> str:
     return nxt
 
 
+def parse_listed_flag(value: object) -> bool | None:
+    if value is None or value == "":
+        return None
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower()
+    if text in {"true", "yes", "1"}:
+        return True
+    if text in {"false", "no", "0"}:
+        return False
+    raise PublishError("front matter listed는 true 또는 false여야 합니다.")
+
+
+def parse_tags_field(value: object) -> list[str]:
+    if value is None or value == "":
+        return []
+    if isinstance(value, list):
+        items = value
+    else:
+        items = [part.strip() for part in str(value).split(",")]
+    tags: list[str] = []
+    for item in items:
+        tag = str(item).strip()
+        if not tag:
+            continue
+        if len(tag) > 40:
+            raise PublishError("front matter tags는 각 40자 이하여야 합니다.")
+        if tag not in tags:
+            tags.append(tag)
+    if len(tags) > 12:
+        raise PublishError("front matter tags는 12개까지입니다.")
+    return tags
+
+
 def render_post_file(meta: dict, body_html: str) -> str:
     ordered: dict = {key: meta[key] for key in ("title", "category", "date", "cover")}
     description = str(meta.get("description") or "").strip()
     if description:
         ordered["description"] = description
+    if "listed" in meta:
+        ordered["listed"] = meta["listed"]
+    if meta.get("tags"):
+        ordered["tags"] = meta["tags"]
     ordered["related"] = meta["related"]
     payload = json.dumps(ordered, ensure_ascii=False, indent=2).replace("<", "\\u003c")
     body = body_html.strip() + "\n"

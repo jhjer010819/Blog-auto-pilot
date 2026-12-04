@@ -4,6 +4,7 @@ import { PostBrowser } from "@/components/post-browser";
 import { categoriesInUse, categoryFromSlug, categorySlug } from "@/lib/categories";
 import { pageUrl, categoryPath } from "@/lib/paths";
 import { getPosts } from "@/lib/posts";
+import { getListedPosts } from "@/lib/topic";
 
 type CategoryPageProps = {
   params: Promise<{ category: string }>;
@@ -33,7 +34,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const { category: slug } = await params;
   const name = categoryFromSlug(slug);
   if (!name) notFound();
-  const posts = getPosts().filter((post) => post.category === name);
+  const posts = getListedPosts().filter((post) => post.category === name);
 
   return (
     <main className="flex-1 bg-[#f4f7fb]">
