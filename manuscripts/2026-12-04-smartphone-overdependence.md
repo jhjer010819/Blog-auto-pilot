@@ -44,7 +44,7 @@ cover: /images/smartphone-overdependence.jpg
 
 (※ 이 글은 스마트쉼센터의 공개 안내를 참고한 일반 정보이며, 의학적 진단을 대신하지 않습니다. 아이 상태에 대한 정확한 판단과 상담은 해당 기관 및 전문가에게 문의하시기 바랍니다.)
 
-## 주요 출처
+## 더 알아보고 싶다면
 
-- https://www.iapc.or.kr/kor/PBBS/diaSurvey.do?idx=7
-- https://www.iapc.or.kr/contents.do?cid=68&idx=122
+- [스마트쉼센터 유아동 관찰자 척도 직접 해 보기](https://www.iapc.or.kr/kor/PBBS/diaSurvey.do?idx=7)
+- [스마트쉼센터 상담 이용 안내](https://www.iapc.or.kr/contents.do?cid=68&idx=122)

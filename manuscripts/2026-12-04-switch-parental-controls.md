@@ -42,7 +42,7 @@ cover: /images/switch-parental-controls.jpg
 
 *앱과 본체 메뉴, 세부 설정 항목은 앱 버전이나 본체(Nintendo Switch / Nintendo Switch 2)에 따라 조금씩 달라질 수 있습니다.*
 
-## 주요 출처
+## 더 알아보고 싶다면
 
-- https://www.nintendo.com/kr/hardware/switch/parentalcontrols/
-- https://www.nintendo.co.kr/support/switch/parentalcontrols/
+- [닌텐도 스위치 보호자 설정 소개 (한국닌텐도)](https://www.nintendo.com/kr/hardware/switch/parentalcontrols/)
+- [보호자 설정 자세한 사용법 (한국닌텐도 고객지원)](https://www.nintendo.co.kr/support/switch/parentalcontrols/)

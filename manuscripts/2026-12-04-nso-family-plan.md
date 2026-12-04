@@ -48,7 +48,7 @@ cover: /images/nso-family-plan.jpg
 
 (※ 요금과 이용 조건은 바뀔 수 있으니, 결제 전에 한국닌텐도 공식 페이지에서 한 번 더 확인해 주세요.)
 
-## 주요 출처
+## 더 알아보고 싶다면
 
-- https://support.nintendo.com/kr/switch/nintendo_switch_online/03.html
-- https://www.nintendo.com/kr/nintendo-switch-online/faq/
+- [닌텐도 스위치 온라인 이용권 종류와 요금 (한국닌텐도 고객지원)](https://support.nintendo.com/kr/switch/nintendo_switch_online/03.html)
+- [닌텐도 스위치 온라인 자주 묻는 질문](https://www.nintendo.com/kr/nintendo-switch-online/faq/)
