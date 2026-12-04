@@ -81,16 +81,21 @@ export const TOOLS: Tool[] = [
     id: "timetable",
     name: "초등 시간표",
     description: "아이 하루 시간표를 짜는 도구입니다.",
-    live: false,
-    imageAlt: "초등 시간표",
+    href: "https://timetable.mymallow.cloud/",
+    live: true,
+    external: true,
+    image: "/images/tools/timetable-cover.png",
+    thumb: "/images/tools/timetable-thumb.png",
+    imageAlt: "초등 시간표 일러스트",
     theme: { accent: "#d97706", soft: "#fffbeb", text: "#b45309", border: "#fde68a" },
   },
 ];
 
-export const HOME_TOOLS = TOOLS.filter((tool) => tool.live && tool.href);
+/** 홈 목록. 타로는 /tools/에만 둔다. */
+export const HOME_TOOLS = TOOLS.filter((tool) => tool.live && tool.href && tool.id !== "taro");
 
-/** Carousel slides. 타로는 목록에만 두고 추천 슬라이드에서는 빼 두 줄이 한눈에 보이게 한다. */
-export const FEATURED_TOOLS = HOME_TOOLS.filter((tool) => tool.id !== "taro");
+/** 캐러셀은 기존 네 개만 유지한다. */
+export const FEATURED_TOOLS = HOME_TOOLS.filter((tool) => tool.id !== "timetable");
 
 export const FEATURED_TOOL = FEATURED_TOOLS[0] ?? HOME_TOOLS[0];
 
