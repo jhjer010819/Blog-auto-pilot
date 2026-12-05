@@ -147,3 +147,37 @@ a:focus-visible {
   text-align: left;
   vertical-align: top;
 }
+
+@keyframes chosung-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+
+@keyframes chosung-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.chosung-shake {
+  animation: chosung-shake 0.32s ease-in-out;
+}
+
+.chosung-pop {
+  animation: chosung-pop 0.35s ease;
+}
+
+.chosung-answer > summary {
+  outline-offset: 2px;
+}
+
+.chosung-answer[open] > summary span::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chosung-shake,
+  .chosung-pop { animation: none; }
+}

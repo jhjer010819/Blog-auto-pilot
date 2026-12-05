@@ -38,6 +38,19 @@ export const TOOLS: Tool[] = [
     relatedToolIds: ["timetable", "fieldtrip"],
   },
   {
+    id: "chosung-quiz",
+    name: "초등 어휘력 초성 퀴즈",
+    description: "1~6학년 단계별 낱말을 초성으로 맞히는 열 문제 퀴즈입니다.",
+    href: "/tools/chosung-quiz/",
+    live: true,
+    image: "/images/tools/chosung-quiz-cover.png",
+    thumb: "/images/tools/chosung-quiz-thumb.png",
+    imageAlt: "초등 어휘력 초성 퀴즈 일러스트",
+    theme: { accent: "#c026d3", soft: "#fdf4ff", text: "#a21caf", border: "#f5d0fe" },
+    topicKeywords: ["어휘", "초성", "퀴즈", "낱말", "국어", "한글", "맞춤법"],
+    relatedToolIds: ["chodeung-iphak", "kidgame"],
+  },
+  {
     id: "chodeung-iphak",
     name: "초등 입학·학년 계산기",
     description: "생년월일로 입학 연도와 지금 학년을 바로 확인합니다.",
@@ -48,7 +61,7 @@ export const TOOLS: Tool[] = [
     imageAlt: "초등 입학·학년 계산기 일러스트",
     theme: { accent: "#2563eb", soft: "#eff6ff", text: "#1d4ed8", border: "#bfdbfe" },
     topicKeywords: ["입학", "취학", "예비소집", "학년도", "늘봄"],
-    relatedToolIds: ["timetable", "yebangjeopjong"],
+    relatedToolIds: ["chosung-quiz", "yebangjeopjong"],
   },
   {
     id: "yebangjeopjong",
@@ -61,7 +74,7 @@ export const TOOLS: Tool[] = [
     imageAlt: "영유아·아이 예방접종 일정 계산기 일러스트",
     theme: { accent: "#0f766e", soft: "#f0fdfa", text: "#0f766e", border: "#99f6e4" },
     topicKeywords: ["예방접종", "접종", "인플루엔자", "독감", "백신", "취학"],
-    relatedToolIds: ["chodeung-iphak", "timetable"],
+    relatedToolIds: ["chodeung-iphak", "chosung-quiz"],
   },
   {
     id: "fieldtrip",
@@ -107,10 +120,11 @@ export const TOOLS: Tool[] = [
   },
 ];
 
-/** 홈 목록 순서: 시간표, 닌텐도, 입학, 예방접종, 체험학습. 타로는 /tools/에만 둔다. */
+/** 홈 목록 순서: 시간표, 닌텐도, 초성 퀴즈, 입학, 예방접종, 체험학습. 타로는 /tools/에만 둔다. */
 export const HOME_TOOL_IDS = [
   "timetable",
   "kidgame",
+  "chosung-quiz",
   "chodeung-iphak",
   "yebangjeopjong",
   "fieldtrip",
@@ -119,7 +133,7 @@ export const HOME_TOOL_IDS = [
 export const HOME_TOOLS = HOME_TOOL_IDS.map((id) => getTool(id)!);
 
 /** 캐러셀은 기존 네 개만 유지한다. */
-export const FEATURED_TOOLS = HOME_TOOLS.filter((tool) => tool.id !== "timetable");
+export const FEATURED_TOOLS = HOME_TOOLS.filter((tool) => tool.id !== "timetable" && tool.id !== "chosung-quiz");
 
 export const FEATURED_TOOL = FEATURED_TOOLS[0] ?? HOME_TOOLS[0];
 
