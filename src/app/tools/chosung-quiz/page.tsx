@@ -27,7 +27,7 @@ export default function ChosungQuizHubPage() {
   return (
     <ToolShell
       name={tool.name}
-      description="ㅅㄱ 같은 초성과 뜻풀이를 보고 낱말을 맞혀요."
+      description="초성과 뜻풀이를 보고 낱말을 맞히며 어휘력을 체크해 보세요."
       path={path}
       accent={tool.theme.accent}
       kicker="어휘력 · 1~6학년"
