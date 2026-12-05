@@ -6,7 +6,7 @@ import { QUIZZES } from "@/lib/tools";
 
 const title = "퀴즈";
 const description =
-  "초등학생이 가볍게 풀어 보는 마이멜로 퀴즈 모음입니다. 학년을 골라 한 판에 열 문제씩, 힌트를 써 가며 풀 수 있어요.";
+  "초등학생이 가볍게 풀어 보는 마이멜로 퀴즈 모음입니다. 초성, 속담, 사자성어, 맞춤법, 영단어, 사마귀 과학 퀴즈를 학년과 단계에 맞춰 한 판에 열 문제씩 풀 수 있어요.";
 const canonical = pageUrl("/quiz/");
 
 export const metadata: Metadata = {
