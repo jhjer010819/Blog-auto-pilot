@@ -51,7 +51,6 @@ export default function QuizIndexPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <div className="mx-auto w-full max-w-[1120px] px-4 py-8 sm:px-6 sm:py-10">
         <h1 className="text-[1.7rem] font-extrabold tracking-[-0.04em] text-[#121417] sm:text-[2rem]">퀴즈</h1>
-        <p className="mt-2 max-w-[560px] text-[15px] leading-7 text-[#5c6675]">{description}</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {QUIZZES.map((quiz, index) => (
             <li key={quiz.id}>
