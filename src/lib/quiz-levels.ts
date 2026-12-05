@@ -1,5 +1,6 @@
 import { GRADE_THEME } from "./chosung-info";
 import { GRADES, gradePath } from "./chosung-words";
+import { getChoiceQuizByToolId, LEVEL_IDS, LEVEL_META, levelPath } from "./quiz";
 
 export type QuizLevelLink = {
   label: string;
@@ -25,5 +26,14 @@ export function quizLevels(quizId: string): QuizLevelLink[] {
       };
     });
   }
-  return [];
+  const quiz = getChoiceQuizByToolId(quizId);
+  if (!quiz) return [];
+  return LEVEL_IDS.map((level) => ({
+    label: LEVEL_META[level].label,
+    href: levelPath(quiz, level),
+    emoji: quiz.levels[level].emoji,
+    soft: quiz.theme.soft,
+    border: quiz.theme.border,
+    text: quiz.theme.text,
+  }));
 }

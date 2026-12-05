@@ -27,7 +27,11 @@ eq(
   ["timetable", "kidgame", "chodeung-iphak", "yebangjeopjong", "fieldtrip"],
   "홈 툴 순서는 시간표, 닌텐도, 입학, 예방접종, 체험학습이다",
 );
-eq(QUIZZES.map((quiz) => quiz.id), ["chosung-quiz"], "퀴즈 목록에는 초성 퀴즈가 있다");
+eq(QUIZZES.map((quiz) => quiz.id), ["chosung-quiz", "proverb-quiz", "idiom-quiz", "spelling-quiz", "english-quiz", "mantis-quiz"], "퀴즈 목록: 초성 + 고르는 퀴즈 다섯");
+eq(QUIZZES.every((quiz) => !TOOLS.some((tool) => tool.id === quiz.id)), true, "퀴즈는 툴 목록에 섞이지 않는다");
+for (const quiz of QUIZZES) {
+  eq(quiz.relatedToolIds.every((id) => Boolean(getTool(id)) && id !== quiz.id), true, `${quiz.id}: 관련 링크 id가 모두 있다`);
+}
 eq(TOOLS.some((tool) => tool.id === "chosung-quiz"), false, "초성 퀴즈는 툴 목록에서 빠졌다");
 eq(getTool("chosung-quiz")?.href, "/quiz/chosung/", "초성 퀴즈 주소는 /quiz/chosung/ 이다");
 

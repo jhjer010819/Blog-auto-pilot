@@ -1,0 +1,43 @@
+import { ENGLISH_QUIZ } from "./english";
+import { IDIOM_QUIZ } from "./idiom";
+import { MANTIS_QUIZ } from "./mantis";
+import { PROVERB_QUIZ } from "./proverb";
+import { SPELLING_QUIZ } from "./spelling";
+import { LEVEL_IDS, LEVEL_META, type ChoiceQuizDef, type LevelId } from "./types";
+
+/** 고르는 문제 방식의 퀴즈. 초성 퀴즈(직접 쓰는 방식, 6학년 단계)는 따로 둔다. */
+export const CHOICE_QUIZZES: ChoiceQuizDef[] = [PROVERB_QUIZ, IDIOM_QUIZ, SPELLING_QUIZ, ENGLISH_QUIZ, MANTIS_QUIZ];
+
+export function getChoiceQuiz(slug: string) {
+  return CHOICE_QUIZZES.find((quiz) => quiz.slug === slug);
+}
+
+export function getChoiceQuizByToolId(toolId: string) {
+  return CHOICE_QUIZZES.find((quiz) => quiz.toolId === toolId);
+}
+
+export function quizHubPath(quiz: ChoiceQuizDef) {
+  return `/quiz/${quiz.slug}/`;
+}
+
+export function levelPath(quiz: ChoiceQuizDef, level: LevelId) {
+  return `/quiz/${quiz.slug}/${LEVEL_META[level].slug}/`;
+}
+
+export function levelFromSlug(slug: string): LevelId | undefined {
+  return LEVEL_IDS.find((level) => LEVEL_META[level].slug === slug);
+}
+
+/** 페이지 제목: "속담 퀴즈 초급 (초등 1~2학년)" — 레이아웃이 " · 마이멜로"를 붙인다. */
+export function levelTitle(quiz: ChoiceQuizDef, level: LevelId) {
+  const meta = LEVEL_META[level];
+  return `${quiz.name} ${meta.label} (${meta.grades})`;
+}
+
+export function neighborLevels(level: LevelId) {
+  const index = LEVEL_IDS.indexOf(level);
+  return { prev: LEVEL_IDS[index - 1], next: LEVEL_IDS[index + 1] };
+}
+
+export { LEVEL_IDS, LEVEL_META };
+export type { ChoiceQuizDef, LevelId };
