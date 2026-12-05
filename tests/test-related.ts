@@ -1,4 +1,4 @@
-import { HOME_TOOLS, getTool } from "../src/lib/tools";
+import { HOME_TOOLS, QUIZZES, TOOLS, getTool } from "../src/lib/tools";
 import {
   RELATED_POST_MAX,
   buildRelatedCatalog,
@@ -24,9 +24,12 @@ function eq(actual: unknown, expected: unknown, label: string) {
 
 eq(
   HOME_TOOLS.map((tool) => tool.id),
-  ["timetable", "kidgame", "chosung-quiz", "chodeung-iphak", "yebangjeopjong", "fieldtrip"],
-  "홈 툴 순서는 시간표, 닌텐도, 초성 퀴즈, 입학, 예방접종, 체험학습이다",
+  ["timetable", "kidgame", "chodeung-iphak", "yebangjeopjong", "fieldtrip"],
+  "홈 툴 순서는 시간표, 닌텐도, 입학, 예방접종, 체험학습이다",
 );
+eq(QUIZZES.map((quiz) => quiz.id), ["chosung-quiz"], "퀴즈 목록에는 초성 퀴즈가 있다");
+eq(TOOLS.some((tool) => tool.id === "chosung-quiz"), false, "초성 퀴즈는 툴 목록에서 빠졌다");
+eq(getTool("chosung-quiz")?.href, "/quiz/chosung/", "초성 퀴즈 주소는 /quiz/chosung/ 이다");
 
 const vaccination = getTool("yebangjeopjong")!;
 eq(
@@ -103,9 +106,10 @@ const catalog = buildRelatedCatalog();
 const vax = catalog.tools.yebangjeopjong;
 eq(vax.relatedTools.map((item) => item.title), ["초등 입학·학년 계산기", "초등 어휘력 초성 퀴즈"], "catalog 예방접종 툴 제목");
 eq(vax.relatedTools[0].url, "https://mymallow.cloud/tools/chodeung-iphak/", "내부 툴 주소는 절대 경로다");
-eq(vax.relatedTools[1].url, "https://mymallow.cloud/tools/chosung-quiz/", "초성 퀴즈도 절대 경로다");
+eq(vax.relatedTools[1].url, "https://mymallow.cloud/quiz/chosung/", "초성 퀴즈도 새 절대 경로다");
 eq(vax.relatedTools[0].thumb, "https://mymallow.cloud/images/tools/chodeung-iphak-thumb.png", "툴 썸네일은 절대 경로다");
-eq(Boolean(catalog.tools["chosung-quiz"]), true, "related.json 툴 목록에 초성 퀴즈 허브가 있다");
+eq(Boolean(catalog.tools["chosung-quiz"]), true, "related.json에 초성 퀴즈 항목이 남아 있다");
+eq(catalog.tools["chosung-quiz"].url, "https://mymallow.cloud/quiz/chosung/", "related.json 초성 퀴즈 주소는 새 주소다");
 eq(Boolean(vax.relatedPosts[0].url.startsWith("https://mymallow.cloud/blog/")), true, "글 주소는 블로그 절대 경로다");
 eq(relatedItemsFor("yebangjeopjong").posts.length, 4, "relatedItemsFor도 같은 글을 고른다");
 eq(listed.every(isListedPost), true, "테스트에 쓴 목록 글은 모두 주제 글이다");

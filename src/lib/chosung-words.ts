@@ -206,6 +206,14 @@ export function gradeFromSlug(slug: string): Grade | undefined {
   return match ? (Number(match[1]) as Grade) : undefined;
 }
 
+/** 초성 퀴즈 허브 주소. 예전 주소 /tools/chosung-quiz/ 는 이곳으로 옮겨 가는 안내 페이지만 남긴다. */
+export const CHOSUNG_HUB_PATH = "/quiz/chosung/";
+export const CHOSUNG_LEGACY_HUB_PATH = "/tools/chosung-quiz/";
+
+export function legacyGradePath(grade: Grade) {
+  return `${CHOSUNG_LEGACY_HUB_PATH}${gradeSlug(grade)}/`;
+}
+
 export function gradePath(grade: Grade) {
-  return `/tools/chosung-quiz/${gradeSlug(grade)}/`;
+  return `${CHOSUNG_HUB_PATH}${gradeSlug(grade)}/`;
 }

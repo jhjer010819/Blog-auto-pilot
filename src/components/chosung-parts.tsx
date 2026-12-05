@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { chosungLetters } from "@/lib/chosung";
 import { GRADE_INFO, GRADE_THEME } from "@/lib/chosung-info";
-import { GRADES, gradePath, WORDS_BY_GRADE, type Grade } from "@/lib/chosung-words";
+import { CHOSUNG_HUB_PATH, GRADES, gradePath, WORDS_BY_GRADE, type Grade } from "@/lib/chosung-words";
 
 /** 학년 페이지와 허브에서 보여 주는 대표 낱말. 풀 전체에서 일정 간격으로 고른다. */
 export function sampleWords(grade: Grade, count: number) {
@@ -55,12 +55,12 @@ export function GradeNav({ grade }: { grade: Grade }) {
         {prev ? (
           <NavLink href={gradePath(prev)} grade={prev} label={`${GRADE_THEME[prev].emoji} ${prev}학년`} />
         ) : (
-          <NavLink href="/tools/chosung-quiz/" grade={grade} label="학년 선택" />
+          <NavLink href={CHOSUNG_HUB_PATH} grade={grade} label="학년 선택" />
         )}
         {next ? (
           <NavLink href={gradePath(next)} grade={next} label={`${next}학년 ${GRADE_THEME[next].emoji}`} />
         ) : (
-          <NavLink href="/tools/chosung-quiz/" grade={grade} label="학년 선택" />
+          <NavLink href={CHOSUNG_HUB_PATH} grade={grade} label="학년 선택" />
         )}
       </div>
       <ul className="mt-3 flex flex-wrap gap-2">
@@ -91,7 +91,7 @@ export function GradeNav({ grade }: { grade: Grade }) {
         })}
       </ul>
       <p className="mt-3 text-[14px]">
-        <Link href="/tools/chosung-quiz/" className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline">
+        <Link href={CHOSUNG_HUB_PATH} className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline">
           초성 퀴즈 처음으로 돌아가기
         </Link>
       </p>

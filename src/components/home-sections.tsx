@@ -2,7 +2,7 @@ import Link from "next/link";
 import { homePosts } from "@/lib/home";
 import type { Post } from "@/lib/posts";
 import { SITE_NAME } from "@/lib/site";
-import { FEATURED_TOOLS, HOME_TOOLS, isExternalTool, type Tool } from "@/lib/tools";
+import { FEATURED_TOOLS, HOME_TOOLS, isExternalTool, QUIZZES, type Tool } from "@/lib/tools";
 import { HomeToolCarousel } from "./home-tool-carousel";
 import { MediaImage } from "./media-image";
 import { PostRow } from "./post-row";
@@ -16,6 +16,7 @@ export function HomeSections({ posts }: { posts: Post[] }) {
       <h1 className="sr-only">{SITE_NAME}</h1>
       <FeaturedCarousel />
       <ToolList />
+      <QuizList />
       <LatestSection posts={latest} />
     </div>
   );
@@ -105,6 +106,29 @@ function ToolList() {
         {HOME_TOOLS.map((tool) => (
           <li key={tool.id}>
             <ToolRow tool={tool} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function QuizList() {
+  if (QUIZZES.length === 0) return null;
+  return (
+    <section aria-labelledby="quiz-heading">
+      <div className="mb-1 flex items-end justify-between gap-3">
+        <h2 id="quiz-heading" className="text-[17px] font-extrabold tracking-[-0.04em] text-[#121417] sm:text-[18px]">
+          퀴즈
+        </h2>
+        <Link href="/quiz/" className="text-[13px] font-bold text-[#0b8ec8]">
+          전체 보기
+        </Link>
+      </div>
+      <ul className="border-t border-[#e8edf3]">
+        {QUIZZES.map((quiz) => (
+          <li key={quiz.id}>
+            <ToolRow tool={quiz} />
           </li>
         ))}
       </ul>
