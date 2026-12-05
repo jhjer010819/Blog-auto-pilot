@@ -3,6 +3,7 @@ title: 갑작스러운 다모증 원인과 호르몬 치료법
 category: 건강
 description: 얼굴이나 몸에 털이 갑자기 늘었을 때 확인할 다모증과 조모증의 차이, 다낭성난소증후군 같은 호르몬 원인, 빨리 진료해야 하는 신호와 검사·치료법을 공식 자료로 정리했습니다.
 slug: gapjakseureoun-damojeung-wonin-hormon-chiryobeop
+noindex: true
 date: 2026-11-23
 cover: /images/damojeung.jpg
 ---

@@ -3,6 +3,10 @@ import { CHOICE_QUIZZES, getChoiceQuiz, levelFromSlug, levelPath, levelTitle } f
 import { LEVEL_IDS } from "../src/lib/quiz/types";
 import { getQuiz, QUIZZES } from "../src/lib/tools";
 import { quizLevels } from "../src/lib/quiz-levels";
+import { QUIZ_GUIDES } from "../src/lib/quiz/guides";
+import { CHOSUNG_GUIDES } from "../src/lib/chosung-guides";
+import { GRADES, WORDS_BY_GRADE } from "../src/lib/chosung-words";
+import type { LevelGuide } from "../src/lib/level-guide";
 
 let failed = 0;
 function check(ok: boolean, label: string) {
@@ -88,6 +92,75 @@ for (const quiz of CHOICE_QUIZZES) {
 }
 
 eq(QUIZZES.map((quiz) => quiz.id), ["chosung-quiz", "proverb-quiz", "idiom-quiz", "spelling-quiz", "english-quiz", "mantis-quiz"], "퀴즈 목록 순서");
+
+// ---- 단계 안내 글(guide) ----
+function guideText(guide: LevelGuide) {
+  return [guide.covers, guide.compare, ...guide.tips].join(" ");
+}
+function grams(text: string) {
+  const plain = text.replace(/\s+/g, "");
+  const set = new Set<string>();
+  for (let i = 0; i < plain.length - 3; i += 1) set.add(plain.slice(i, i + 4));
+  return set;
+}
+function overlap(a: Set<string>, b: Set<string>) {
+  let same = 0;
+  for (const gram of a) if (b.has(gram)) same += 1;
+  return same / Math.min(a.size, b.size);
+}
+
+const allGuides: { id: string; guide: LevelGuide }[] = [];
+for (const quiz of CHOICE_QUIZZES) {
+  for (const level of LEVEL_IDS) {
+    const guide = QUIZ_GUIDES[quiz.slug]?.[level];
+    const id = `${quiz.slug}/${level}`;
+    check(Boolean(guide), `${id}: 안내 글이 있다`);
+    if (!guide) continue;
+    allGuides.push({ id, guide });
+    const data = quiz.levels[level];
+    // 예시는 실제 문제에 나오는 말이어야 한다. 빈칸(___)은 정답으로 채워 읽는다.
+    const corpus = data.items
+      .map((item) => [item.q, (item.show ?? "").replace("___", item.answer), item.answer, ...item.wrong, item.explain].join(" "))
+      .join(" ");
+    for (const example of guide.examples) check(corpus.includes(example), `${id}: 예시 "${example}"가 실제 문제에 나온다`);
+  }
+}
+for (const grade of GRADES) {
+  const guide = CHOSUNG_GUIDES[grade];
+  const id = `chosung/grade-${grade}`;
+  check(Boolean(guide), `${id}: 안내 글이 있다`);
+  if (!guide) continue;
+  allGuides.push({ id, guide });
+  const words = WORDS_BY_GRADE[grade].map((item) => item.word);
+  for (const example of guide.examples) check(words.includes(example), `${id}: 예시 "${example}"가 ${grade}학년 낱말이다`);
+}
+eq(allGuides.length, 21, "안내 글은 단계 페이지 21개 모두에 있다");
+for (const { id, guide } of allGuides) {
+  check(guide.covers.length >= 120, `${id}: covers가 충분히 길다 (${guide.covers.length}자)`);
+  check(guide.compare.length >= 120, `${id}: compare가 충분히 길다 (${guide.compare.length}자)`);
+  check(guide.tips.length === 3 && guide.tips.every((tip) => tip.length >= 40), `${id}: 팁 3개가 모두 40자 이상이다`);
+  check(guide.examples.length >= 6, `${id}: 예시가 6개 이상이다`);
+  check(new Set(guide.examples).size === guide.examples.length, `${id}: 예시가 겹치지 않는다`);
+}
+// 서로 다른 페이지의 안내 글은 문장이 겹치지 않는다.
+const sentences = new Map<string, string>();
+for (const { id, guide } of allGuides) {
+  for (const part of [guide.covers, guide.compare, ...guide.tips]) {
+    for (const sentence of part.split(/(?<=[.!?。])\s+/)) {
+      const key = sentence.replace(/\s+/g, "");
+      if (key.length < 12) continue;
+      const other = sentences.get(key);
+      check(!other || other === id, `${id}: 문장이 ${other}와 같다 → ${sentence.slice(0, 30)}`);
+      sentences.set(key, id);
+    }
+  }
+}
+for (let i = 0; i < allGuides.length; i += 1) {
+  for (let j = i + 1; j < allGuides.length; j += 1) {
+    const score = overlap(grams(guideText(allGuides[i].guide)), grams(guideText(allGuides[j].guide)));
+    check(score < 0.35, `${allGuides[i].id} ↔ ${allGuides[j].id}: 안내 글이 너무 비슷하다 (${score.toFixed(2)})`);
+  }
+}
 
 if (failed) {
   console.error(`\n${failed} failed`);

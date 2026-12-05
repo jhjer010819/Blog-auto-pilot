@@ -3,6 +3,7 @@ title: 장례 후 행정 처리 5가지, 사망 신고부터 지원금 신청까
 category: 정부혜택
 description: 장례 후 필요한 행정 처리를 사망신고, 안심상속 재산조회, 장제급여, 국민연금, 상속세 신고기한 순으로 공식 기준에 따라 정리했습니다.
 slug: jangnyehu-haengjeongcheori-5gaji-samangsingo-buteo-jiwongeumsincheong
+noindex: true
 date: 2026-11-13
 cover:
 ---

@@ -3,6 +3,7 @@ title: 주택연금 가입 자격과 수령 방식, 신청 전 확인할 기준
 category: 정부혜택
 description: 한국주택금융공사 주택연금의 가입 연령과 공시가격 기준, 종신·확정기간·대출상환·우대형 수령 방식, 보증료와 신청 절차·서류를 공식 자료를 바탕으로 정리했습니다.
 slug: jutaek-yeongeum-gaip-jagyeok-suryeong-bangsik
+noindex: true
 date: 2026-11-30
 cover: /images/jutaek-yeongeum.jpg
 ---

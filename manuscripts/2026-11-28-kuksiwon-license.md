@@ -3,6 +3,7 @@ title: 국시원 면허 발급 신청 방법, 합격 후 공통 서류 3가지�
 category: 정책·제도
 description: 2026년 기준으로 보건의료인 국가시험 합격 후 국시원 면허 발급의 공통 서류, 신청 방법, 처리 기간과 수령 절차를 국시원 안내와 관련 시행규칙으로 정리했습니다.
 slug: guksiwon-myeonheo-balgeup-sincheong-seoryu
+noindex: true
 date: 2026-11-28
 cover: /images/kuksiwon-license.jpg
 ---

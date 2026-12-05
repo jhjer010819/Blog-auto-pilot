@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChosungQuiz } from "@/components/chosung-quiz";
+import { LevelGuideSection } from "@/components/level-guide-section";
+import { CHOSUNG_GUIDES } from "@/lib/chosung-guides";
 import { GradeNav, SamplePreview } from "@/components/chosung-parts";
 import { QUIZ_SECTION, ToolShell, type FaqItem } from "@/components/tool-shell";
 import { GRADE_INFO, GRADE_THEME } from "@/lib/chosung-info";
@@ -72,9 +74,20 @@ export default async function ChosungQuizGradePage({ params }: Props) {
       parents={[{ name: "초성 퀴즈", path: CHOSUNG_HUB_PATH }]}
       explanationTitle={`${grade}학년 수준 낱말`}
       exampleTitle={`${grade}학년 문제 미리 보기`}
-      explanation={info.intro.map((text) => (
-        <p key={text}>{text}</p>
-      ))}
+      explanation={
+        <>
+          {info.intro.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+          <LevelGuideSection
+            guide={CHOSUNG_GUIDES[grade]}
+            accent={GRADE_THEME[grade].accent}
+            soft={GRADE_THEME[grade].soft}
+            border={GRADE_THEME[grade].border}
+            text={GRADE_THEME[grade].text}
+          />
+        </>
+      }
       example={
         <>
           <p>

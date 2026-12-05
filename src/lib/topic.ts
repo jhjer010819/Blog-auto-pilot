@@ -51,6 +51,19 @@ export function isListedPost(post: Pick<Post, "title" | "category" | "descriptio
   return ON_TOPIC_KEYWORDS.some((keyword) => haystack.includes(keyword));
 }
 
+/**
+ * 검색엔진 색인에 올릴 글인지 정한다. 글 front matter의 noindex: true 하나로 끄고 켠다.
+ * noindex 글은 robots noindex 메타가 붙고 sitemap.xml에서 빠진다. 글 주소와 본문은 지우지 않는다.
+ * 목록 노출(listed)과는 따로 움직인다: 목록에 올라도 noindex일 수 있고, 목록에서 빠져도 색인될 수 있다.
+ */
+export function isIndexablePost(post: Pick<Post, "noindex">) {
+  return post.noindex !== true;
+}
+
+export function getIndexablePosts() {
+  return getPosts().filter(isIndexablePost);
+}
+
 export function getListedPosts() {
   return getPosts().filter(isListedPost);
 }

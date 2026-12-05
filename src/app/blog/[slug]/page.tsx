@@ -9,7 +9,7 @@ import { hasRenderableImage } from "@/lib/home";
 import { localImageSize } from "@/lib/image-size";
 import { categoryPath, pageUrl, postPath } from "@/lib/paths";
 import { getPost, getPosts, type Post } from "@/lib/posts";
-import { relatedLinksFor } from "@/lib/topic";
+import { isIndexablePost, relatedLinksFor } from "@/lib/topic";
 import {
   absoluteUrl,
   defaultOgImage,
@@ -52,6 +52,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     title: post.title,
     description: post.description,
     alternates: { canonical },
+    ...(isIndexablePost(post) ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       type: "article",
       title: post.title,

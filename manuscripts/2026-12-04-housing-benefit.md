@@ -3,6 +3,7 @@ title: 주거급여 신청자격 소득인정액 기준 한눈에 – 월세 사
 category: 정부혜택
 description: 2026년 주거급여의 소득인정액 선정기준(기준 중위소득 48%)과 임차급여 기준임대료, 자기부담분, 신청 방법을 월세 가구 기준으로 3단계로 정리했습니다.
 slug: jugeogeubyeo-sincheong-jagyeok-sodeuk-injeongaek-gijun
+noindex: true
 date: 2026-12-04
 cover: /images/housing-benefit.jpg
 ---

@@ -3,6 +3,7 @@ title: 장례비 지원금(장제급여) 받는 방법, 기초생활수급자 �
 category: 정부혜택
 description: 생계·의료·주거급여 수급자가 사망했을 때 장례를 치른 사람이 받는 장제급여의 2026년 지원 금액, 신청 조건, 신청 방법과 필요 서류를 공식 자료를 바탕으로 정리했습니다.
 slug: jangnyebi-jiwongeum-jangjegeubyeo-badneun-bangbeop-sincheong-jogeon-seoryu
+noindex: true
 date: 2026-11-16
 cover: /images/jangje-geumyeo.jpg
 ---

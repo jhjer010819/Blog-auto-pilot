@@ -3,6 +3,7 @@ title: 배추 효능 만성 위염 환자가 알아야 할 섭취법 5가지
 category: 건강
 description: 만성 위염이 있을 때 배추를 어떻게 먹으면 좋은지, 공식 식사 안내와 영양 성분을 바탕으로 섭취법 5가지를 정리했습니다.
 slug: baechu-hyoneung-manseong-wiyeom-hwanja-seopchwibeop-5gaji
+noindex: true
 date: 2026-11-14
 cover: /images/cabbage-gastritis.jpg
 ---
