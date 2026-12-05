@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ChosungQuiz } from "@/components/chosung-quiz";
 import { GradeNav, SamplePreview } from "@/components/chosung-parts";
 import { ToolShell, type FaqItem } from "@/components/tool-shell";
-import { GRADE_INFO } from "@/lib/chosung-info";
+import { GRADE_INFO, GRADE_THEME } from "@/lib/chosung-info";
 import { GRADES, gradeFromSlug, gradePath, gradeSlug, WORDS_BY_GRADE } from "@/lib/chosung-words";
 import { pageUrl } from "@/lib/paths";
 import { TOOLS } from "@/lib/tools";
@@ -60,8 +60,8 @@ export default async function ChosungQuizGradePage({ params }: Props) {
       name={`초등 ${grade}학년 초성 퀴즈`}
       description={info.description}
       path={gradePath(grade)}
-      accent={tool.theme.accent}
-      kicker={`어휘력 · ${grade}학년`}
+      accent={GRADE_THEME[grade].accent}
+      kicker={`어휘력 · ${GRADE_THEME[grade].emoji} ${grade}학년`}
       faqs={faqs}
       sources={[
         { title: "국립국어원 표준국어대사전", href: "https://stdict.korean.go.kr/", external: true },
@@ -76,13 +76,16 @@ export default async function ChosungQuizGradePage({ params }: Props) {
       ))}
       example={
         <>
-          <p>초성과 뜻풀이를 보고 답을 떠올리는 방식이에요. 실제 퀴즈에는 이 낱말 외에도 더 많은 낱말이 섞여 나옵니다.</p>
+          <p>
+            초성과 뜻풀이를 보고 답을 떠올리는 방식이에요. 정답은 &lsquo;정답 보기&rsquo;를 눌러 확인할 수 있고, 실제
+            퀴즈에는 이 낱말 외에도 더 많은 낱말이 섞여 나옵니다.
+          </p>
           <SamplePreview grade={grade} />
+          <GradeNav grade={grade} />
         </>
       }
     >
       <ChosungQuiz grade={grade} />
-      <GradeNav grade={grade} />
     </ToolShell>
   );
 }

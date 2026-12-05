@@ -61,7 +61,7 @@ export const TOOLS: Tool[] = [
     imageAlt: "초등 입학·학년 계산기 일러스트",
     theme: { accent: "#2563eb", soft: "#eff6ff", text: "#1d4ed8", border: "#bfdbfe" },
     topicKeywords: ["입학", "취학", "예비소집", "학년도", "늘봄"],
-    relatedToolIds: ["timetable", "yebangjeopjong"],
+    relatedToolIds: ["chosung-quiz", "yebangjeopjong"],
   },
   {
     id: "yebangjeopjong",
@@ -74,7 +74,7 @@ export const TOOLS: Tool[] = [
     imageAlt: "영유아·아이 예방접종 일정 계산기 일러스트",
     theme: { accent: "#0f766e", soft: "#f0fdfa", text: "#0f766e", border: "#99f6e4" },
     topicKeywords: ["예방접종", "접종", "인플루엔자", "독감", "백신", "취학"],
-    relatedToolIds: ["chodeung-iphak", "timetable"],
+    relatedToolIds: ["chodeung-iphak", "chosung-quiz"],
   },
   {
     id: "fieldtrip",

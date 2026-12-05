@@ -1,6 +1,26 @@
 import type { FaqItem } from "@/components/tool-shell";
 import type { Grade } from "./chosung-words";
 
+export type GradeTheme = {
+  accent: string;
+  soft: string;
+  text: string;
+  border: string;
+  deep: string;
+  emoji: string;
+};
+
+/** 학년마다 부드러운 파스텔. 버튼 글자는 흰색, 본문은 짙은 글자로 대비를 맞춘다. */
+export const GRADE_THEME: Record<Grade, GradeTheme> = {
+  1: { accent: "#c2472c", soft: "#fff3ee", text: "#9a3412", border: "#fdcbb8", deep: "#9a3412", emoji: "🍎" },
+  2: { accent: "#b45309", soft: "#fff8e8", text: "#854d0e", border: "#f5d48a", deep: "#854d0e", emoji: "🌈" },
+  3: { accent: "#15803d", soft: "#eefaf1", text: "#166534", border: "#b6e3c2", deep: "#166534", emoji: "🌿" },
+  4: { accent: "#16649c", soft: "#eef7fd", text: "#075985", border: "#b5d8f0", deep: "#075985", emoji: "🔭" },
+  5: { accent: "#6b5cd6", soft: "#f4f2fd", text: "#4c1d95", border: "#d4cef6", deep: "#5546b8", emoji: "💡" },
+  6: { accent: "#c026d3", soft: "#fdf4ff", text: "#86198f", border: "#f0abfc", deep: "#a21caf", emoji: "⭐" },
+};
+
+
 export type GradeInfo = {
   /** 한 줄 성격. 허브 학년 카드에 쓴다. */
   tagline: string;

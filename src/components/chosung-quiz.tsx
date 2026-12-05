@@ -10,11 +10,8 @@ import {
   QUESTIONS_PER_PLAY,
   type QuizWord,
 } from "@/lib/chosung";
+import { GRADE_THEME } from "@/lib/chosung-info";
 import { gradePath, WORDS_BY_GRADE, type Grade } from "@/lib/chosung-words";
-
-const ACCENT = "#c026d3";
-const SOFT = "#fdf4ff";
-const BORDER = "#f5d0fe";
 
 type Status = "correct" | "hinted" | "revealed" | "skipped";
 type Answered = { entry: QuizWord; status: Status };
@@ -28,13 +25,14 @@ const STATUS_LABEL: Record<Status, string> = {
 };
 
 function praise(score: number) {
-  if (score === QUESTIONS_PER_PLAY) return "만점이에요! 낱말 박사 😄";
-  if (score >= 8) return "아주 잘했어요! 거의 다 맞혔어요.";
+  if (score === QUESTIONS_PER_PLAY) return "만점이에요! 낱말 박사예요 😄";
+  if (score >= 8) return "대단해요! 거의 다 맞혔어요.";
   if (score >= 5) return "잘했어요! 틀린 낱말은 뜻을 다시 읽어 봐요.";
   return "괜찮아요. 뜻을 읽고 한 번 더 도전해 봐요!";
 }
 
 export function ChosungQuiz({ grade }: { grade: Grade }) {
+  const theme = GRADE_THEME[grade];
   const [phase, setPhase] = useState<"ready" | "play" | "result">("ready");
   const [questions, setQuestions] = useState<QuizWord[]>([]);
   const [index, setIndex] = useState(0);
@@ -133,20 +131,20 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
     <section
       ref={rootRef}
       aria-label={`${grade}학년 초성 퀴즈`}
-      className="scroll-mt-20 rounded-[22px] bg-white px-4 py-5 shadow-[0_8px_28px_rgba(18,20,23,0.04)] sm:px-8 sm:py-8"
-      style={{ border: `1px solid ${BORDER}` }}
+      className="scroll-mt-20 rounded-[28px] bg-white px-4 py-6 shadow-[0_8px_28px_rgba(18,20,23,0.04)] sm:px-8 sm:py-8"
+      style={{ border: `2px solid ${theme.border}`, background: `linear-gradient(180deg, ${theme.soft} 0%, #ffffff 88px)` }}
     >
       {phase === "ready" ? (
         <div className="flex flex-col items-center gap-4 py-2 text-center">
           <span
-            className="grid h-16 w-16 place-items-center rounded-2xl text-[28px] font-extrabold"
-            style={{ background: SOFT, color: ACCENT, border: `2px solid ${BORDER}` }}
+            className="grid h-[72px] w-[72px] place-items-center rounded-[24px] bg-white text-[36px] leading-none"
+            style={{ border: `2px solid ${theme.border}`, boxShadow: `0 4px 0 ${theme.border}` }}
             aria-hidden="true"
           >
-            {grade}
+            {theme.emoji}
           </span>
           <div>
-            <h2 className="text-[20px] font-extrabold tracking-[-0.03em] text-[#121417]">
+            <h2 className="text-[22px] font-extrabold tracking-[-0.03em] text-[#121417]">
               {grade}학년 초성 퀴즈, 열 문제
             </h2>
             <p className="mt-2 text-[15px] leading-7 text-[#5c6675]">
@@ -156,8 +154,8 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
           <button
             type="button"
             onClick={start}
-            className="h-14 w-full max-w-[360px] rounded-2xl text-[18px] font-extrabold text-white active:scale-[0.99]"
-            style={{ background: ACCENT }}
+            className="h-16 w-full max-w-[360px] rounded-full text-[18px] font-extrabold text-white active:translate-y-[2px]"
+            style={{ background: theme.accent, boxShadow: `0 4px 0 ${theme.deep}` }}
           >
             시작하기
           </button>
@@ -171,42 +169,68 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
         <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
           <div>
             <div className="flex items-center justify-between text-[14px] font-bold text-[#5c6675]">
-              <span>{grade}학년 초성 퀴즈</span>
-              <span style={{ color: ACCENT }}>
+              <span>
+                {theme.emoji} {grade}학년
+              </span>
+              <span style={{ color: theme.text }}>
                 {index + 1} / {questions.length}
               </span>
             </div>
-            <div
-              className="mt-2 h-2 overflow-hidden rounded-full"
-              style={{ background: SOFT }}
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={questions.length}
-              aria-valuenow={index + 1}
-              aria-label="진행 상황"
-            >
-              <div
-                className="h-full rounded-full transition-all"
-                style={{ width: `${((index + 1) / questions.length) * 100}%`, background: ACCENT }}
-              />
-            </div>
+            <ol className="mt-3 flex items-center justify-center gap-1.5" aria-label="진행 상황">
+              {questions.map((item, position) => {
+                const done = position < index || (position === index && locked);
+                const currentDot = position === index;
+                const good =
+                  position < answered.length &&
+                  (answered[position].status === "correct" || answered[position].status === "hinted");
+                return (
+                  <li key={item.word}>
+                    <span
+                      className={`block rounded-full transition-transform ${currentDot ? "h-3.5 w-3.5" : "h-2.5 w-2.5"}`}
+                      style={{
+                        background: done ? (good || (currentDot && feedback === "correct") ? theme.accent : "#cbd5e1") : currentDot ? theme.accent : theme.border,
+                        boxShadow: currentDot ? `0 0 0 4px ${theme.soft}` : undefined,
+                      }}
+                      aria-current={currentDot ? "step" : undefined}
+                    >
+                      <span className="sr-only">
+                        {position + 1}번{currentDot ? ", 지금 문제" : done ? ", 끝낸 문제" : ""}
+                      </span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
 
           <div
-            className={`flex flex-wrap items-center justify-center gap-2 py-1 ${feedback === "wrong" ? "chosung-shake" : ""}`}
+            className={`flex flex-wrap items-center justify-center gap-2.5 py-2 ${
+              feedback === "wrong" ? "chosung-shake" : feedback === "correct" ? "chosung-pop" : ""
+            }`}
             aria-label={`초성 ${chosungLetters(current.word).join(" ")}`}
           >
             {chosungLetters(current.word).map((letter, position) => {
               const revealed = locked || position < hintsUsed;
               const char = Array.from(current.word)[position];
+              const correctLook = feedback === "correct";
               return (
                 <span
                   key={`${index}-${position}`}
-                  className="grid h-[68px] w-[56px] place-items-center rounded-2xl text-[34px] font-extrabold sm:h-[76px] sm:w-[64px] sm:text-[38px]"
+                  className="grid h-[76px] w-[62px] place-items-center rounded-[22px] text-[36px] font-extrabold sm:h-[84px] sm:w-[70px] sm:text-[40px]"
                   style={
                     revealed
-                      ? { background: ACCENT, color: "#fff" }
-                      : { background: SOFT, color: ACCENT, border: `2px solid ${BORDER}` }
+                      ? {
+                          background: correctLook ? theme.accent : theme.accent,
+                          color: "#fff",
+                          border: `2px solid ${theme.deep}`,
+                          boxShadow: `0 5px 0 ${theme.deep}`,
+                        }
+                      : {
+                          background: "#fff",
+                          color: theme.text,
+                          border: `2px solid ${theme.border}`,
+                          boxShadow: `0 5px 0 ${theme.border}`,
+                        }
                   }
                 >
                   {revealed ? char : letter}
@@ -216,10 +240,10 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
           </div>
 
           <p
-            className="rounded-2xl px-4 py-3 text-center text-[16px] font-semibold leading-7 text-[#3f4754]"
-            style={{ background: "#f8fafc", border: "1px solid #e8edf3" }}
+            className="rounded-[22px] bg-white px-4 py-3.5 text-center text-[16px] font-semibold leading-7 text-[#3f4754]"
+            style={{ border: `1.5px solid ${theme.border}` }}
           >
-            <span className="mr-1.5 text-[13px] font-extrabold" style={{ color: ACCENT }}>
+            <span className="mr-1.5 text-[13px] font-extrabold" style={{ color: theme.text }}>
               뜻
             </span>
             {current.hint}
@@ -244,23 +268,23 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
               autoCorrect="off"
               spellCheck={false}
               placeholder="여기에 낱말을 써요"
-              className="h-14 w-full rounded-2xl border-2 bg-white px-4 text-center text-[22px] font-bold text-[#121417] outline-none placeholder:text-[16px] placeholder:font-medium placeholder:text-[#b6bdc9] disabled:bg-[#f8fafc]"
-              style={{ borderColor: feedback === "wrong" ? "#ef4444" : BORDER }}
+              className="h-16 w-full rounded-[22px] border-2 bg-white px-4 text-center text-[22px] font-bold text-[#121417] outline-none placeholder:text-[16px] placeholder:font-medium placeholder:text-[#b6bdc9] disabled:bg-[#fafafa]"
+              style={{
+                borderColor: feedback === "wrong" ? "#dc2626" : feedback === "correct" ? theme.accent : theme.border,
+              }}
             />
           </label>
 
-          <p role="status" aria-live="polite" className="min-h-[28px] text-center text-[15px] font-bold">
-            {feedback === "wrong" ? (
-              <span className="text-[#dc2626]">아쉬워요! 다시 한번 생각해 볼까요?</span>
-            ) : null}
+          <p role="status" aria-live="polite" className="min-h-[28px] text-center text-[16px] font-extrabold">
+            {feedback === "wrong" ? <span className="text-[#b91c1c]">아쉬워요! 다시 한번 생각해 볼까요?</span> : null}
             {feedback === "correct" ? (
-              <span className="text-[#15803d]">
-                정답이에요! 🎉 <span className="text-[#121417]">{current.word}</span>
+              <span style={{ color: theme.deep }}>
+                정답이에요! <span className="text-[#121417]">{current.word}</span>
               </span>
             ) : null}
             {feedback === "revealed" ? (
               <span className="text-[#121417]">
-                정답은 <span style={{ color: ACCENT }}>{current.word}</span> 이에요.
+                정답은 <span style={{ color: theme.text }}>{current.word}</span> 이에요.
               </span>
             ) : null}
           </p>
@@ -269,8 +293,8 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
             <button
               ref={nextRef}
               type="submit"
-              className="h-14 w-full rounded-2xl text-[18px] font-extrabold text-white active:scale-[0.99]"
-              style={{ background: ACCENT }}
+              className="h-16 w-full rounded-full text-[18px] font-extrabold text-white active:translate-y-[2px]"
+              style={{ background: theme.accent, boxShadow: `0 4px 0 ${theme.deep}` }}
             >
               {index + 1 >= questions.length ? "결과 보기" : "다음 문제"}
             </button>
@@ -278,19 +302,20 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
             <>
               <button
                 type="submit"
-                className="h-14 w-full rounded-2xl text-[18px] font-extrabold text-white active:scale-[0.99]"
-                style={{ background: ACCENT }}
+                className="h-16 w-full rounded-full text-[18px] font-extrabold text-white active:translate-y-[2px]"
+                style={{ background: theme.accent, boxShadow: `0 4px 0 ${theme.deep}` }}
               >
                 확인
               </button>
               <div className="grid grid-cols-3 gap-2">
                 <SecondaryButton
+                  theme={theme}
                   onClick={showHint}
                   disabled={hintsUsed >= maxHints(current.word)}
                   label={`힌트 ${hintsUsed}/${maxHints(current.word)}`}
                 />
-                <SecondaryButton onClick={reveal} label="정답 보기" />
-                <SecondaryButton onClick={skip} label="넘어가기" />
+                <SecondaryButton theme={theme} onClick={reveal} label="정답 보기" />
+                <SecondaryButton theme={theme} onClick={skip} label="넘어가기" />
               </div>
             </>
           )}
@@ -300,26 +325,31 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
       {phase === "result" ? (
         <div className="flex flex-col gap-5">
           <div className="text-center">
-            <p className="text-[14px] font-bold text-[#5c6675]">{grade}학년 초성 퀴즈 결과</p>
-            <p className="mt-1 text-[48px] font-extrabold leading-none tracking-[-0.04em]" style={{ color: ACCENT }}>
+            <p className="text-[28px] leading-none" aria-hidden="true">
+              {score === QUESTIONS_PER_PLAY ? "😄" : score >= 8 ? "🌟" : score >= 5 ? "😊" : "💪"}
+            </p>
+            <p className="mt-2 text-[14px] font-bold text-[#5c6675]">
+              {theme.emoji} {grade}학년 초성 퀴즈 결과
+            </p>
+            <p className="mt-1 text-[52px] font-extrabold leading-none tracking-[-0.04em]" style={{ color: theme.accent }}>
               {score}
               <span className="text-[24px] text-[#8b93a1]"> / {answered.length}</span>
             </p>
             <p className="mt-3 text-[16px] font-bold text-[#121417]">{praise(score)}</p>
           </div>
 
-          <ol className="border-t border-[#e8edf3]">
+          <ol className="border-t" style={{ borderColor: theme.border }}>
             {answered.map(({ entry, status }, position) => {
               const good = status === "correct" || status === "hinted";
               return (
-                <li key={entry.word} className="flex items-start gap-3 border-b border-[#e8edf3] py-3">
+                <li key={entry.word} className="flex items-start gap-3 border-b py-3" style={{ borderColor: theme.border }}>
                   <span className="mt-0.5 w-5 shrink-0 text-right text-[13px] font-bold text-[#8b93a1]">
                     {position + 1}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-baseline gap-x-2">
                       <span className="text-[17px] font-extrabold tracking-[-0.03em] text-[#121417]">{entry.word}</span>
-                      <span className="text-[13px] font-bold tracking-[0.1em] text-[#a21caf]">
+                      <span className="text-[13px] font-bold tracking-[0.1em]" style={{ color: theme.text }}>
                         {chosungLetters(entry.word).join("")}
                       </span>
                     </span>
@@ -329,7 +359,7 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
                     className="mt-0.5 shrink-0 rounded-full px-2.5 py-1 text-[12px] font-extrabold"
                     style={
                       good
-                        ? { background: "#dcfce7", color: "#166534" }
+                        ? { background: theme.soft, color: theme.deep }
                         : { background: "#f1f5f9", color: "#475569" }
                     }
                   >
@@ -344,34 +374,42 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
             <button
               type="button"
               onClick={start}
-              className="h-14 w-full rounded-2xl text-[18px] font-extrabold text-white active:scale-[0.99]"
-              style={{ background: ACCENT }}
+              className="h-16 w-full rounded-full text-[18px] font-extrabold text-white active:translate-y-[2px]"
+              style={{ background: theme.accent, boxShadow: `0 4px 0 ${theme.deep}` }}
             >
               다시 도전하기
             </button>
             <div className="grid grid-cols-2 gap-2">
               <Link
                 href="/tools/chosung-quiz/"
-                className="grid h-12 place-items-center rounded-2xl text-[15px] font-bold"
-                style={{ background: SOFT, color: ACCENT, border: `1px solid ${BORDER}` }}
+                className="grid h-14 place-items-center rounded-[22px] text-[15px] font-extrabold"
+                style={{ background: theme.soft, color: theme.text, border: `1.5px solid ${theme.border}` }}
               >
                 다른 학년 고르기
               </Link>
               {grade < 6 ? (
                 <Link
                   href={gradePath((grade + 1) as Grade)}
-                  className="grid h-12 place-items-center rounded-2xl text-[15px] font-bold"
-                  style={{ background: SOFT, color: ACCENT, border: `1px solid ${BORDER}` }}
+                  className="grid h-14 place-items-center rounded-[22px] text-[15px] font-extrabold"
+                  style={{
+                    background: GRADE_THEME[(grade + 1) as Grade].soft,
+                    color: GRADE_THEME[(grade + 1) as Grade].text,
+                    border: `1.5px solid ${GRADE_THEME[(grade + 1) as Grade].border}`,
+                  }}
                 >
-                  {grade + 1}학년 도전 →
+                  {grade + 1}학년 {GRADE_THEME[(grade + 1) as Grade].emoji}
                 </Link>
               ) : (
                 <Link
                   href={gradePath(5)}
-                  className="grid h-12 place-items-center rounded-2xl text-[15px] font-bold"
-                  style={{ background: SOFT, color: ACCENT, border: `1px solid ${BORDER}` }}
+                  className="grid h-14 place-items-center rounded-[22px] text-[15px] font-extrabold"
+                  style={{
+                    background: GRADE_THEME[5].soft,
+                    color: GRADE_THEME[5].text,
+                    border: `1.5px solid ${GRADE_THEME[5].border}`,
+                  }}
                 >
-                  5학년 도전
+                  5학년 {GRADE_THEME[5].emoji}
                 </Link>
               )}
             </div>
@@ -386,18 +424,20 @@ function SecondaryButton({
   label,
   onClick,
   disabled,
+  theme,
 }: {
   label: string;
   onClick: () => void;
   disabled?: boolean;
+  theme: { border: string; text: string; soft: string };
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="h-12 rounded-2xl bg-white px-1 text-[15px] font-bold disabled:opacity-40"
-      style={{ border: `2px solid ${BORDER}`, color: "#a21caf" }}
+      className="h-14 rounded-[22px] bg-white px-1 text-[15px] font-extrabold disabled:opacity-40"
+      style={{ border: `2px solid ${theme.border}`, color: theme.text, background: theme.soft }}
     >
       {label}
     </button>
