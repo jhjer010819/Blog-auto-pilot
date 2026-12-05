@@ -171,6 +171,53 @@ class PublishTests(unittest.TestCase):
                 (root / "content" / "posts" / "same-slug.html").read_text(encoding="utf-8"),
             )
 
+    def test_noindex_flag_is_written_and_survives_republish(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            place_cover(root)
+            flagged = root / "flagged.md"
+            plain = root / "plain.md"
+            write_text(
+                flagged,
+                "---\nnoindex: true\n---\n# 색인 제외 글\n\n본문입니다.\n",
+            )
+            write_text(plain, "# 색인 제외 글\n\n본문을 고쳐 다시 올립니다.\n")
+            common = [
+                "--category", "생활정보", "--slug", "noindex-slug", "--date", "2026-11-10",
+                "--no-related", "--cover", "/images/cover.jpg",
+            ]
+            self.assertEqual(run_publish(root, str(flagged), *common).returncode, 0)
+            path = root / "content" / "posts" / "noindex-slug.html"
+            meta, _body = publish.parse_post_file(path.read_text(encoding="utf-8"))
+            self.assertIs(meta["noindex"], True)
+            # 원고에 noindex가 없어도 같은 글을 다시 게시하면 표시가 남는다.
+            self.assertEqual(run_publish(root, str(plain), *common).returncode, 0)
+            meta, body = publish.parse_post_file(path.read_text(encoding="utf-8"))
+            self.assertIs(meta["noindex"], True)
+            self.assertIn("본문을 고쳐 다시 올립니다.", body)
+            # 원고에서 noindex: false로 적으면 다시 색인 대상이 된다.
+            reopen = root / "reopen.md"
+            write_text(reopen, "---\nnoindex: false\n---\n# 색인 제외 글\n\n본문입니다.\n")
+            self.assertEqual(run_publish(root, str(reopen), *common).returncode, 0)
+            meta, _body = publish.parse_post_file(path.read_text(encoding="utf-8"))
+            self.assertIs(meta["noindex"], False)
+
+    def test_noindex_not_set_by_default(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            place_cover(root)
+            source = root / "p.md"
+            write_text(source, "# 평범한 글\n\n본문입니다.\n")
+            result = run_publish(
+                root, str(source), "--category", "생활정보", "--slug", "plain-slug",
+                "--date", "2026-11-10", "--no-related", "--cover", "/images/cover.jpg",
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            meta, _body = publish.parse_post_file(
+                (root / "content" / "posts" / "plain-slug.html").read_text(encoding="utf-8")
+            )
+            self.assertNotIn("noindex", meta)
+
     def test_auto_related_uses_newest_posts_and_skips_self(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

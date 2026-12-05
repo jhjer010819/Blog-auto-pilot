@@ -3,6 +3,7 @@ title: 2027 공인회계사 시험 일정과 응시 자격 총정리, 학점·�
 category: 교육
 description: 2027년 제62회 공인회계사 시험 서류 접수 기한과 2026년 시험 일정, 회계·경영·경제·IT 학점과 공인영어 점수 등 응시 자격을 금융감독원 공식 자료로 정리했습니다.
 slug: 2027-gonginhoegyesa-siheom-iljeong-eungsi-jagyeok-chongjeongri-hakjeom-yeongeo-jeomsu-gijun
+noindex: true
 date: 2026-11-21
 cover: /images/cpa-siheom.jpg
 ---

@@ -3,6 +3,7 @@ title: 대학 등록금 분할납부 신청 자격 기준
 category: 교육
 description: 고등교육법에 따른 대학 등록금 분할납부의 신청 자격과 제외 대상, 분할 횟수, 학자금대출과의 관계, 미납 시 불이익을 공식 자료로 정리했습니다.
 slug: daehak-deungnokgeum-bunhalnapbu-sincheong-jagyeok-gijun
+noindex: true
 date: 2026-11-24
 cover: /images/tuition-installment.jpg
 ---

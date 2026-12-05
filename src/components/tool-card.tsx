@@ -24,7 +24,7 @@ export function ToolCard({ tool, eager = false }: { tool: Tool; eager?: boolean 
         </span>
         {tool.live && tool.href ? (
           <span className="mt-auto pt-3 text-[13px] font-bold" style={{ color: tool.theme.text }}>
-            {isExternalTool(tool) ? "사이트로 이동 →" : "바로 가기 →"}
+            {tool.introHref ? "사용법 보기 →" : isExternalTool(tool) ? "사이트로 이동 →" : "바로 가기 →"}
           </span>
         ) : (
           <span className="mt-auto pt-3 text-[13px] font-semibold text-[#8b93a1]">곧 열립니다</span>
@@ -38,6 +38,13 @@ export function ToolCard({ tool, eager = false }: { tool: Tool; eager?: boolean 
   const style = { border: `1px solid ${tool.theme.border}` };
 
   if (tool.live && tool.href) {
+    if (tool.introHref) {
+      return (
+        <Link href={tool.introHref} className={className} style={style}>
+          {card}
+        </Link>
+      );
+    }
     if (isExternalTool(tool)) {
       return (
         <a href={tool.href} target="_blank" rel="noopener noreferrer" className={className} style={style}>

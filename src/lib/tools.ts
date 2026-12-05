@@ -12,6 +12,8 @@ export type Tool = {
   href?: string;
   live: boolean;
   external?: boolean;
+  /** 하위 주소에서 열리는 도구를 본 사이트에서 소개하는 페이지. 툴 목록 카드가 이 주소로 먼저 보낸다. */
+  introHref?: string;
   image?: string;
   thumb?: string;
   imageAlt: string;
@@ -30,6 +32,7 @@ export const TOOLS: Tool[] = [
     href: "https://kidgame.mymallow.cloud/",
     live: true,
     external: true,
+    introHref: "/tools/kidgame/",
     image: "/images/tools/kidgame-cover.png",
     thumb: "/images/tools/kidgame-thumb.png",
     imageAlt: "닌텐도 게임 추천 일러스트",
@@ -70,6 +73,7 @@ export const TOOLS: Tool[] = [
     href: "https://fieldtrip.mymallow.cloud/",
     live: true,
     external: true,
+    introHref: "/tools/fieldtrip/",
     image: "/images/tools/fieldtrip-cover.png",
     thumb: "/images/tools/fieldtrip-thumb.png",
     imageAlt: "교외체험학습 문장 메이커 일러스트",
@@ -98,6 +102,7 @@ export const TOOLS: Tool[] = [
     href: "https://timetable.mymallow.cloud/",
     live: true,
     external: true,
+    introHref: "/tools/timetable/",
     image: "/images/tools/timetable-cover.png",
     thumb: "/images/tools/timetable-thumb.png",
     imageAlt: "초등 시간표 일러스트",

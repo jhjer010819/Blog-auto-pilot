@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChoiceQuiz } from "@/components/choice-quiz";
 import { ChoiceLevelNav, ChoiceSamplePreview } from "@/components/choice-quiz-parts";
+import { LevelGuideSection } from "@/components/level-guide-section";
 import { QUIZ_SECTION, ToolShell, type FaqItem } from "@/components/tool-shell";
 import { pageUrl } from "@/lib/paths";
+import { QUIZ_GUIDES } from "@/lib/quiz/guides";
 import {
   CHOICE_QUIZZES,
   getChoiceQuiz,
@@ -88,9 +90,20 @@ export default async function ChoiceQuizLevelPage({ params }: Props) {
       parents={[{ name: quiz.name, path: quizHubPath(quiz) }]}
       explanationTitle={`${meta.label}(${meta.grades}) 수준`}
       exampleTitle={`${meta.label} 문제 미리 보기`}
-      explanation={data.intro.map((text) => (
-        <p key={text}>{text}</p>
-      ))}
+      explanation={
+        <>
+          {data.intro.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+          <LevelGuideSection
+            guide={QUIZ_GUIDES[quiz.slug][level]}
+            accent={quiz.theme.accent}
+            soft={quiz.theme.soft}
+            border={quiz.theme.border}
+            text={quiz.theme.text}
+          />
+        </>
+      }
       example={
         <>
           <p>실제 퀴즈에 나오는 문제 가운데 여섯 개예요. 답을 생각해 본 다음 ‘정답 보기’를 눌러 확인해 보세요.</p>

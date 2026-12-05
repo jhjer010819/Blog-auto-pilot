@@ -3,6 +3,7 @@ title: 기후동행카드 환불 신청 방법 3단계 – 서울 지하철 출�
 category: 정책·제도
 description: 기후동행카드 단기권의 환불을 사용정지, 티머니 카드&페이 환불 신청, 환불액·입금 확인 3단계로 나누어 서울시 공식 안내 기준으로 정리했습니다.
 slug: gihudonghaeng-card-hwanbul-sincheong-bangbeop
+noindex: true
 date: 2026-12-03
 cover: /images/climate-card-refund.jpg
 ---

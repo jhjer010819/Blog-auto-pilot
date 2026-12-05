@@ -3,6 +3,7 @@ title: 실손보험 청구 거절당했을 때 해결방법 3가지 – 보험�
 category: 생활정보
 description: 실손보험 청구가 거절되거나 깎였을 때 거절 사유와 약관을 확인하고, 보험회사 민원과 금융감독원 분쟁조정을 신청하는 절차를 공식 자료를 바탕으로 정리했습니다.
 slug: silson-bohum-cheonggu-geojeol-haegyeol-bangbeop
+noindex: true
 date: 2026-12-01
 cover: /images/silson-bunjaeng.jpg
 ---

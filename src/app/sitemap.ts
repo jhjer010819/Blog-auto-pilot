@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { categoriesInUse, categorySlug } from "@/lib/categories";
 import { getPosts } from "@/lib/posts";
-import { getListedPosts } from "@/lib/topic";
+import { getIndexablePosts, getListedPosts } from "@/lib/topic";
 import { CHOSUNG_HUB_PATH, GRADES, gradePath } from "@/lib/chosung-words";
 import { SITE_URL } from "@/lib/site";
+import { TOOL_INTROS } from "@/lib/tool-intros";
 import { CHOICE_QUIZZES, LEVEL_IDS, levelPath, quizHubPath } from "@/lib/quiz";
 
 export const dynamic = "force-static";
@@ -20,13 +21,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/blog/category/${categorySlug(category)}/`,
       lastModified: listed.find((post) => post.category === category)?.date,
     })),
-    ...posts.map((post) => ({
+    ...getIndexablePosts().map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}/`,
       lastModified: post.date,
     })),
     { url: `${SITE_URL}/tools/`, lastModified: "2026-12-04" },
     { url: `${SITE_URL}/tools/chodeung-iphak/`, lastModified: "2026-12-04" },
     { url: `${SITE_URL}/tools/yebangjeopjong/`, lastModified: "2026-12-04" },
+    ...TOOL_INTROS.map((intro) => ({ url: `${SITE_URL}${intro.path}`, lastModified: "2026-12-05" })),
     { url: `${SITE_URL}/quiz/`, lastModified: "2026-12-05" },
     { url: `${SITE_URL}${CHOSUNG_HUB_PATH}`, lastModified: "2026-12-05" },
     ...GRADES.map((grade) => ({ url: `${SITE_URL}${gradePath(grade)}`, lastModified: "2026-12-05" })),

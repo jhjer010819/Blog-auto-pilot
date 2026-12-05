@@ -3,6 +3,7 @@ title: 전립선비대증 초기증상 체크리스트, 소변이 달라졌을 �
 category: 건강
 description: 소변이 자주 마렵거나 줄기가 약해졌을 때 확인할 전립선비대증 초기증상과, 병원 진료가 필요한 시점, 검사와 치료, 생활 습관을 공식 자료를 바탕으로 정리했습니다.
 slug: jeonripseon-bidaejeung-chogi-jeungsang-chekeuriseuteu-sobyeon-daecheobeop
+noindex: true
 date: 2026-11-15
 cover: /images/prostate-bph.jpg
 ---

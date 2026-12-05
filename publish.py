@@ -43,7 +43,7 @@ POSTS_DIR = Path("content") / "posts"
 DEFAULT_INPUT = Path("inbox") / "post.md"
 META_SCRIPT_ID = "post-meta"
 REQUIRED_META_KEYS = ("title", "category", "date", "cover", "related")
-OPTIONAL_META_KEYS = frozenset({"description", "listed", "tags"})
+OPTIONAL_META_KEYS = frozenset({"description", "listed", "noindex", "tags"})
 RELATED_LIMIT = 3
 # 글의 목적으로 고르는 닫힌 분류. 1단계 트렌드 통 이름(realtime_trending 등)은 분류가 아니다.
 ALLOWED_CATEGORIES = (
@@ -365,11 +365,18 @@ def publish(args: argparse.Namespace) -> Path | None:
     listed = parse_listed_flag(front_matter.get("listed"))
     if listed is not None:
         meta["listed"] = listed
+    destination = root / POSTS_DIR / f"{slug}.html"
+    # noindex는 검색 색인에서 뺀 글 표시다. 원고에 값이 없어도 기존 글 파일의 값을 이어받아,
+    # 같은 제목으로 다시 게시할 때 표시가 조용히 사라지지 않게 한다.
+    noindex = parse_listed_flag(front_matter.get("noindex"), "noindex")
+    if noindex is None:
+        noindex = existing_noindex_flag(destination)
+    if noindex is not None:
+        meta["noindex"] = noindex
     tags = parse_tags_field(front_matter.get("tags"))
     if tags:
         meta["tags"] = tags
     document_html = render_post_file(meta, body_html)
-    destination = root / POSTS_DIR / f"{slug}.html"
     length = manuscript_length(full_markdown)
     print_summary(
         root,
@@ -852,7 +859,7 @@ def _without_disclaimer_class(attrs: str) -> str:
     return nxt
 
 
-def parse_listed_flag(value: object) -> bool | None:
+def parse_listed_flag(value: object, field: str = "listed") -> bool | None:
     if value is None or value == "":
         return None
     if isinstance(value, bool):
@@ -862,7 +869,17 @@ def parse_listed_flag(value: object) -> bool | None:
         return True
     if text in {"false", "no", "0"}:
         return False
-    raise PublishError("front matter listed는 true 또는 false여야 합니다.")
+    raise PublishError(f"front matter {field}는 true 또는 false여야 합니다.")
+
+
+def existing_noindex_flag(destination: Path) -> bool | None:
+    """이미 있는 글 파일의 noindex 값. 파일이 없거나 읽을 수 없으면 None."""
+    try:
+        meta, _body = read_post_meta(destination.read_text(encoding="utf-8"))
+    except (OSError, PublishError, UnicodeError, ValueError):
+        return None
+    value = meta.get("noindex")
+    return value if isinstance(value, bool) else None
 
 
 def parse_tags_field(value: object) -> list[str]:
@@ -893,6 +910,8 @@ def render_post_file(meta: dict, body_html: str) -> str:
         ordered["description"] = description
     if "listed" in meta:
         ordered["listed"] = meta["listed"]
+    if "noindex" in meta:
+        ordered["noindex"] = meta["noindex"]
     if meta.get("tags"):
         ordered["tags"] = meta["tags"]
     ordered["related"] = meta["related"]

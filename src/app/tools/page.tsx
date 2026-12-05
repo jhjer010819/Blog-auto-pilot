@@ -4,7 +4,7 @@ import { pageUrl } from "@/lib/paths";
 import { TOOLS } from "@/lib/tools";
 
 const title = "툴";
-const description = "마이멜로가 만든 도구입니다. 같은 사이트에서 바로 쓰는 계산기와, 각 도구 주소에서 열리는 도구가 있습니다.";
+const description = "마이멜로가 만든 도구입니다. 같은 사이트에서 바로 쓰는 계산기와, 각 도구 주소에서 열리는 도구가 있습니다. 하위 주소의 도구는 카드를 누르면 사용법 안내가 먼저 열립니다.";
 const canonical = pageUrl("/tools/");
 
 export const metadata: Metadata = {

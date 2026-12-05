@@ -3,6 +3,7 @@ title: 대상포진 백신 접종 후 근육통 발열, 병원에 가야 하는 
 category: 건강
 description: 대상포진 백신 접종 후 근육통과 발열이 나타났을 때 집에서 할 수 있는 대처법 4가지와, 바로 병원이나 119를 찾아야 하는 신호를 질병관리청 공식 자료를 바탕으로 정리했습니다.
 slug: daesangpojin-baeksin-jeopjong-hu-geunyukton-balyeol-byeongwon-daecheobeop-4gaji
+noindex: true
 date: 2026-11-18
 cover: /images/daesangpojin-baeksin.jpg
 ---
