@@ -3,7 +3,7 @@ import { postPath } from "./paths";
 import { getPosts, type Post } from "./posts";
 import { absoluteUrl } from "./site";
 import { getListedPosts, isListedPost } from "./topic";
-import { getTool, TOOLS, type Tool } from "./tools";
+import { getTool, QUIZZES, TOOLS, type Tool } from "./tools";
 
 export const RELATED_POST_MIN = 3;
 export const RELATED_POST_MAX = 4;
@@ -102,7 +102,7 @@ export function relatedPostItem(post: Post): RelatedLinkItem {
 export function buildRelatedCatalog(posts: Post[] = getPosts()): RelatedCatalog {
   return {
     tools: Object.fromEntries(
-      TOOLS.map((tool) => {
+      [...TOOLS, ...QUIZZES].map((tool) => {
         const listed = posts.filter(isListedPost);
         return [
           tool.id,

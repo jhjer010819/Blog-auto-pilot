@@ -7,18 +7,23 @@ export type FaqItem = { question: string; answer: string };
 export type RelatedLink = { href: string; title: string; external?: boolean };
 export type Crumb = { name: string; path: string };
 
+export const TOOLS_SECTION: Crumb = { name: "툴", path: "/tools/" };
+export const QUIZ_SECTION: Crumb = { name: "퀴즈", path: "/quiz/" };
+
 export function toolJsonLd({
   name,
   description,
   path,
   faqs,
   parents = [],
+  section = TOOLS_SECTION,
 }: {
   name: string;
   description: string;
   path: string;
   faqs: FaqItem[];
   parents?: Crumb[];
+  section?: Crumb;
 }) {
   const url = `${SITE_URL}${path}`;
   return {
@@ -48,7 +53,7 @@ export function toolJsonLd({
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "홈", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "툴", item: `${SITE_URL}/tools/` },
+          { "@type": "ListItem", position: 2, name: section.name, item: `${SITE_URL}${section.path}` },
           ...parents.map((crumb, index) => ({
             "@type": "ListItem",
             position: 3 + index,
@@ -77,6 +82,7 @@ export function ToolShell({
   explanationTitle = "이 계산기가 하는 일",
   exampleTitle = "계산 예시",
   parents = [],
+  section = TOOLS_SECTION,
 }: {
   name: string;
   description: string;
@@ -92,8 +98,9 @@ export function ToolShell({
   explanationTitle?: string;
   exampleTitle?: string;
   parents?: Crumb[];
+  section?: Crumb;
 }) {
-  const jsonLd = toolJsonLd({ name, description, path, faqs, parents });
+  const jsonLd = toolJsonLd({ name, description, path, faqs, parents, section });
 
   return (
     <main className="flex-1 bg-[#f4f7fb]">
@@ -108,8 +115,8 @@ export function ToolShell({
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <Link href="/tools/" className="font-semibold hover:text-[#0b8ec8]">
-                툴
+              <Link href={section.path} className="font-semibold hover:text-[#0b8ec8]">
+                {section.name}
               </Link>
             </li>
             {parents.map((crumb) => (

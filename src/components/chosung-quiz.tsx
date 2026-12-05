@@ -11,7 +11,7 @@ import {
   type QuizWord,
 } from "@/lib/chosung";
 import { GRADE_THEME } from "@/lib/chosung-info";
-import { gradePath, WORDS_BY_GRADE, type Grade } from "@/lib/chosung-words";
+import { CHOSUNG_HUB_PATH, gradePath, WORDS_BY_GRADE, type Grade } from "@/lib/chosung-words";
 
 type Status = "correct" | "hinted" | "revealed" | "skipped";
 type Answered = { entry: QuizWord; status: Status };
@@ -381,7 +381,7 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
             </button>
             <div className="grid grid-cols-2 gap-2">
               <Link
-                href="/tools/chosung-quiz/"
+                href={CHOSUNG_HUB_PATH}
                 className="grid h-14 place-items-center rounded-[22px] text-[15px] font-extrabold"
                 style={{ background: theme.soft, color: theme.text, border: `1.5px solid ${theme.border}` }}
               >

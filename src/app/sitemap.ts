@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { categoriesInUse, categorySlug } from "@/lib/categories";
 import { getPosts } from "@/lib/posts";
 import { getListedPosts } from "@/lib/topic";
-import { GRADES, gradePath } from "@/lib/chosung-words";
+import { CHOSUNG_HUB_PATH, GRADES, gradePath } from "@/lib/chosung-words";
 import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -26,7 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/tools/`, lastModified: "2026-12-04" },
     { url: `${SITE_URL}/tools/chodeung-iphak/`, lastModified: "2026-12-04" },
     { url: `${SITE_URL}/tools/yebangjeopjong/`, lastModified: "2026-12-04" },
-    { url: `${SITE_URL}/tools/chosung-quiz/`, lastModified: "2026-12-05" },
+    { url: `${SITE_URL}/quiz/`, lastModified: "2026-12-05" },
+    { url: `${SITE_URL}${CHOSUNG_HUB_PATH}`, lastModified: "2026-12-05" },
     ...GRADES.map((grade) => ({ url: `${SITE_URL}${gradePath(grade)}`, lastModified: "2026-12-05" })),
     { url: `${SITE_URL}/about/`, lastModified: "2026-12-04" },
     { url: `${SITE_URL}/privacy/`, lastModified: "2026-11-19" },
