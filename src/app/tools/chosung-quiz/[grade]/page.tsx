@@ -69,7 +69,7 @@ export default async function ChosungQuizGradePage({ params }: Props) {
       ]}
       toolId={tool.id}
       parents={[{ name: "초성 퀴즈", path: "/tools/chosung-quiz/" }]}
-      explanationTitle={`${grade}학년 단계에서 만나는 낱말`}
+      explanationTitle={`${grade}학년 수준 낱말`}
       exampleTitle={`${grade}학년 문제 미리 보기`}
       explanation={info.intro.map((text) => (
         <p key={text}>{text}</p>

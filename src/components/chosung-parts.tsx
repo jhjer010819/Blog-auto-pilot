@@ -121,7 +121,6 @@ export function GradePicker() {
       <h2 className="text-[18px] font-extrabold tracking-[-0.03em] text-[#121417] sm:text-[20px]">
         학년을 골라 시작해요
       </h2>
-      <p className="mt-1 text-[15px] leading-6 text-[#5c6675]">한 판은 열 문제예요. 학년이 올라갈수록 어려워져요.</p>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {GRADES.map((grade) => {
           const theme = GRADE_THEME[grade];
