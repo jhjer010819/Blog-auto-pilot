@@ -1,21 +1,24 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { serializeJsonLd, SITE_NAME, SITE_URL } from "@/lib/site";
 import { ToolRelatedFooter } from "./tool-related-footer";
 
 export type FaqItem = { question: string; answer: string };
 export type RelatedLink = { href: string; title: string; external?: boolean };
+export type Crumb = { name: string; path: string };
 
 export function toolJsonLd({
   name,
   description,
   path,
   faqs,
+  parents = [],
 }: {
   name: string;
   description: string;
   path: string;
   faqs: FaqItem[];
+  parents?: Crumb[];
 }) {
   const url = `${SITE_URL}${path}`;
   return {
@@ -46,7 +49,13 @@ export function toolJsonLd({
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "홈", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: "툴", item: `${SITE_URL}/tools/` },
-          { "@type": "ListItem", position: 3, name, item: url },
+          ...parents.map((crumb, index) => ({
+            "@type": "ListItem",
+            position: 3 + index,
+            name: crumb.name,
+            item: `${SITE_URL}${crumb.path}`,
+          })),
+          { "@type": "ListItem", position: 3 + parents.length, name, item: url },
         ],
       },
     ],
@@ -65,6 +74,9 @@ export function ToolShell({
   children,
   explanation,
   example,
+  explanationTitle = "이 계산기가 하는 일",
+  exampleTitle = "계산 예시",
+  parents = [],
 }: {
   name: string;
   description: string;
@@ -77,8 +89,11 @@ export function ToolShell({
   children: ReactNode;
   explanation: ReactNode;
   example: ReactNode;
+  explanationTitle?: string;
+  exampleTitle?: string;
+  parents?: Crumb[];
 }) {
-  const jsonLd = toolJsonLd({ name, description, path, faqs });
+  const jsonLd = toolJsonLd({ name, description, path, faqs, parents });
 
   return (
     <main className="flex-1 bg-[#f4f7fb]">
@@ -97,6 +112,16 @@ export function ToolShell({
                 툴
               </Link>
             </li>
+            {parents.map((crumb) => (
+              <Fragment key={crumb.path}>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <Link href={crumb.path} className="font-semibold hover:text-[#0b8ec8]">
+                    {crumb.name}
+                  </Link>
+                </li>
+              </Fragment>
+            ))}
             <li aria-hidden="true">/</li>
             <li className="font-semibold text-[#121417]">{name}</li>
           </ol>
@@ -117,8 +142,8 @@ export function ToolShell({
 
         {children}
 
-        <Section title="이 계산기가 하는 일">{explanation}</Section>
-        <Section title="계산 예시">{example}</Section>
+        <Section title={explanationTitle}>{explanation}</Section>
+        <Section title={exampleTitle}>{example}</Section>
 
         <Section title="자주 묻는 질문">
           <dl className="flex flex-col gap-5">

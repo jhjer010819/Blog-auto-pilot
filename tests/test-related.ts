@@ -24,8 +24,8 @@ function eq(actual: unknown, expected: unknown, label: string) {
 
 eq(
   HOME_TOOLS.map((tool) => tool.id),
-  ["timetable", "kidgame", "chodeung-iphak", "yebangjeopjong", "fieldtrip"],
-  "홈 툴 순서는 시간표, 닌텐도, 입학, 예방접종, 체험학습이다",
+  ["timetable", "kidgame", "chosung-quiz", "chodeung-iphak", "yebangjeopjong", "fieldtrip"],
+  "홈 툴 순서는 시간표, 닌텐도, 초성 퀴즈, 입학, 예방접종, 체험학습이다",
 );
 
 const vaccination = getTool("yebangjeopjong")!;
