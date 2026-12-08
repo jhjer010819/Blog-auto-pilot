@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PostBrowser } from "@/components/post-browser";
-import { categoriesInUse, categoryFromSlug, categorySlug } from "@/lib/categories";
+import { categoriesInUse, categoryFromSlug, categorySlug, MIN_INDEXED_CATEGORY_POSTS } from "@/lib/categories";
 import { pageUrl, categoryPath } from "@/lib/paths";
 import { getPosts } from "@/lib/posts";
 import { getListedPosts } from "@/lib/topic";
@@ -22,10 +22,12 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   if (!name) return { title: "없는 분류" };
   const description = `${name} 글을 모았습니다.`;
   const canonical = pageUrl(categoryPath(slug));
+  const count = getListedPosts().filter((post) => post.category === name).length;
   return {
     title: name,
     description,
     alternates: { canonical },
+    ...(count < MIN_INDEXED_CATEGORY_POSTS ? { robots: { index: false, follow: true } } : {}),
     openGraph: { title: name, description, url: canonical },
   };
 }

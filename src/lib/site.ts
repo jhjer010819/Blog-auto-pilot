@@ -9,6 +9,11 @@ export const DEFAULT_OG_WIDTH = 1200;
 export const DEFAULT_OG_HEIGHT = 630;
 export const LOGO_IMAGE = "/logo.png";
 export const LOGO_SIZE = 512;
+export const AUTHOR = {
+  name: "김제리",
+  role: "15년 차 게임 기획자, 초등학생 아들을 키우는 워킹맘",
+  path: "/about/",
+};
 export const ADSENSE_ACCOUNT = "ca-pub-5854572232694460";
 
 export const defaultOgImage = {

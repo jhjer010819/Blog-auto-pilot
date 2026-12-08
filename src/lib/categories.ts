@@ -45,3 +45,13 @@ export function categoriesInUse(posts: Post[]) {
 export function categoryTone(category: string) {
   return TONE[category] ?? { bg: "#e7f6fd", fg: "#0369a1" };
 }
+
+// A category page is indexed only once it lists enough posts to stand on its own.
+// Below that it is a near-empty list, which search engines and ad reviewers read as thin.
+export const MIN_INDEXED_CATEGORY_POSTS = 3;
+
+export function indexedCategories(posts: Post[]) {
+  return categoriesInUse(posts).filter(
+    (category) => posts.filter((post) => post.category === category).length >= MIN_INDEXED_CATEGORY_POSTS,
+  );
+}

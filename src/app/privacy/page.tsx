@@ -9,7 +9,7 @@ export const metadata = infoMetadata(
 
 export default function PrivacyPage() {
   return (
-    <InfoPage kicker="개인정보" title="개인정보 처리방침" lede="시행일 2026년 11월 12일">
+    <InfoPage kicker="개인정보" title="개인정보 처리방침" lede="시행일 2026년 11월 12일 · 개정일 2026년 12월 8일">
       <p>
         마이멜로(MyMallow, 이하 “운영자”)는 이 사이트(
         <a href="https://mymallow.cloud/">https://mymallow.cloud/</a>
@@ -34,7 +34,13 @@ export default function PrivacyPage() {
       <p>
         현재 목록과 글 화면에는 광고를 그리는 스크립트를 넣지 않습니다. 그래서 이 페이지들이 직접 광고
         쿠키를 저장하지는 않습니다. 광고가 게재되면 Google이 광고 제공, 측정, 맞춤 설정을 위해 쿠키를
-        사용할 수 있습니다. Google이 광고에 쿠키를 쓰는 방식은 아래에서 확인할 수 있습니다.
+        사용할 수 있습니다.
+      </p>
+      <p>
+        Google을 포함한 제3자 광고 업체는 쿠키를 사용해, 이용자가 이 사이트나 다른 웹사이트를 방문한
+        기록을 바탕으로 광고를 게재합니다. Google은 광고 쿠키를 사용해 이용자가 이 사이트와 인터넷의 다른
+        사이트를 방문한 기록에 맞춰 Google과 파트너가 광고를 게재할 수 있게 합니다. 맞춤 광고는 아래 Google
+        광고 설정에서 끌 수 있고, 제3자 업체의 맞춤 광고 쿠키는 aboutads.info에서 끌 수 있습니다.
       </p>
       <ul>
         <li>
@@ -45,6 +51,16 @@ export default function PrivacyPage() {
         <li>
           <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">
             Google 광고 설정
+          </a>
+        </li>
+        <li>
+          <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">
+            제3자 업체 맞춤 광고 거부 (aboutads.info)
+          </a>
+        </li>
+        <li>
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+            Google 파트너 사이트 데이터 사용 안내
           </a>
         </li>
       </ul>

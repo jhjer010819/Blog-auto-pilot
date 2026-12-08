@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { categoriesInUse, categorySlug } from "@/lib/categories";
+import { categorySlug, indexedCategories } from "@/lib/categories";
 import { getPosts } from "@/lib/posts";
 import { getIndexablePosts, getListedPosts } from "@/lib/topic";
 import { CHOSUNG_HUB_PATH, GRADES, gradePath } from "@/lib/chosung-words";
@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, lastModified: newest },
     { url: `${SITE_URL}/blog/`, lastModified: newest },
-    ...categoriesInUse(listed).map((category) => ({
+    ...indexedCategories(listed).map((category) => ({
       url: `${SITE_URL}/blog/category/${categorySlug(category)}/`,
       lastModified: listed.find((post) => post.category === category)?.date,
     })),
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...LEVEL_IDS.map((level) => ({ url: `${SITE_URL}${levelPath(quiz, level)}`, lastModified: "2026-12-05" })),
     ]),
     { url: `${SITE_URL}/about/`, lastModified: "2026-12-04" },
-    { url: `${SITE_URL}/privacy/`, lastModified: "2026-11-19" },
+    { url: `${SITE_URL}/privacy/`, lastModified: "2026-12-08" },
     { url: `${SITE_URL}/terms/`, lastModified: "2026-11-12" },
     { url: `${SITE_URL}/contact/`, lastModified: "2026-11-19" },
   ];

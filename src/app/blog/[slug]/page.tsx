@@ -12,6 +12,7 @@ import { getPost, getPosts, type Post } from "@/lib/posts";
 import { isIndexablePost, relatedLinksFor } from "@/lib/topic";
 import {
   absoluteUrl,
+  AUTHOR,
   defaultOgImage,
   publisherOrganization,
   serializeJsonLd,
@@ -105,9 +106,9 @@ export default async function PostPage({ params }: PostPageProps) {
     datePublished: published,
     dateModified: published,
     author: {
-      "@type": "Organization",
-      name: SITE_NAME,
-      url: `${SITE_URL}/`,
+      "@type": "Person",
+      name: AUTHOR.name,
+      url: `${SITE_URL}${AUTHOR.path}`,
     },
     publisher: publisherOrganization(),
     url: page,
@@ -135,12 +136,25 @@ export default async function PostPage({ params }: PostPageProps) {
           {post.title}
         </h1>
         <p className="mt-3 text-[14px] text-[#8b93a1]">
-          발행일: <time dateTime={published}>{formatPublishedDate(post.date)}</time>
+          글{" "}
+          <Link href={AUTHOR.path} className="font-semibold text-[#4b5563] hover:text-[#121417]">
+            {AUTHOR.name}
+          </Link>
+          {" · "}발행일: <time dateTime={published}>{formatPublishedDate(post.date)}</time>
         </p>
         {hasRenderableImage(post) ? (
           <PostThumb post={post} eager alt={post.thumbnailAlt} className="mt-6 aspect-[16/9] w-full rounded-[18px]" />
         ) : null}
         <div className="post-body mt-8" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <aside className="mt-10 rounded-[18px] bg-[#f4f7fb] px-5 py-4 text-[14px] leading-[1.7] text-[#4b5563]">
+          <p className="font-bold text-[#121417]">글쓴이 {AUTHOR.name}</p>
+          <p className="mt-1">
+            {AUTHOR.role}. 아이를 키우며 직접 찾아본 정보를 공식 자료와 함께 정리합니다.{" "}
+            <Link href={AUTHOR.path} className="font-semibold text-[#0b8ec8]">
+              소개 보기
+            </Link>
+          </p>
+        </aside>
         {related.length > 0 ? (
           <div className="mt-8">
             <RelatedLinks links={related} />
