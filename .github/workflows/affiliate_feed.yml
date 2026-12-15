@@ -1,11 +1,14 @@
 name: Coupang affiliate feed
 
 # 닌텐도 게임 추천 게임마다 쿠팡 파트너스 링크를 만든다.
-# 이미 만든 링크는 다시 부르지 않으니, 게임이 늘거나 검색어·subId가 바뀔 때만 API를 쓴다.
+# 상품 검색은 한 번에 정해진 개수만 하고 다음 날 이어 한다(affiliate/config.json의 maxSearchesPerRun).
 on:
   schedule:
-    - cron: "17 18 * * 1" # 매주 화요일 03:17 (한국시간)
+    - cron: "17 18 * * *" # 매일 03:17 (한국시간)
   workflow_dispatch:
+  push: # 검토용 시험 실행. merge 전에 지운다.
+    branches: [claude/coupang-feed]
+    paths: [affiliate/config.json]
 
 permissions:
   contents: write
@@ -32,14 +35,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- public/affiliate; then
+          git add -N public/affiliate affiliate/reports
+          if git diff --quiet -- public/affiliate affiliate/reports; then
             echo "피드가 그대로입니다."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/affiliate
+          git add public/affiliate affiliate/reports
           git commit -m "Update Coupang affiliate feed"
           git push
+          if [ "${GITHUB_REF_NAME}" != "main" ]; then
+            echo "시험 실행이라 배포하지 않습니다."
+            exit 0
+          fi
           # GITHUB_TOKEN으로 한 push는 다른 워크플로를 깨우지 않아서 배포를 직접 부른다.
           gh workflow run deploy-pages.yml --ref "${GITHUB_REF_NAME}"

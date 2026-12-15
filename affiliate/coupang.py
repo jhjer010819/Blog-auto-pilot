@@ -10,6 +10,7 @@ import hmac
 import json
 import os
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -29,6 +30,18 @@ def authorization(method: str, path: str, query: str, access_key: str, secret_ke
     message = f"{date}{method}{path}{query}"
     signature = hmac.new(secret_key.encode(), message.encode(), hashlib.sha256).hexdigest()
     return f"CEA algorithm=HmacSHA256, access-key={access_key}, signed-date={date}, signature={signature}"
+
+
+class CoupangError(RuntimeError):
+    def __init__(self, code, message: str):
+        super().__init__(f"쿠팡 API 오류 {code}: {message}")
+        self.code = code
+        self.message = message
+
+    @property
+    def rate_limited(self) -> bool:
+        text = f"{self.code} {self.message}".lower()
+        return str(self.code) == "429" or "limit" in text or "too many" in text
 
 
 class CoupangClient:
@@ -51,12 +64,26 @@ class CoupangClient:
         req = urllib.request.Request(url, data=data, method=method)
         req.add_header("Authorization", authorization(method, path, query, self.access_key, self.secret_key))
         req.add_header("Content-Type", "application/json;charset=UTF-8")
-        with urllib.request.urlopen(req, timeout=30) as res:
-            payload = json.loads(res.read().decode())
+        try:
+            with urllib.request.urlopen(req, timeout=30) as res:
+                payload = json.loads(res.read().decode())
+        except urllib.error.HTTPError as err:
+            detail = err.read().decode(errors="replace")[:300]
+            raise CoupangError(err.code, detail) from None
         time.sleep(self.pause)
         if str(payload.get("rCode")) != "0":
-            raise RuntimeError(f"쿠팡 API 오류: {payload.get('rCode')} {payload.get('rMessage')}")
+            raise CoupangError(payload.get("rCode"), str(payload.get("rMessage")))
         return payload
+
+    def search(self, keyword: str, limit: int = 10, sub_id: str = "") -> list[dict]:
+        """상품 검색. 상품 이름, 사진, 로켓배송 여부, 파트너스 링크가 붙은 상품 주소를 준다."""
+        params = {"keyword": keyword, "limit": str(limit)}
+        if sub_id:
+            params["subId"] = sub_id
+        query = urllib.parse.urlencode(params)
+        payload = self._request("GET", f"{BASE_PATH}/products/search", query=query)
+        data = payload.get("data") or {}
+        return list(data.get("productData") or []) if isinstance(data, dict) else []
 
     def deeplinks(self, urls: list[str], sub_id: str = "") -> dict[str, str]:
         """쿠팡 주소를 파트너스 추적 링크로 바꾼다. {원래 주소: 짧은 링크}."""
