@@ -1,0 +1,2381 @@
+{
+  "date": "2026-12-15",
+  "searched": {
+    "animal_crossing": {
+      "keyword": "닌텐도 스위치 모여봐요 동물의 숲",
+      "picked": "닌텐도 스위치 모여봐요 동물의 숲 한국어",
+      "candidates": [
+        {
+          "name": "호후 닌텐도 스위치 OLED 라이트 호환 게임칩 24칸 카드 케이스 보관함, 무지 화이트, 1개, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 스위치 모여봐요 동물의 숲 한국어",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 모여봐요 동물의숲 에디션",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 2,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 모여봐요 동물의숲 한글판+게임패키지 소장용 보호 케이스 증정",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "[닌텐도 스위치] 모여봐요 동물의 숲 풀 패키지",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 4,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 모여봐요 동물의 숲 한글판 + 스위치 OLED용 액정보호필름 3.0 무료업데이트 배포",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "닌텐도 스위치 동물의 숲 에디션(HAD)본체+모여봐요 동물의숲",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": "제외어:본체"
+        },
+        {
+          "name": "닌텐도 동물의 숲 + 해피홈 파라다이스 DLC 합본패키지",
+          "score": 0.5,
+          "rocket": false,
+          "rank": 7,
+          "rejected": "이름 불일치(0.50)"
+        },
+        {
+          "name": "[닌텐도 스위치] OLED 모여봐요 동물의 숲 세트(화이트)",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 8,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치2 정품 게임팩 모여봐요 동물의 숲  오늘출발",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 9,
+          "rejected": null
+        }
+      ]
+    },
+    "arms": {
+      "keyword": "닌텐도 스위치 ARMS",
+      "picked": "닌텐도 스위치 암즈 ARMS",
+      "candidates": [
+        {
+          "name": "해피플러스 닌텐도 스위치 스포츠 + 올인원 악세사리 패밀리 세트 [ 스위치 1/2 겸용 ], 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 스포츠 + 17in1 올인원 액세서리 키트 패키지 (스위치1도 가능), 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도스위치 및 OLED 호환 조이콘, 민트+스카이블루, 1세트, HS-SW506",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도 스위치2 호환 마그네틱 조이콘, 1세트, 다크퍼플/다크민트, 스위치2 호환 조이콘",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도스위치 및 OLED 호환 조이콘, 파스텔핑크+옐로우, 1세트, HS-SW506",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도 암즈 스위치전용 최신형",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 암즈 ARMS",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": null
+        },
+        {
+          "name": "Nintendo Switch 닌텐도 스위치 전용 카드 포켓 mini ARMS",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 9H 강화유리 방탄 액정보호 필름",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 8,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "L.HOUSESTORE닌텐도 스위치 피카츄 에디션 파우치 케이스",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 9,
+          "rejected": "제외어:케이스"
+        }
+      ]
+    },
+    "big_brain_academy": {
+      "keyword": "닌텐도 스위치 말랑말랑 두뇌학원",
+      "picked": "닌텐도 SWITCH 말랑말랑 두뇌학원",
+      "candidates": [
+        {
+          "name": "해피플러스 닌텐도 스위치 스포츠 + 올인원 악세사리 패밀리 세트 [ 스위치 1/2 겸용 ], 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 스포츠 + 17in1 올인원 액세서리 키트 패키지 (스위치1도 가능), 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "펀토피아 닌텐도 스위치2 케이스 하드 파우치 수납가방, 1개, 블랙, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "펀토피아 닌텐도 스위치2 케이스 하드 파우치 수납가방, 1개, 화이트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "펀토피아 닌텐도 스위치2 액세서리 세트 올인원 키트 10종 케이스 파우치, 블랙, 1개, 블랙10종",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 SWITCH 말랑말랑 두뇌학원",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 오버쿡 올유캔잇 한글판",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 마리오 카트 8 디럭스",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 7,
+          "rejected": "이름 불일치(0.00)"
+        }
+      ]
+    },
+    "bluey_gold_pen": {
+      "keyword": "닌텐도 스위치 블루이: 황금 펜을 찾아서",
+      "picked": "블루이 황금펜을 찾아서 닌텐도스위치 가족게임 어드밴처",
+      "candidates": [
+        {
+          "name": "구스페리 닌텐도 스위치2 강화유리 블루라이트 차단 액정보호필름, 투명, 1개, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "구스페리 닌텐도 스위치2 강화유리 블루라이트차단 액정보호필름 2p 세트, 단일색상, 1세트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "민크 집중력강화 피젯 스위치 조이스틱 볼펜세트, 1세트, 고양이",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "블루이 황금펜을 찾아서 닌텐도스위치 가족게임 어드밴처",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": null
+        }
+      ]
+    },
+    "bluey_videogame": {
+      "keyword": "닌텐도 스위치 블루이: 비디오 게임",
+      "picked": "닌텐도 스위치 블루이 비디오 게임 한글판",
+      "candidates": [
+        {
+          "name": "구스페리 닌텐도 스위치2 강화유리 블루라이트 차단 액정보호필름, 투명, 1개, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "구스페리 닌텐도 스위치2 강화유리 블루라이트차단 액정보호필름 2p 세트, 단일색상, 1세트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 호환 필수 게임 플레이 액세서리 만수르 8종 세트, 혼합색상, 1세트, 단일상품",
+          "score": 0.33,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "이름 불일치(0.33)"
+        },
+        {
+          "name": "조이보이 닌텐도 스위치2 케이스 액세서리 올인원 7종세트, 1개",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 스위치2 호환 올인원 7종 필수 악세서리 키트, 1세트, 혼합색상, 올인원키트",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 블루이 비디오 게임 한글판",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": null
+        },
+        {
+          "name": "블루이: 더 비디오게임 닌텐도스위치 블루이 가족 모험",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": null
+        },
+        {
+          "name": "블루이 비디오게임 닌텐도스위치 플랫포머 가족게임",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": null
+        },
+        {
+          "name": "블루이 비디오게임 플러시 번들 닌텐도스위치 가족게임 어드밴처",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 8,
+          "rejected": null
+        },
+        {
+          "name": "블루이: 비디오 게임 Xbox 시리즈 X 228435",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 9,
+          "rejected": "스위치 상품 아님"
+        }
+      ]
+    },
+    "boxboy": {
+      "keyword": "닌텐도 스위치 박스보이! + 박스걸!",
+      "picked": null,
+      "candidates": [
+        {
+          "name": "조이보이 닌텐도 스위치2 케이스 액세서리 올인원 7종세트, 1개",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "Vihimai 닌텐도 스위치 전용 칩 케이스 48칸 게임팩 수납 보관함 무광 블랙무늬, 1개, 검은색, RL 19",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 스위치2 호환 하드케이스 파우치 충격방지, 1개, 검정색, Black-1",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 스위치 캐릭터 파우치, 1개, 브라운, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:파우치"
+        },
+        {
+          "name": "닌텐도 스위치2 호환 하드케이스 파우치 충격방지, 1개, 분홍색, Pink-1",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "제외어:케이스"
+        }
+      ]
+    },
+    "brain_training": {
+      "keyword": "닌텐도 스위치 매일매일 두뇌 트레이닝",
+      "picked": "닌텐도 스위치 매일매일 두뇌트레이닝 터치펜 포함",
+      "candidates": [
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 호환 필수 게임 플레이 액세서리 에센셜 4종 세트, 혼합색상, 1세트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "매일 닌텐도 스위치 두뇌 트레이닝 - 터치펜 동봉",
+          "score": 0.67,
+          "rocket": false,
+          "rank": 1,
+          "rejected": "이름 불일치(0.67)"
+        },
+        {
+          "name": "닌텐도 SWITCH 말랑말랑 두뇌학원",
+          "score": 0.33,
+          "rocket": false,
+          "rank": 2,
+          "rejected": "이름 불일치(0.33)"
+        },
+        {
+          "name": "아이페가코리아 ipega PG-SW030 닌텐도 스위치 스타일러스 터치펜 키트",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 매일매일 두뇌트레이닝 터치펜 포함",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 4,
+          "rejected": null
+        }
+      ]
+    },
+    "captain_toad": {
+      "keyword": "닌텐도 스위치 캡틴 토드: 트레저 트래커",
+      "picked": "캡틴 토드: 트레져 트래커 Captain Toad: Treasure Tracker (닌텐도스위치)",
+      "candidates": [
+        {
+          "name": "테테즈 닌텐도 스위치2 트래블 액션백 올인원가방 파우치 여행 캠핑 케이스, 1개, 블랙, 트래블액션백",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "트라코 TC-SW12 닌텐도 스위치 호환 조이콘 게임카드 홀더 스포츠 전설의 검술, 1개, 다크 브라운, 검",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "테테즈 닌텐도 스위치2 트래블 액션백 올인원가방 파우치 여행 캠핑 케이스, 1개, 화이트, 트래블액션백",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "토토랩 토토게임 마리오카트 테마 디오라마 케이스 TG-GAME-016, 1개",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 스위치 캡틴토드 트레져 트래커",
+          "score": 0.75,
+          "rocket": false,
+          "rank": 4,
+          "rejected": null
+        },
+        {
+          "name": "국내정품 닌텐도 스위치 젤다 아미보 바람의 택트 amiibo",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": "제외어:아미보"
+        },
+        {
+          "name": "닌텐도 스위치 젤다 로프트버드 아미보 스카이워드 소드 시리즈 휴대용게임주변기기",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": "제외어:아미보"
+        },
+        {
+          "name": "닌텐도 스위치 젤다 아미보 amiibo 툰링크 바람의 택트 젤다의전설",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": "제외어:아미보"
+        },
+        {
+          "name": "공식대리점 닌텐도 스위치 젤다의전설 아미보 다르케르 amiibo 국내정품",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 8,
+          "rejected": "제외어:아미보"
+        },
+        {
+          "name": "캡틴 토드: 트레져 트래커 Captain Toad: Treasure Tracker (닌텐도스위치)",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 9,
+          "rejected": null
+        }
+      ]
+    },
+    "chicory": {
+      "keyword": "닌텐도 스위치 치커리: 컬러풀 테일",
+      "picked": null,
+      "candidates": [
+        {
+          "name": "헤드앤숄더 두피 토탈 솔루션 샴푸 쿨 멘솔",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "페브리즈 항균플러스 섬유탈취제 깨끗한향 본품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "질레트 정품 프로쉴드 옐로우 매뉴얼 면도기 핸들1입 + 면도날12입",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "나우푸드 L-테아닌 200mg 베지 캡슐",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "아르누보 2027 레트로 탁상 달력",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "★WEST패밀리(클린/스탠다드/침대)",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "★서울 아이파크몰 용산점 챔피언1250X 어린이 2시간 기본 이용권",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "[골드박스]3시간_어른(~1/31)",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "가그린 오리지널 250ml 3개(+휴대용 물티슈 1개)",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 8,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "맥 맥시멀 슬릭 새틴 립스틱",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 9,
+          "rejected": "스위치 상품 아님"
+        }
+      ]
+    },
+    "dave_the_diver": {
+      "keyword": "닌텐도 스위치 데이브 더 다이버",
+      "picked": "닌텐도 스위치 데이브 더 다이버 애니버서리 에디션 한국어판",
+      "candidates": [
+        {
+          "name": "닌텐도 스위치 데이브 더 다이버 애니버서리 에디션 한국어판 한글지원",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 0,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 오버쿡 올유캔잇 한글판",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 1,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "데이브 더 다이버: 기념판 닌텐도스위치 (어드벤처)",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 2,
+          "rejected": null
+        },
+        {
+          "name": "데이브 더 다이버: 기념판 닌텐도스위치 액션 어드벤처 RPG 관리",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 데이브 더 다이버 애니버서리 에디션 한국어판",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 모여봐요 동물의 숲 한국어",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 5,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 2 데이브 더 다이버 컬렉터즈 에디션 한글지원 한정판 소장용 새상품",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": null
+        },
+        {
+          "name": "데이브 더 다이버 COMPLETE EDITION 닌텐도 스위치 아마존 재팬 한정판",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": null
+        },
+        {
+          "name": "데이브 더 다이버 닌텐도스위치 액션 RPG 경영",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 8,
+          "rejected": null
+        },
+        {
+          "name": "데이브 더 다이버 애니버서리 에디션 닌텐도스위치 다이빙 스시 탐험",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 9,
+          "rejected": null
+        }
+      ]
+    },
+    "detective_pikachu_returns": {
+      "keyword": "닌텐도 스위치 돌아온 명탐정 피카츄",
+      "picked": "닌텐도 스위치 돌아온 명탐정 피카츄",
+      "candidates": [
+        {
+          "name": "닌텐도 스위치 OLED 라이트 호환 게임칩 24칸 카드 케이스 보관함, 1개, 빨간색, Nintendo Switch",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "포켓몬센터 전국도감 메탈참, 3세트, 4 5 6 파이리 리자드 리자몽",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "닌텐도 스위치 돌아온 명탐정 피카츄",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 2,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 돌아온 명탐정 피카츄 한글지원",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 돌아온 명탐정 피카츄 한글판+게임패키지 소장용 보호 케이스 증정",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 4,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "돌아온 명탐정 피카츄 닌텐도스위치 추리 어드벤처 수사",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": null
+        }
+      ]
+    },
+    "disney_illusion_island": {
+      "keyword": "닌텐도 스위치 디즈니 일루전 아일랜드",
+      "picked": "닌텐도 디즈니 일루전 아일랜드",
+      "candidates": [
+        {
+          "name": "닌텐도 디즈니 일루전 아일랜드",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 0,
+          "rejected": null
+        },
+        {
+          "name": "디즈니 일루전 아일랜드 닌텐도스위치",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 1,
+          "rejected": null
+        },
+        {
+          "name": "디즈니 일루전 아일랜드 닌텐도스위치 액션 어드벤처 미키 친구들",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 2,
+          "rejected": null
+        },
+        {
+          "name": "디즈니 일루전 아일랜드 닌텐도스위치 액션 어드벤처 디즈니",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": null
+        },
+        {
+          "name": "디즈니 일루전 아일랜드 닌텐도스위치 (플랫폼 어드벤처)",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 4,
+          "rejected": null
+        }
+      ]
+    },
+    "disney_magical_world_2": {
+      "keyword": "닌텐도 스위치 디즈니 매지컬 월드 2",
+      "picked": "디즈니 매지컬월드 2 인첸티드 에디션 (DISNEY MAGICAL WORLD 2) 닌텐도 스위치 정품 게임 타이틀 팩 (국내배송)",
+      "candidates": [
+        {
+          "name": "닌텐도 스위치2 케이스, 분리형, 스탠드 포함, 1개, 검은색, DEX088",
+          "score": 0.25,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "스컬앤코 닌텐도 스위치2 보호필름 강화유리 HD 2매 세트 EZ-Align 프레임 부착 키트, 1세트, Matte Finich(저반사), 액정보호필름2매",
+          "score": 0.25,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 호환 필수 게임 플레이 액세서리 베이직 3종 세트, 혼합색상, 1개, 단일상품",
+          "score": 0.25,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "이름 불일치(0.25)"
+        },
+        {
+          "name": "닌텐도 스위치2 케이스 올인원 액세서리 풀세트, 1세트, 블랙/올인원세트, 닌텐도 스위치2용",
+          "score": 0.25,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 호환 필수 게임 플레이 액세서리 에센셜 4종 세트, 혼합색상, 1세트, 단일상품",
+          "score": 0.25,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "이름 불일치(0.25)"
+        },
+        {
+          "name": "디즈니 매지컬월드 2 인첸티드 에디션 (DISNEY MAGICAL WORLD 2) 닌텐도 스위치 정품 게임 타이틀 팩 (국내배송)",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 3DS 디즈니 매지컬 월드 2 Disney Magical World",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": null
+        },
+        {
+          "name": "디즈니 매지컬 월드 2 언챈티드 에디션 (닌텐도스위치)",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": null
+        }
+      ]
+    },
+    "disney_miraness_fitness": {
+      "keyword": "닌텐도 스위치 Disney 미라니스 피트니스",
+      "picked": null,
+      "candidates": [
+        {
+          "name": "닌텐도 스위치 디즈니 미라니스 피트니스 오리지널",
+          "score": 0.67,
+          "rocket": false,
+          "rank": 0,
+          "rejected": "이름 불일치(0.67)"
+        },
+        {
+          "name": "닌텐도 스위치 디즈니 미라니스 피트니스",
+          "score": 0.67,
+          "rocket": false,
+          "rank": 1,
+          "rejected": "이름 불일치(0.67)"
+        }
+      ]
+    },
+    "dk_returns_hd": {
+      "keyword": "닌텐도 스위치 동키콩 리턴즈 HD",
+      "picked": "닌텐도 스위치 동키콩 리턴즈 HD",
+      "candidates": [
+        {
+          "name": "닌텐도 스위치2 스포츠 + 17in1 올인원 액세서리 키트 패키지 (스위치1도 가능), 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 스포츠 리조트+올인원 악세사리 키트 세트",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "조이보이 닌텐도 스위치2 케이스 액세서리 올인원 7종세트, 1개",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "지니비 닌텐도 스위치2 초복굴절 AR AG 비침방지 초저반사 액정보호필름, 1개, 투명, 닌텐도 스위치2",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "닌텐도 스위치2 호환 올인원 7종 필수 악세서리 키트, 1세트, 혼합색상, 올인원키트",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 동키콩 리턴즈 HD",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 동키콩 리턴즈 HD",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 동키콩 컨트리 리턴즈 한국어 지원",
+          "score": 0.67,
+          "rocket": false,
+          "rank": 7,
+          "rejected": "이름 불일치(0.67)"
+        },
+        {
+          "name": "동키 콩 리턴스 HD - Switch",
+          "score": 0.67,
+          "rocket": false,
+          "rank": 8,
+          "rejected": "이름 불일치(0.67)"
+        },
+        {
+          "name": "닌텐도 스위치 돈킹콩 리턴즈 HD",
+          "score": 0.67,
+          "rocket": false,
+          "rank": 9,
+          "rejected": "이름 불일치(0.67)"
+        }
+      ]
+    },
+    "dk_tropical_freeze": {
+      "keyword": "닌텐도 스위치 동키콩 컨트리: 트로피컬 프리즈",
+      "picked": "동키콩 컨트리 트로피컬 프리즈 닌텐도스위치 횡스크롤 액션",
+      "candidates": [
+        {
+          "name": "햄찌 뻉뻉이 클리커 클릭커 키캡 키링 피젯토이, 핑크, 1개",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 0,
+          "rejected": "제외어:키링"
+        },
+        {
+          "name": "동키콩 컨트리 트로피칼 프리즈 닌텐도 스위치 정품 게임 타이틀 팩 (국내배송)",
+          "score": 0.75,
+          "rocket": false,
+          "rank": 1,
+          "rejected": null
+        },
+        {
+          "name": "동키콩 컨트리 트로피컬 프리즈 닌텐도스위치 횡스크롤 액션",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 2,
+          "rejected": null
+        },
+        {
+          "name": "동키콩 컨트리 트로피컬 프리즈 닌텐도스위치 액션 어드벤처 플랫포머",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": null
+        }
+      ]
+    },
+    "donkey_kong_bananza": {
+      "keyword": "닌텐도 스위치 동키콩 바난자",
+      "picked": "닌텐도 스위치2 동키콩 바난자 한글판 게임 칩 팩",
+      "candidates": [
+        {
+          "name": "닌텐도 스위치2 포켓몬 포코피아 포켓몬 포코피아",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 젤다의전설 브레스 오브 더 와일드 에디션",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 슈퍼 마리오 오디세이",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 프로 컨트롤러",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:컨트롤러"
+        },
+        {
+          "name": "닌텐도 스위치2 슈퍼 마리오 파티 잼버리 + 잼버리 TV",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 잇 테이크 투",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 5,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 마리오카트 월드",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 6,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 동키콩 바난자 한글판 게임 칩 팩",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 7,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 슈퍼 마리오 갤럭시 + 슈퍼 마리오 갤럭시2",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 8,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 동키콩 바난자 한글판+게임패키지 소장용 보호 케이스 증정",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 9,
+          "rejected": "제외어:케이스"
+        }
+      ]
+    },
+    "doraemon_story_of_seasons": {
+      "keyword": "닌텐도 스위치 도라에몽 진구의 목장이야기 대자연의 왕국",
+      "picked": "진구의 도라에몽 목장이야기 (대자연의 왕국과 모두의 집) 확장팩 닌텐도 스위치 정품 게임 타이틀 팩 (국내 당일 배송)",
+      "candidates": [
+        {
+          "name": "진구의 도라에몽 목장이야기 (대자연의 왕국과 모두의 집) 확장팩 닌텐도 스위치 정품 게임 타이틀 팩 (국내 당일 배송)",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 0,
+          "rejected": null
+        }
+      ]
+    },
+    "dorfromantik": {
+      "keyword": "닌텐도 스위치 도프로맨틱",
+      "picked": null,
+      "candidates": [
+        {
+          "name": "닌텐도 스위치2 호환 마그네틱 조이콘, 1세트, 다크퍼플/다크민트, 스위치2 호환 조이콘",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 0,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도 스위치2 호환 마그네틱 조이콘, 1세트, 다크블루/다크레드, 스위치2 호환 조이콘",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "마링고 닌텐도 스위치 2 1 호환 무선 프로 컨트롤러 프로콘 PC 게임패드, 1개, 핑크, MWGC-P",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:컨트롤러"
+        },
+        {
+          "name": "마링고 닌텐도 스위치 2 1 호환 무선 프로 컨트롤러 프로콘 PC 게임패드, 1개, 화이트, MWGC-W",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:컨트롤러"
+        },
+        {
+          "name": "캐릭터 게임 컨트롤러 닌텐도스위치 PC, 1개, 옐로우, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "제외어:컨트롤러"
+        }
+      ]
+    },
+    "dragon_quest_1_2": {
+      "keyword": "닌텐도 스위치 드래곤 퀘스트 I & II HD-2D",
+      "picked": null,
+      "candidates": [
+        {
+          "name": "픽센드 닌텐도 스위치2 올인원 하드케이스, 1개, 화이트, XE-241",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "픽센드 닌텐도 스위치2 올인원 하드케이스, 1개, 블랙, XE-241",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 시리즈 호환 스탠다드 솔리드 분리형 PC 하드 케이스, 화이트, 1개, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 스위치 OLED 라이트 호환 게임칩 24칸 카드 케이스 보관함, 1개, 빨간색, Nintendo Switch",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 시리즈 호환 스탠다드 솔리드 분리형 PC 하드 케이스, 스카이, 1개, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "제외어:케이스"
+        }
+      ]
+    },
+    "everybody_1_2_switch": {
+      "keyword": "닌텐도 스위치 에브리바디 원 투 스위치",
+      "picked": "닌텐도 Everybody 1-2-스위치!",
+      "candidates": [
+        {
+          "name": "픽센드 닌텐도 스위치2 올인원 하드케이스, 1개, 블랙, XE-241",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "픽센드 닌텐도 스위치2 올인원 하드케이스, 1개, 화이트, XE-241",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "아싸라봉 닌텐도 스위치2 올인원 가방 하드 캐리 캠핑 여행 파우치 케이스 악세사리, 1개, 파스텔 (블랙), SW2-올인원백",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "아싸라봉 닌텐도 스위치2 올인원 가방 하드 캐리 캠핑 여행 파우치 케이스 악세사리, 1개, 파스텔(퍼플), SW2-올인원백",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 스위치2 케이스 JSAUX 에브리데이 페브릭 풀커버 그립케이스, 1개, 블랙, JSAUX 스위치2 에브리데이 페브릭 풀커버 케이스",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 Everybody 1-2-스위치!",
+          "score": 0.75,
+          "rocket": false,
+          "rank": 5,
+          "rejected": null
+        }
+      ]
+    },
+    "fall_guys": {
+      "keyword": "닌텐도 스위치 폴 가이즈",
+      "picked": null,
+      "candidates": [
+        {
+          "name": "닌텐도 스위치2 스포츠 + 17in1 올인원 액세서리 키트 패키지 (스위치1도 가능), 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "해피플러스 닌텐도 스위치 스포츠 + 올인원 악세사리 패밀리 세트 [ 스위치 1/2 겸용 ], 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 조이콘2 충전 그립 조이벌스 싱글 JSAUX, 1개, JSAUX 스위치2 조이벌스 싱글 충전그립, 단품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:충전"
+        },
+        {
+          "name": "닌텐도 스위치2 조이콘2 충전 그립 조이벌스 듀얼 JSAUX, 1개, JSAUX 스위치2 조이벌스 충전그립 듀얼, 블랙",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:충전"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 조이콘 호환 플레이핏 스포츠 골프채 2종 세트, 혼합색상, 1세트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "제외어:조이콘"
+        }
+      ]
+    },
+    "fitness_boxing_3": {
+      "keyword": "닌텐도 스위치 피트니스 복싱 3",
+      "picked": "닌텐도 스위치2 피트니스 복싱3 NS2 에디션",
+      "candidates": [
+        {
+          "name": "해피플러스 닌텐도 스위치 스포츠 + 올인원 악세사리 패밀리 세트 [ 스위치 1/2 겸용 ], 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 스포츠 + 17in1 올인원 액세서리 키트 패키지 (스위치1도 가능), 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 스포츠 리조트+올인원 악세사리 키트 세트",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 조이콘 호환 플레이핏 피트니스 권투 복싱 너클 그립 2종 세트, 혼합색상, 1세트, 단일상품",
+          "score": 0.67,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:그립"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 조이콘 호환 플레이핏 스포츠 골프채 2종 세트, 혼합색상, 1세트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도 스위치2 피트니스 복싱3 NS2 에디션",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 5,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 북두의권 피트니스 복싱 다이어트 운동게임 한글지원",
+          "score": 0.67,
+          "rocket": false,
+          "rank": 6,
+          "rejected": "이름 불일치(0.67)"
+        },
+        {
+          "name": "이이네 닌텐도 스위치2 복싱 운동 조이콘 너클 그립 2종 세트",
+          "score": 0.33,
+          "rocket": true,
+          "rank": 7,
+          "rejected": "제외어:그립"
+        },
+        {
+          "name": "업마켓 닌텐도 스위치 조이콘 피트니스 복싱 너클 그립",
+          "score": 0.67,
+          "rocket": true,
+          "rank": 8,
+          "rejected": "제외어:그립"
+        },
+        {
+          "name": "호후 닌텐도 스위치2 조이콘 복싱 너클그립 케이스 복립",
+          "score": 0.33,
+          "rocket": true,
+          "rank": 9,
+          "rejected": "제외어:케이스"
+        }
+      ]
+    },
+    "game_builder_garage": {
+      "keyword": "닌텐도 스위치 차근차근 게임 코딩",
+      "picked": "닌텐도 스위치 차근차근 게임 코딩 Game Builder Garage",
+      "candidates": [
+        {
+          "name": "닌텐도스위치 및 OLED 호환 조이콘, 민트+스카이블루, 1세트, HS-SW506",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도스위치 및 OLED 호환 조이콘, 파스텔핑크+옐로우, 1세트, HS-SW506",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도 스위치 Switch2 케이스 커버 휴대용 수납가방 포코피아, 1개, 본체케이스, 화이트",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "아싸라봉 닌텐도 스위치2 올인원 가방 하드 캐리 캠핑 여행 파우치 케이스 악세사리, 1개, 블랙, SW2-올인원백",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "아싸라봉 닌텐도 스위치2 올인원 가방 하드 캐리 캠핑 여행 파우치 케이스 악세사리, 1개, 파스텔 (블랙), SW2-올인원백",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "(중고품 노든 복습카드 포함) 닌텐도 스위치 차근차근 게임 코딩 (노든 복습카드 포함) 정식발매 한글판",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": "제외어:중고"
+        },
+        {
+          "name": "차근차근 게임코딩 + 노든 복습 카드 닌텐도 스위치 정품 게임 타이틀 패키지 중고 한글판 (국내 당일 배송)",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": "제외어:중고"
+        },
+        {
+          "name": "닌텐도 스위치 차근차근 게임 코딩 Game Builder Garage",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": null
+        }
+      ]
+    },
+    "garfield_kart_2": {
+      "keyword": "닌텐도 스위치 가필드 카트 2",
+      "picked": "가필드 2 인 1 게임 컬렉션 카트 퓨리어스 레이싱 앤 라자냐 파티 닌텐도스위치 보너스 서킷",
+      "candidates": [
+        {
+          "name": "스페이스쉴드 닌텐도 스위치2 조이콘 레이싱 카트 게이밍 싱글 핸들 그립, 레드, 2개, 단일상품",
+          "score": 0.67,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:그립"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치2 조이콘 레이싱 카트 게이밍 싱글 핸들 그립, 스카이, 네온코랄, 1세트, 단일상품",
+          "score": 0.67,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:그립"
+        },
+        {
+          "name": "토토랩 토토게임 마리오카트 테마 디오라마 케이스 TG-GAME-016, 1개",
+          "score": 0.33,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "가필드 2 인 1 게임 컬렉션 카트 퓨리어스 레이싱 앤 라자냐 파티 닌텐도스위치 보너스 서킷",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 가필드 카트 2 Garfield Kart 2 All You Can Drift",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 4,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 가필드 카트 Garfield Kart Furious Racing",
+          "score": 0.67,
+          "rocket": false,
+          "rank": 5,
+          "rejected": "이름 불일치(0.67)"
+        },
+        {
+          "name": "가필드 카트 2: 올 유 캔 드리프트 플레이스테이션 5 224331",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": "스위치 상품 아님"
+        }
+      ]
+    },
+    "gigantosaurus": {
+      "keyword": "닌텐도 스위치 기간토사우루스 더 게임",
+      "picked": null,
+      "candidates": [
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 호환 필수 게임 플레이 액세서리 만수르 8종 세트, 혼합색상, 1세트, 단일상품",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "이름 불일치(0.50)"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 호환 필수 게임 플레이 액세서리 베이직 3종 세트, 혼합색상, 1개, 단일상품",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "이름 불일치(0.50)"
+        },
+        {
+          "name": "스컬앤코 닌텐도 스위치2 케이스 피션 그립케이스",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 스위치 포켓몬스터 바이올렛",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 슈퍼 마리오 파티 잼버리 + 잼버리 TV",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 잇 테이크 투",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 5,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "업마켓 닌텐도 스위치 OLED 아키토모 조이콘 손목 스트랩 세트",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 6,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도 스위치 뒷면 수리용 부품 킥스탠드",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": "제외어:스탠드"
+        },
+        {
+          "name": "DOBE 닌텐도 스위치2 DOBE 프로콘2 실리콘 케이스",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 8,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 스위치2 동키콩 바난자 한글판 게임 칩 팩",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 9,
+          "rejected": "이름 불일치(0.50)"
+        }
+      ]
+    },
+    "good_job": {
+      "keyword": "닌텐도 스위치 Good Job!",
+      "picked": null,
+      "candidates": [
+        {
+          "name": "닌텐도 스위치2 호환 마그네틱 조이콘, 1세트, 다크퍼플/다크민트, 스위치2 호환 조이콘",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 0,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도스위치 및 OLED 호환 조이콘, 민트+스카이블루, 1세트, HS-SW506",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도 스위치2 호환 마그네틱 조이콘, 1세트, 다크블루/다크레드, 스위치2 호환 조이콘",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도스위치 및 OLED 호환 조이콘, 파스텔핑크+옐로우, 1세트, HS-SW506",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도 스위치2 및 스위치 조이콘 호환 4구 충전 거치대 RGB 조명 베이스, Black, 1세트, Charing Dock",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 4,
+          "rejected": "제외어:거치대"
+        },
+        {
+          "name": "AOHAO 귀여운 캐릭터 어몽 어스 닌텐도 스위치 독 케이스",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "GOOJODOQ USB 3.0 C 타입 어댑터 허브 HDMI 호환 썬더볼트 3 PD USB C 독 아이패드 맥북 닌텐도 스위치용",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": "이름 불일치(0.00)"
+        }
+      ]
+    },
+    "hello_kitty_island": {
+      "keyword": "닌텐도 스위치 헬로키티 아일랜드 어드벤처",
+      "picked": "닌텐도 스위치2 헬로키티 아일랜드 어드벤처",
+      "candidates": [
+        {
+          "name": "닌텐도 스위치2 스포츠 + 17in1 올인원 액세서리 키트 패키지 (스위치1도 가능), 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "해피플러스 닌텐도 스위치 스포츠 + 올인원 악세사리 패밀리 세트 [ 스위치 1/2 겸용 ], 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 스포츠 리조트+올인원 악세사리 키트 세트",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "펀토피아 닌텐도 스위치2 크리스탈 케이스, 투명, 1세트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 스위치 헬로키티 아일랜드 어드벤처 GIFX BOX 에디션",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 4,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 친구모아 아일랜드 두근두근 라이프 타이틀",
+          "score": 0.33,
+          "rocket": true,
+          "rank": 5,
+          "rejected": "이름 불일치(0.33)"
+        },
+        {
+          "name": "닌텐도 스위치2 헬로키티 아일랜드 어드벤처",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 6,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치2 헬로키티 아일랜드 어드벤처 프렌드십 번들 NS2에디션",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치2 헬로키티 아일랜드 어드벤처 프렌드십 번들 한글판+산리오 스티커(정품)",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 8,
+          "rejected": "제외어:스티커"
+        },
+        {
+          "name": "닌텐도 스위치2 전용 게임팩 헬로키티 아일랜드 어드벤처 프렌드십 번들 평일3시전 주문건 오늘출발",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 9,
+          "rejected": null
+        }
+      ]
+    },
+    "hello_kitty_party_land": {
+      "keyword": "닌텐도 스위치 헬로키티 파티 랜드",
+      "picked": "닌텐도 스위치 헬로키티 파티 랜드 데이 원 에디션",
+      "candidates": [
+        {
+          "name": "닌텐도 스위치2 스포츠 + 17in1 올인원 액세서리 키트 패키지 (스위치1도 가능), 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "해피플러스 닌텐도 스위치 스포츠 + 올인원 악세사리 패밀리 세트 [ 스위치 1/2 겸용 ], 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "산리오 핸즈크라프트 헬로키티 diy 미니어처 하우스 북눅 북엔드 헬로키티 파티세리 피규어 포함, 1개, Hello Kitty Patisserie",
+          "score": 0.67,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:피규어"
+        },
+        {
+          "name": "호후 커비셋 닌텐도 스위치2 커비테마 케이스, 강화유리 액정보호필름, 스틱커버 2p, 화이트, 1개, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도스위치 거치 충전 올인원 멀티 허브 NX-6IN1DOCK, 1개, 검정, NX1756",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 4,
+          "rejected": "제외어:충전"
+        },
+        {
+          "name": "닌텐도 스위치 헬로키티 파티 랜드 데이 원 에디션 초회특전DLC",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 헬로키티 파티 랜드 데이 원 에디션",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 6,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치2 헬로키티 파티 랜드 데이 원 에디션",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 7,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치2 헬로키티 파티 랜드 데이 원 에디션 한글판 특전2종포함",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 8,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치2 헬로키티 파티 랜드 데이 원 에디션 초회특전DLC",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 9,
+          "rejected": null
+        }
+      ]
+    },
+    "human_fall_flat": {
+      "keyword": "닌텐도 스위치 휴먼: 폴 플랫",
+      "picked": "닌텐도 스위치 휴먼 폴 플랫 Human Fall Flat 한글 지원",
+      "candidates": [
+        {
+          "name": "닌텐도 스위치 호환 무선 게임 컨트롤러 듀얼 쉘 디자인 블랙 화이트 옵션, White, 1세트, Compatible with Nintendo",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 0,
+          "rejected": "제외어:컨트롤러"
+        },
+        {
+          "name": "닌텐도 스위치 호환 무선 게임 컨트롤러 듀얼 쉘 디자인 블랙 화이트 옵션, Black, 1세트, Compatible with Nintendo",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 1,
+          "rejected": "제외어:컨트롤러"
+        },
+        {
+          "name": "(국내출고) 닌텐도 스위치 휴먼 폴 플랫 한글 지원",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 2,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 휴먼 폴 플랫 한글지원",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 휴먼 폴 플랫 Human Fall Flat 한글 지원",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 게임 휴먼 폴 플랫 HUMAN FALL FLAT 한글지원",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 휴먼 폴 플랫 Human Fall Flat Anniversary",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도스위치 및 OLED 호환 조이콘",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 7,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도 스위치 별의커비 디스커버리",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 8,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 모여봐요 동물의 숲 해피 홈 파라다이스",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 9,
+          "rejected": "이름 불일치(0.00)"
+        }
+      ]
+    },
+    "it_takes_two": {
+      "keyword": "닌텐도 스위치 잇 테이크 투",
+      "picked": "닌텐도 스위치 잇 테이크 투",
+      "candidates": [
+        {
+          "name": "닌텐도 스위치2 스포츠 + 17in1 올인원 액세서리 키트 패키지 (스위치1도 가능), 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 잇 테이크 투",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 잇 테익스 투 일본판",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 2,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 잇테이크투 한글 지원 가족 커플게임 새상품",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 오버쿡 올유캔잇 한글판",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 4,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 잇 테이크 투 일본발매 한글지원",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치2 잇 테이크 투 + 스플릿 픽션 한글판 2종 세트 2인 협동 게임 국내정식발매 새상품",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": null
+        },
+        {
+          "name": "[정품]닌텐도 스위치 잇 테이크 투 한글판 새상품 실물칩",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": null
+        },
+        {
+          "name": "잇 테이크 투 닌텐도스위치(협동 커플게임)",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 8,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도스위치 및 OLED 호환 조이콘",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 9,
+          "rejected": "제외어:조이콘"
+        }
+      ]
+    },
+    "jump_rope_challenge": {
+      "keyword": "닌텐도 스위치 줄넘기 챌린지",
+      "picked": null,
+      "candidates": [
+        {
+          "name": "JJR-챌린저 3.3 (PVC 프리스타일 줄넘기), 1개, 검정",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "NUBLU 강철와이어 다이어트 줄넘기, 1세트, 블루",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "JJR-챌린저 3.3 (PVC 프리스타일 줄넘기), 1개, 보라",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "포유온 초고속 베어링 와이어 줄넘기, 1개, 블루",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "고속 베어링 줄넘기 피트니스 트레이닝 운동용 꼬임방지 내구성 강화 홈트, 1개, 블루",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "대한 닌텐도 스위치 줄넘기 그립",
+          "score": 0.5,
+          "rocket": false,
+          "rank": 5,
+          "rejected": "제외어:그립"
+        }
+      ]
+    },
+    "just_dance_2024": {
+      "keyword": "닌텐도 스위치 저스트 댄스 2024 에디션",
+      "picked": "닌텐도 스위치 저스트 댄스 2024 에디션",
+      "candidates": [
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 조이콘 호환 플레이핏 스포츠 핸드 레그 밴드 2종 세트, 혼합색상, 1세트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 조이콘 호환 플레이핏 댄싱 피트니스 손목 스트랩 좌우세트, 혼합색상, 1세트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 조이콘 호환 플레이핏 스포츠 핸드 레그 밴드 2종 세트, 혼합색상, 3세트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 조이콘 호환 플레이핏 스포츠 검술 소드 그립 2종 세트, 혼합색상, 2세트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:그립"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 조이콘 호환 플레이핏 스포츠 검술 소드 그립 2종 세트, 혼합색상, 1세트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "제외어:그립"
+        },
+        {
+          "name": "닌텐도 저스트 댄스 2023 에디션",
+          "score": 0.67,
+          "rocket": false,
+          "rank": 5,
+          "rejected": "이름 불일치(0.67)"
+        },
+        {
+          "name": "닌텐도 스위치 저스트 댄스 2024 에디션",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 저스트 댄스 2024 에디션 UBISOFT",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": null
+        },
+        {
+          "name": "Just Dance 2024 Edition 스탠다드 에디션 Nintendo 닌텐도 스위치 박스 내 코드 Ubisoft Connect 224250",
+          "score": 0.33,
+          "rocket": false,
+          "rank": 8,
+          "rejected": "이름 불일치(0.33)"
+        },
+        {
+          "name": "저스트 댄스 2024 에디션 아마존 단독 번들 | 플레이스테이션 5 박스 코드 및 유비소프트 커넥트",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 9,
+          "rejected": "스위치 상품 아님"
+        }
+      ]
+    },
+    "katamari_once_upon": {
+      "keyword": "닌텐도 스위치 옛날 옛적에 괴혼",
+      "picked": "닌텐도 스위치 옛날 옛적에 괴혼",
+      "candidates": [
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 조이콘 호환 플레이핏 링피트 레그 스트랩 L 2p 세트, 블랙, 1세트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도 스위치 옛날 옛적에 괴혼",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 1,
+          "rejected": null
+        },
+        {
+          "name": "캡콤 SWITCH 몬스터헌터 라이즈 한글판",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 2,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "플레이스테이션 PS5 옛날 옛적에 괴혼",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "스위치 상품 아님"
+        },
+        {
+          "name": "닌텐도 스위치2 옛날 옛적에 괴혼 롤링 라이브 하이라이트 에디션 일본발매 한글지원",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 4,
+          "rejected": null
+        }
+      ]
+    },
+    "kirby_air_riders": {
+      "keyword": "닌텐도 스위치 커비의 에어 라이더",
+      "picked": null,
+      "candidates": [
+        {
+          "name": "호후 커비셋 닌텐도 스위치2 커비테마 케이스, 강화유리 액정보호필름, 스틱커버 2p, 화이트, 1개, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "냥발바닥 키캡키링 스트레스해소 피젯토이 딸깍이 클리커, 1개, 랜덤",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:키링"
+        },
+        {
+          "name": "닌텐도 스위치 커비의 드림 뷔페 다운로드 번호 동봉 패키지",
+          "score": 0.33,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "이름 불일치(0.33)"
+        },
+        {
+          "name": "닌텐도 스위치2 요시와 신기한 도감 타이틀",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 3,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 별의 커비 에어라이더 한글판+게임패키지 소장용 보호 케이스 증정",
+          "score": 0.67,
+          "rocket": false,
+          "rank": 4,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 스위치2 스타폭스",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 2 커비의 에어라이더+스위치2용 화면보호필름 스위치2 전용 게임팩패키지",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "[닌텐도 스위치2] 본체 일반판+필수 악세사리 풀 세트+별의 커비 에어라이더",
+          "score": 0.67,
+          "rocket": false,
+          "rank": 7,
+          "rejected": "제외어:본체"
+        },
+        {
+          "name": "오리지널 디자인 BOX가 들어간 커비의 에어 라이더 - Switch 2  닌텐도 정품 Nintendo Switch 2 Pro 컨트롤러 Amazon.co.jp 한정 특전 오리지널 넥",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 8,
+          "rejected": "제외어:컨트롤러"
+        },
+        {
+          "name": "닌텐도 스위치 역전재판 456 오도로키 셀렉션",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 9,
+          "rejected": "이름 불일치(0.00)"
+        }
+      ]
+    },
+    "kirby_discovery": {
+      "keyword": "닌텐도 스위치 별의 커비 디스커버리",
+      "picked": "닌텐도 스위치 별의커비 디스커버리",
+      "candidates": [
+        {
+          "name": "닌텐도 스위치2 스포츠 + 17in1 올인원 액세서리 키트 패키지 (스위치1도 가능), 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "호후 커비셋 닌텐도 스위치2 커비테마 케이스, 강화유리 액정보호필름, 스틱커버 2p, 화이트, 1개, 단일상품",
+          "score": 0.33,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "대한 닌텐도 스위치 칩 카트리지 케이스 게임팩 보관함, ND-105, 알파벳, 1개",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "대한 닌텐도 스위치 칩 카트리지 케이스 게임팩 보관함, ND-105(마리오), 마리오, 1개",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "호후 닌텐도 스위치 강화유리 액정보호필름, 단일상품, 단일 색상, 2개",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "닌텐도 스위치 별의커비 디스커버리",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 5,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치2 별의 커비 디스커버리 + 스타리 월드",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 6,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 정품 게임팩 별의 커비 디스커버리 한글판 오늘출발",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 별의커비 디스커버리 +스위치 OLED 액정보호필름 패키지",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 8,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "(중고/OPP비닐봉투포함/우체국택배) 닌텐도 스위치 별의커비 디스커버리 [국내발매 한글판] NINTENDO SWITCH",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 9,
+          "rejected": "제외어:중고"
+        }
+      ]
+    },
+    "kirby_dream_buffet": {
+      "keyword": "닌텐도 스위치 커비의 드림 뷔페",
+      "picked": "닌텐도 스위치 커비의 드림 뷔페 다운로드 번호 동봉 패키지",
+      "candidates": [
+        {
+          "name": "호후 커비셋 닌텐도 스위치2 커비테마 케이스, 강화유리 액정보호필름, 스틱커버 2p, 화이트, 1개, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "VINOKA 닌텐도 스위치2 스플래툰 케이스 파우치 보호케이스, 1개, 스플래툰, Switch2",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 스위치 커비의 드림 뷔페 다운로드 번호 동봉 패키지",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": null
+        }
+      ]
+    },
+    "kirby_fighters2": {
+      "keyword": "닌텐도 스위치 커비 파이터즈 2",
+      "picked": "닌텐도 스위치 커비 파이터즈2 한글판",
+      "candidates": [
+        {
+          "name": "조이보이 닌텐도 스위치2 케이스 액세서리 올인원 7종세트, 1개",
+          "score": 0.33,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도스위치 및 OLED 호환 조이콘, 민트+스카이블루, 1세트, HS-SW506",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "호후 커비셋 닌텐도 스위치2 커비테마 케이스, 강화유리 액정보호필름, 스틱커버 2p, 화이트, 1개, 단일상품",
+          "score": 0.67,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도스위치 및 OLED 호환 조이콘, 그레이+그레이, 1세트, HS-SW506",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "벨킨 게이밍 닌텐도 스위치2 전용 트래블 백, 블랙, 1개, ENA022qcBK",
+          "score": 0.33,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "이름 불일치(0.33)"
+        },
+        {
+          "name": "닌텐도 스위치 커비 파이터즈2 한글판",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 5,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 커비 파이터즈2 한글판",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 마인크래프트 한글판",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 7,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 슈퍼 마리오 갤럭시 + 슈퍼 마리오 갤럭시2",
+          "score": 0.33,
+          "rocket": true,
+          "rank": 8,
+          "rejected": "이름 불일치(0.33)"
+        },
+        {
+          "name": "닌텐도 스위치 커비의 드림 뷔페 다운로드 번호 동봉 패키지",
+          "score": 0.33,
+          "rocket": true,
+          "rank": 9,
+          "rejected": "이름 불일치(0.33)"
+        }
+      ]
+    },
+    "kirby_star_allies": {
+      "keyword": "닌텐도 스위치 별의 커비 스타 얼라이즈",
+      "picked": "닌텐도 스위치 별의 커비 스타 얼라이즈",
+      "candidates": [
+        {
+          "name": "벨킨 게이밍 닌텐도 스위치2 전용 30W 10000mAh 여행용 충전 케이스 Pro, 차콜, 1개, ENA003qcCH",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "해피플러스 닌텐도 스위치 스포츠 + 올인원 악세사리 패밀리 세트 [ 스위치 1/2 겸용 ], 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치2 호환 마그네틱 조이콘, 1세트, 다크퍼플/다크민트, 스위치2 호환 조이콘",
+          "score": 0.0,
+          "rocket": false,
+          "rank": 2,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "벨킨 게이밍 닌텐도 스위치2 전용 트래블 백, 블랙, 1개, ENA022qcBK",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 Switch2 케이스 풀세트 커버 휴대용 수납가방 포코피아, 1개, 5종 풀세트, 화이트",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "닌텐도 스위치 별의 커비 스타 얼라이즈",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 5,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 별의커비 스타 얼라이즈 업마켓 그립세트 선택 한글 새제품 칩 팩",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": "제외어:그립"
+        },
+        {
+          "name": "닌텐도 스위치 별의커비 스타 얼라이즈 업마켓 그립세트 선택 한글 새제품 칩 팩",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": "제외어:그립"
+        },
+        {
+          "name": "닌텐도스위치 별의 커비 스타 얼라이즈 한글판 / 새상품",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 8,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치2 커비의 에어 라이더",
+          "score": 0.25,
+          "rocket": true,
+          "rank": 9,
+          "rejected": "이름 불일치(0.25)"
+        }
+      ]
+    },
+    "kirby_wii_deluxe": {
+      "keyword": "닌텐도 스위치 별의 커비 Wii 디럭스",
+      "picked": "닌텐도 스위치 별의 커비 Wii 디럭스 한국어",
+      "candidates": [
+        {
+          "name": "호후 커비셋 닌텐도 스위치2 커비테마 케이스, 강화유리 액정보호필름, 스틱커버 2p, 화이트, 1개, 단일상품",
+          "score": 0.25,
+          "rocket": true,
+          "rank": 0,
+          "rejected": "제외어:케이스"
+        },
+        {
+          "name": "호후 닌텐도 스위치 강화유리 액정보호필름, 단일상품, 단일 색상, 2개",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 1,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "VergHatia 닌텐도 스위치2 호환 매직서클 파우치 강화유리 필름 + 냥발 커버 세트, 1개, 블루, 0115",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 2,
+          "rejected": "제외어:파우치"
+        },
+        {
+          "name": "호후 닌텐도 스위치 OLED 강화유리 액정보호필름 2p, 단일상품, 단일 색상, 1세트",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 3,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "스페이스쉴드 닌텐도 스위치 2 호환 레트로 슈퍼 코인 실리콘 스틱캡 4P 세트, 혼합색상, 6세트, 단일상품",
+          "score": 0.0,
+          "rocket": true,
+          "rank": 4,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "닌텐도 스위치 별의 커비 Wii 디럭스 한국어",
+          "score": 1.0,
+          "rocket": true,
+          "rank": 5,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 별의커비 wii 디럭스 게임팩+스위치용 액정보호필름 패키지",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 6,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "닌텐도 스위치 별의 커비 Wii 디럭스 일본발매 한글지원",
+          "score": 1.0,
+          "rocket": false,
+          "rank": 7,
+          "rejected": null
+        },
+        {
+          "name": "닌텐도 스위치 별의커비 디스커버리",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 8,
+          "rejected": "이름 불일치(0.50)"
+        },
+        {
+          "name": "닌텐도 스위치 별의 커비 스타 얼라이즈",
+          "score": 0.5,
+          "rocket": true,
+          "rank": 9,
+          "rejected": "이름 불일치(0.50)"
+        }
+      ]
+    }
+  },
+  "stoppedBy": null
+}
