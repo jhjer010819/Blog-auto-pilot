@@ -7,7 +7,7 @@
       "gamesUrl": "https://kidgame.mymallow.cloud/data/games.json",
       "keywordPrefix": "닌텐도 스위치",
       "output": "public/affiliate/kidgame.json",
-      "maxSearchesPerRun": 40,
+      "maxSearchesPerRun": 150,
       "refreshDays": 21
     }
   }

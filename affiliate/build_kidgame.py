@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coupang import CoupangClient, CoupangError, search_url  # noqa: E402
-from match import pick  # noqa: E402
+from match import MATCH_VERSION, pick  # noqa: E402
 
 DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 
@@ -80,7 +80,7 @@ def main() -> int:
 
     def search_due(gid: str) -> bool:
         old = previous.get(gid)
-        if not same_setup(gid) or not old.get("searchedAt"):
+        if not same_setup(gid) or not old.get("searchedAt") or old.get("matchVersion") != MATCH_VERSION:
             return True
         return date.fromisoformat(old["searchedAt"]) + timedelta(days=refresh_days) <= today
 
@@ -129,6 +129,7 @@ def main() -> int:
         if not entry.get("url"):
             entry["url"] = search_url(keywords[gid])
         entry["searchedAt"] = today.isoformat()
+        entry["matchVersion"] = MATCH_VERSION
         links[gid] = entry
 
     matched = sum(1 for e in links.values() if e.get("product"))
