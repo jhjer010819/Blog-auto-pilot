@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 import urllib.request
@@ -47,9 +48,21 @@ def fetch_games(url: str) -> list[dict]:
     return games
 
 
+def clean(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^0-9A-Za-z가-힣+&]", " ", text)).strip()
+
+
 def keyword_for(game: dict, prefix: str) -> str:
     title = (game.get("title") or game.get("store_title") or "").strip()
-    return f"{prefix} {title}".strip()
+    return clean(f"{prefix} {title}")
+
+
+def retry_keyword(game: dict) -> str:
+    """첫 검색에서 못 찾았을 때 한 번 더 찾아볼 검색어."""
+    title, store = game.get("title") or "", game.get("store_title") or ""
+    if store and clean(store) != clean(title):
+        return clean(f"{store} 스위치")
+    return clean(f"{title} 스위치 게임")
 
 
 def titles_for(game: dict) -> list[str]:
@@ -106,15 +119,25 @@ def main() -> int:
                 links[gid] = {"url": made[url], "keyword": keywords[gid], "subId": sub_id}
 
     # 2) 상품 검색은 제한 안에서만.
-    for gid in due[:budget]:
+    others = {gid: titles_for(g) for gid, g in games.items()}
+    used = 0
+    for gid in due:
+        if used >= budget:
+            break
+        tried = [keywords[gid], retry_keyword(games[gid])]
+        best, candidates, keyword = None, [], tried[0]
         try:
-            products = client.search(keywords[gid], limit=10, sub_id=sub_id)
+            for keyword in tried:
+                used += 1
+                products = client.search(keyword, limit=10, sub_id=sub_id)
+                best, candidates = pick(products, others[gid], [t for o, t in others.items() if o != gid])
+                if best or used >= budget:
+                    break
         except CoupangError as err:
             report["stoppedBy"] = str(err)
             print(f"검색을 멈춥니다({gid}): {err}")
             break
-        best, candidates = pick(products, titles_for(games[gid]))
-        report["searched"][gid] = {"keyword": keywords[gid], "picked": best.get("productName") if best else None, "candidates": candidates}
+        report["searched"][gid] = {"keyword": keyword, "picked": best.get("productName") if best else None, "candidates": candidates}
         entry = links.get(gid) or {"keyword": keywords[gid], "subId": sub_id}
         entry = {k: v for k, v in entry.items() if k in ("url", "keyword", "subId")}
         if best and best.get("productUrl"):
