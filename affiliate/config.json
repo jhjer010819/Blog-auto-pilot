@@ -8,7 +8,9 @@
       "keywordPrefix": "닌텐도 스위치",
       "output": "public/affiliate/kidgame.json",
       "maxSearchesPerRun": 40,
-      "refreshDays": 21
+      "refreshDays": 21,
+      "fallbackKeyword": "닌텐도 스위치 타이틀",
+      "fallbackLabel": "쿠팡에서 스위치 타이틀 보러가기"
     }
   }
 }

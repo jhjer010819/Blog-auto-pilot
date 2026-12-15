@@ -82,7 +82,8 @@ def main() -> int:
     budget = int(site.get("maxSearchesPerRun", 40))
     refresh_days = int(site.get("refreshDays", 21))
     today = date.today()
-    previous = load_json(out_path, {}).get("links", {})
+    previous_feed = load_json(out_path, {})
+    previous = previous_feed.get("links", {})
 
     games = {g["id"]: g for g in fetch_games(site["gamesUrl"]) if g.get("id")}
     keywords = {gid: keyword_for(g, site.get("keywordPrefix", "")) for gid, g in games.items()}
@@ -155,13 +156,22 @@ def main() -> int:
         entry["matchVersion"] = MATCH_VERSION
         links[gid] = entry
 
+    # 3) 맞는 상품이 없는 게임에 붙일 공통 링크(쿠팡 "닌텐도 스위치 타이틀" 검색).
+    fallback_keyword = site.get("fallbackKeyword", "닌텐도 스위치 타이틀")
+    fallback = previous_feed.get("fallback") or {}
+    if fallback.get("keyword") != fallback_keyword or fallback.get("subId", "") != sub_id or not fallback.get("url"):
+        url = search_url(fallback_keyword)
+        made = client.deeplinks([url], sub_id=sub_id)
+        fallback = {"url": made.get(url, ""), "keyword": fallback_keyword, "subId": sub_id}
+    fallback["label"] = site.get("fallbackLabel", "쿠팡에서 스위치 타이틀 보러가기")
+
     matched = sum(1 for e in links.values() if e.get("product"))
     print(f"링크 {len(links)}개, 그중 상품 사진까지 있는 게임 {matched}개, 이번에 검색 {len(report['searched'])}개")
 
     feed = {
         "enabled": bool(config.get("enabled")) and bool(site.get("enabled")),
         "disclosure": DISCLOSURE,
-        "label": "쿠팡에서 찾아보기",
+        "fallback": fallback,
         "updatedAt": today.isoformat(),
         "links": dict(sorted(links.items())),
     }
