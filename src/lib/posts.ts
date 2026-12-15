@@ -39,6 +39,8 @@ export type Post = {
   listed?: boolean;
   /** true면 검색엔진 색인에서 뺀다(robots noindex + 사이트맵 제외). 글 주소와 본문은 그대로 열린다. */
   noindex?: boolean;
+  /** false면 빌드에서 아예 뺀다. 글 주소, 목록, 사이트맵, 관련 글 어디에도 나오지 않는다. 원고 파일은 그대로 둔다. */
+  published?: boolean;
 };
 
 let cached: Post[] | null = null;
@@ -87,6 +89,7 @@ export function parsePostSource(fileName: string, source: string): Post {
     tags: meta.tags,
     listed: meta.listed,
     noindex: meta.noindex,
+    published: meta.published,
   };
 }
 
@@ -108,7 +111,7 @@ function readPosts() {
     return parsePostSource(fileName, fs.readFileSync(fullPath, "utf8"));
   });
 
-  return posts.sort((a, b) => {
+  return posts.filter((post) => post.published !== false).sort((a, b) => {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
     return a.slug < b.slug ? -1 : 1;
   });
@@ -148,6 +151,7 @@ type CleanMeta = {
   tags?: string[];
   listed?: boolean;
   noindex?: boolean;
+  published?: boolean;
 };
 
 function assertMeta(fileName: string, value: unknown): CleanMeta {
@@ -188,6 +192,7 @@ function assertMeta(fileName: string, value: unknown): CleanMeta {
     tags: readTags(fileName, meta.tags),
     listed: readListed(fileName, meta.listed),
     noindex: readNoindex(fileName, meta.noindex),
+    published: readBoolean(fileName, meta.published, "published"),
   };
 }
 
@@ -203,6 +208,14 @@ function readNoindex(fileName: string, value: unknown) {
   if (value === undefined) return undefined;
   if (typeof value !== "boolean") {
     throw new Error(`${fileName}: noindex는 true 또는 false여야 합니다.`);
+  }
+  return value;
+}
+
+function readBoolean(fileName: string, value: unknown, key: string) {
+  if (value === undefined) return undefined;
+  if (typeof value !== "boolean") {
+    throw new Error(`${fileName}: ${key}는 true 또는 false여야 합니다.`);
   }
   return value;
 }

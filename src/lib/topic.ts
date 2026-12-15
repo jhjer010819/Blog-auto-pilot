@@ -93,28 +93,44 @@ export function listedRelatedLinks(links: PostLink[], posts = getPosts()) {
 
 const RELATED_LIMIT = 3;
 
+/**
+ * 글 하단 관련 글. 같은 분류(2점)나 겹치는 태그(태그당 1점)가 있는 목록 글만 고른다.
+ * 원고 related에 적힌 글도 이 기준을 통과해야 나온다. 맞는 글이 없으면 억지로 채우지 않는다.
+ * 도구 링크와 외부 링크는 그대로 둔다.
+ */
 export function relatedLinksFor(post: Post, posts = getPosts()): PostLink[] {
-  const listed = posts.filter(isListedPost);
-  const seen = new Set<string>([post.slug]);
+  const listed = posts.filter((other) => other.slug !== post.slug && isListedPost(other));
   const result: PostLink[] = [];
+  const seen = new Set<string>([post.slug]);
 
-  for (const link of listedRelatedLinks(post.links, posts)) {
-    result.push(link);
-    const slug = slugFromHref(link.href);
-    if (slug) seen.add(slug);
+  for (const link of post.links) {
+    if (link.external || link.tone === "tool") {
+      result.push(link);
+      continue;
+    }
+    const target = listed.find((other) => other.slug === slugFromHref(link.href));
+    if (target && relatedScore(post, target) > 0 && !seen.has(target.slug)) {
+      result.push(link);
+      seen.add(target.slug);
+    }
   }
 
-  for (const other of listed) {
+  const ranked = listed
+    .filter((other) => !seen.has(other.slug))
+    .map((other) => ({ other, score: relatedScore(post, other) }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score || (a.other.date < b.other.date ? 1 : -1));
+
+  for (const { other } of ranked) {
     if (result.length >= RELATED_LIMIT) break;
-    if (seen.has(other.slug)) continue;
-    result.push({
-      title: other.title,
-      href: postPath(other.slug),
-      tone: "default",
-      external: false,
-    });
-    seen.add(other.slug);
+    result.push({ title: other.title, href: postPath(other.slug), tone: "default", external: false });
   }
 
   return result;
+}
+
+export function relatedScore(post: Pick<Post, "category" | "tags">, other: Pick<Post, "category" | "tags">) {
+  const tags = new Set(post.tags ?? []);
+  const shared = (other.tags ?? []).filter((tag) => tags.has(tag)).length;
+  return (post.category === other.category ? 2 : 0) + shared;
 }

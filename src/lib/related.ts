@@ -3,7 +3,7 @@ import { postPath } from "./paths";
 import { getPosts, type Post } from "./posts";
 import { absoluteUrl } from "./site";
 import { getListedPosts, isListedPost } from "./topic";
-import { getTool, QUIZZES, TOOLS, type Tool } from "./tools";
+import { getTool, isPublicTool, QUIZZES, TOOLS, type Tool } from "./tools";
 
 export const RELATED_POST_MIN = 3;
 export const RELATED_POST_MAX = 4;
@@ -60,7 +60,7 @@ export function relatedPostsFor(tool: Tool, posts: Post[] = getListedPosts()) {
 export function relatedToolsFor(tool: Tool) {
   return tool.relatedToolIds
     .map((id) => getTool(id))
-    .filter((item): item is Tool => Boolean(item && item.id !== tool.id))
+    .filter((item): item is Tool => Boolean(item && item.id !== tool.id && isPublicTool(item)))
     .slice(0, 2);
 }
 

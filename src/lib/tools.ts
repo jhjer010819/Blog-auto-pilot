@@ -1,3 +1,5 @@
+import { HIDDEN_TOOL_IDS, QUIZ_PUBLIC } from "./features";
+
 export type ToolTheme = {
   accent: string;
   soft: string;
@@ -24,7 +26,7 @@ export type Tool = {
   relatedToolIds: string[];
 };
 
-export const TOOLS: Tool[] = [
+const ALL_TOOLS: Tool[] = [
   {
     id: "kidgame",
     name: "닌텐도 게임 추천",
@@ -113,7 +115,7 @@ export const TOOLS: Tool[] = [
 ];
 
 /** 퀴즈는 툴과 따로 /quiz/ 아래에 둔다. 관련 링크(같이 보면 좋은)에서는 툴과 같은 모양으로 쓴다. */
-export const QUIZZES: Tool[] = [
+const ALL_QUIZZES: Tool[] = [
   {
     id: "chosung-quiz",
     name: "초등 어휘력 초성 퀴즈",
@@ -194,6 +196,12 @@ export const QUIZZES: Tool[] = [
   },
 ];
 
+/** 사이트에 보여 줄 도구. 숨긴 도구는 빠진다(features.ts). */
+export const TOOLS: Tool[] = ALL_TOOLS.filter((tool) => !HIDDEN_TOOL_IDS.includes(tool.id));
+
+/** 사이트에 보여 줄 퀴즈. QUIZ_PUBLIC이 false면 비어 있다(features.ts). */
+export const QUIZZES: Tool[] = QUIZ_PUBLIC ? ALL_QUIZZES : [];
+
 /** 홈 목록 순서: 시간표, 닌텐도, 입학, 예방접종, 체험학습. 타로는 /tools/에만 둔다. */
 export const HOME_TOOL_IDS = [
   "timetable",
@@ -212,11 +220,17 @@ export const FEATURED_TOOL = FEATURED_TOOLS[0] ?? HOME_TOOLS[0];
 
 /** 툴과 퀴즈를 함께 찾는다. 관련 링크는 둘을 섞어 고를 수 있다. */
 export function getTool(id: string) {
-  return TOOLS.find((tool) => tool.id === id) ?? QUIZZES.find((quiz) => quiz.id === id);
+  return ALL_TOOLS.find((tool) => tool.id === id) ?? ALL_QUIZZES.find((quiz) => quiz.id === id);
 }
 
+/** 퀴즈 페이지 자체는 꺼져 있어도 주소로 열리므로, 숨김과 상관없이 찾는다. */
 export function getQuiz(id: string) {
-  return QUIZZES.find((quiz) => quiz.id === id);
+  return ALL_QUIZZES.find((quiz) => quiz.id === id);
+}
+
+/** 링크로 보여 줘도 되는 도구·퀴즈인지. 숨긴 도구와 꺼진 퀴즈는 어디서도 링크하지 않는다. */
+export function isPublicTool(tool: Tool) {
+  return TOOLS.includes(tool) || QUIZZES.includes(tool);
 }
 
 export function isExternalTool(tool: Tool) {

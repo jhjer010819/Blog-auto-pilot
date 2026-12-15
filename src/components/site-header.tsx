@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { QUIZ_PUBLIC } from "@/lib/features";
 import { MediaImage } from "./media-image";
 
 const NAV = [
   { href: "/", label: "홈" },
   { href: "/tools/", label: "툴" },
-  { href: "/quiz/", label: "퀴즈" },
+  ...(QUIZ_PUBLIC ? [{ href: "/quiz/", label: "퀴즈" }] : []),
   { href: "/blog/", label: "블로그" },
   { href: "/about/", label: "소개" },
-] as const;
+];
 
 function normalize(path: string) {
   if (path.length > 1 && path.endsWith("/")) return path.slice(0, -1);
