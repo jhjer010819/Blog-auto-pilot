@@ -88,6 +88,19 @@ export function ToolIntroPage({ toolId }: { toolId: string }) {
             <Bullets items={intro.notes} accent={accent} />
           </div>
           <div className="pt-1">
+            <H3>업데이트 노트</H3>
+            <ol className="mt-1.5 space-y-3">
+              {intro.updates.map((update) => (
+                <li key={update.date}>
+                  <p className="text-[13px] font-bold text-[#5c6675]">
+                    <time dateTime={update.date}>{update.date.replaceAll("-", ". ")}.</time>
+                  </p>
+                  <Bullets items={update.items} accent={accent} />
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="pt-1">
             <H3>함께 읽으면 좋은 글</H3>
             <ul className="mt-1.5 space-y-1.5">
               {intro.readMore.map((link) => (
