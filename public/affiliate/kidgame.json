@@ -1,7 +1,12 @@
 {
   "enabled": true,
   "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "label": "쿠팡에서 찾아보기",
+  "fallback": {
+    "url": "https://link.coupang.com/a/juXjuFS9zU",
+    "keyword": "닌텐도 스위치 타이틀",
+    "subId": "Kidgamemallow",
+    "label": "쿠팡에서 스위치 타이틀 보러가기"
+  },
   "updatedAt": "2026-12-15",
   "links": {
     "animal_crossing": {
