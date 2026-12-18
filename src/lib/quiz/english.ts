@@ -1,4 +1,5 @@
 import { c, type ChoiceQuizDef } from "./types";
+import { ENGLISH_MORE_ADVANCED, ENGLISH_MORE_BEGINNER, ENGLISH_MORE_INTERMEDIATE } from "./english-more";
 
 const PICTURE = "그림에 알맞은 영어 낱말은?";
 const TO_EN = "이 우리말을 영어로 하면?";
@@ -89,6 +90,7 @@ export const ENGLISH_QUIZ: ChoiceQuizDef = {
         c(PICTURE, "frog", ["fork", "flag"], "frog는 개구리예요.", "🐸"),
         c(PICTURE, "hat", ["hand", "house"], "hat은 모자예요.", "👒"),
       ],
+      moreItems: ENGLISH_MORE_BEGINNER,
     },
     intermediate: {
       emoji: "🚌",
@@ -135,6 +137,7 @@ export const ENGLISH_QUIZ: ChoiceQuizDef = {
         c("반대말로 알맞은 것은?", "hot", ["cloudy", "cute", "fast"], "cold(추운)의 반대말은 hot(더운)이에요.", "cold"),
         c("나머지와 다른 무리의 낱말은?", "pencil", ["red", "blue", "yellow"], "red, blue, yellow는 색깔이고 pencil은 연필이에요."),
       ],
+      moreItems: ENGLISH_MORE_INTERMEDIATE,
     },
     advanced: {
       emoji: "🌍",
@@ -181,6 +184,7 @@ export const ENGLISH_QUIZ: ChoiceQuizDef = {
         c("과일이 아닌 것은?", "carrot", ["grape", "peach", "lemon"], "carrot(당근)은 채소예요. grape는 포도, peach는 복숭아, lemon은 레몬이에요."),
         c("뜻이 나머지와 다른 하나는?", "angry", ["happy", "glad", "pleased"], "happy, glad, pleased는 모두 기쁜이라는 뜻이고 angry는 화난이에요."),
       ],
+      moreItems: ENGLISH_MORE_ADVANCED,
     },
   },
 };

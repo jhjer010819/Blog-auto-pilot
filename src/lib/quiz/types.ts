@@ -42,7 +42,10 @@ export type QuizLevel = {
   description: string;
   /** 단계 페이지에만 있는 자주 묻는 질문 */
   faqs: FaqItem[];
+  /** 기본 문제. 단계 페이지의 미리 보기와 소개에 쓴다. */
   items: ChoiceItem[];
+  /** 풀 때만 섞여 나오는 추가 문제. 미리 보기에는 나오지 않아 페이지 내용은 그대로다. */
+  moreItems?: ChoiceItem[];
 };
 
 export type ChoiceQuizDef = {
@@ -70,4 +73,9 @@ export type ChoiceQuizDef = {
 /** 정답과 오답 보기를 함께 만드는 짧은 도우미. */
 export function c(q: string, answer: string, wrong: string[], explain: string, show?: string): ChoiceItem {
   return show ? { q, show, answer, wrong, explain } : { q, answer, wrong, explain };
+}
+
+/** 한 판을 뽑는 전체 문제: 기본 문제와 추가 문제. */
+export function levelPool(level: QuizLevel): ChoiceItem[] {
+  return level.moreItems ? [...level.items, ...level.moreItems] : level.items;
 }

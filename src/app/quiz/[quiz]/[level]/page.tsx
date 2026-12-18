@@ -6,6 +6,7 @@ import { LevelGuideSection } from "@/components/level-guide-section";
 import { QUIZ_SECTION, ToolShell, type FaqItem } from "@/components/tool-shell";
 import { pageUrl } from "@/lib/paths";
 import { QUIZ_GUIDES } from "@/lib/quiz/guides";
+import { levelPool } from "@/lib/quiz/types";
 import {
   CHOICE_QUIZZES,
   getChoiceQuiz,
@@ -61,7 +62,7 @@ export default async function ChoiceQuizLevelPage({ params }: Props) {
     ...data.faqs,
     {
       question: `${quiz.name} ${meta.label}은 한 판에 몇 문제인가요?`,
-      answer: `열 문제입니다. ${meta.label} 문제 ${data.items.length}개 가운데 열 개를 무작위로 뽑고, 보기 ${optionCount}개의 순서도 매번 섞습니다. 다시 도전하면 다른 문제 조합이 나옵니다.`,
+      answer: `열 문제입니다. ${meta.label} 문제 ${levelPool(data).length}개 가운데 열 개를 무작위로 뽑고, 보기 ${optionCount}개의 순서도 매번 섞습니다. 다시 도전하면 다른 문제 조합이 나옵니다.`,
     },
     {
       question: next
@@ -113,7 +114,7 @@ export default async function ChoiceQuizLevelPage({ params }: Props) {
       }
     >
       <ChoiceQuiz
-        items={data.items}
+        items={levelPool(data)}
         theme={quiz.theme}
         title={`${quiz.name} ${meta.label}`}
         levelLabel={`${meta.label} · ${meta.grades}`}

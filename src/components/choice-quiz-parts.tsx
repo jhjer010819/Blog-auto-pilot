@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { stableOptions } from "@/lib/quiz/engine";
 import { levelPath, neighborLevels, quizHubPath } from "@/lib/quiz";
-import { LEVEL_IDS, LEVEL_META, type ChoiceItem, type ChoiceQuizDef, type LevelId } from "@/lib/quiz/types";
+import { LEVEL_IDS, LEVEL_META, levelPool, type ChoiceItem, type ChoiceQuizDef, type LevelId } from "@/lib/quiz/types";
 
 /** 단계 페이지와 허브에서 보여 주는 대표 문제. 풀 전체에서 일정 간격으로 고른다. */
 export function sampleItems(items: ChoiceItem[], count: number) {
@@ -151,7 +151,7 @@ export function ChoiceLevelPicker({ quiz }: { quiz: ChoiceQuizDef }) {
                   </span>
                   <span className="mt-0.5 block text-[13px] leading-5 text-[#5c6675]">{data.tagline}</span>
                   <span className="mt-1 block text-[13px] font-semibold text-[#8b93a1]">
-                    {data.items.length}문제 중 10문제 · 보기 {data.items[0].wrong.length + 1}개
+                    {levelPool(data).length}문제 중 10문제 · 보기 {data.items[0].wrong.length + 1}개
                   </span>
                 </span>
               </Link>
