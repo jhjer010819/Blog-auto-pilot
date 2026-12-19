@@ -87,6 +87,7 @@ export function ToolShell({
   exampleTitle = "계산 예시",
   parents = [],
   section = TOOLS_SECTION,
+  hideHeader = false,
 }: {
   name: string;
   description: string;
@@ -103,6 +104,8 @@ export function ToolShell({
   exampleTitle?: string;
   parents?: Crumb[];
   section?: Crumb;
+  /** 머리 카드를 화면에서 감춘다. 제목(h1)은 검색엔진·화면 읽기용으로 남긴다. */
+  hideHeader?: boolean;
 }) {
   const jsonLd = toolJsonLd({ name, description, path, faqs, parents, section });
 
@@ -138,18 +141,22 @@ export function ToolShell({
           </ol>
         </nav>
 
-        <header className="overflow-hidden rounded-[22px] border border-[#e8edf3] bg-white shadow-[0_10px_32px_rgba(18,20,23,0.05)]">
-          <div className="h-[5px]" style={{ background: accent }} />
-          <div className="px-5 py-6 sm:px-8 sm:py-8">
-            <p className="text-[14px] font-bold" style={{ color: accent }}>
-              {kicker}
-            </p>
-            <h1 className="mt-2 text-[1.55rem] font-extrabold leading-[1.35] tracking-[-0.03em] text-[#121417] sm:text-[2rem]">
-              {name}
-            </h1>
-            <p className="mt-3 text-[15px] leading-7 text-[#5c6675]">{description}</p>
-          </div>
-        </header>
+        {hideHeader ? (
+          <h1 className="sr-only">{name}</h1>
+        ) : (
+          <header className="overflow-hidden rounded-[22px] border border-[#e8edf3] bg-white shadow-[0_10px_32px_rgba(18,20,23,0.05)]">
+            <div className="h-[5px]" style={{ background: accent }} />
+            <div className="px-5 py-6 sm:px-8 sm:py-8">
+              <p className="text-[14px] font-bold" style={{ color: accent }}>
+                {kicker}
+              </p>
+              <h1 className="mt-2 text-[1.55rem] font-extrabold leading-[1.35] tracking-[-0.03em] text-[#121417] sm:text-[2rem]">
+                {name}
+              </h1>
+              <p className="mt-3 text-[15px] leading-7 text-[#5c6675]">{description}</p>
+            </div>
+          </header>
+        )}
 
         {children}
 

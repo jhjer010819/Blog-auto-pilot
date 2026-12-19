@@ -80,6 +80,7 @@ export default async function ChoiceQuizLevelPage({ params }: Props) {
       toolId={quiz.toolId}
       section={QUIZ_SECTION}
       parents={[{ name: quiz.name, path: quizHubPath(quiz) }]}
+      hideHeader={simple}
       explanationTitle={`${meta.label}(${meta.grades}) 수준`}
       exampleTitle={`${meta.label} 문제 미리 보기`}
       explanation={
