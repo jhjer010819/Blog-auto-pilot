@@ -5,7 +5,7 @@ import { getIndexablePosts } from "@/lib/topic";
 import { CHOSUNG_HUB_PATH, GRADES, gradePath } from "@/lib/chosung-words";
 import { SITE_URL } from "@/lib/site";
 import { TOOL_INTROS } from "@/lib/tool-intros";
-import { CHOICE_QUIZZES, LEVEL_IDS, levelPath, quizHubPath } from "@/lib/quiz";
+import { CHOICE_QUIZZES, isSimpleQuiz, LEVEL_IDS, levelPath, quizGuidePath, quizHubPath } from "@/lib/quiz";
 
 export const dynamic = "force-static";
 
@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CHOICE_QUIZZES.flatMap((quiz) => [
       { url: `${SITE_URL}${quizHubPath(quiz)}`, lastModified: "2026-12-05" },
       ...LEVEL_IDS.map((level) => ({ url: `${SITE_URL}${levelPath(quiz, level)}`, lastModified: "2026-12-05" })),
+      ...(isSimpleQuiz(quiz) ? [{ url: `${SITE_URL}${quizGuidePath(quiz)}`, lastModified: "2026-12-19" }] : []),
     ]),
     { url: `${SITE_URL}/about/`, lastModified: "2026-12-04" },
     { url: `${SITE_URL}/privacy/`, lastModified: "2026-12-08" },

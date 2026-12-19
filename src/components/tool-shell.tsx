@@ -41,14 +41,18 @@ export function toolJsonLd({
         offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
         publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: { "@type": "Answer", text: faq.answer },
-        })),
-      },
+      ...(faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: { "@type": "Answer", text: faq.answer },
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: [
@@ -93,8 +97,8 @@ export function ToolShell({
   sources: RelatedLink[];
   toolId: string;
   children: ReactNode;
-  explanation: ReactNode;
-  example: ReactNode;
+  explanation?: ReactNode;
+  example?: ReactNode;
   explanationTitle?: string;
   exampleTitle?: string;
   parents?: Crumb[];
@@ -149,29 +153,33 @@ export function ToolShell({
 
         {children}
 
-        <Section title={explanationTitle}>{explanation}</Section>
-        <Section title={exampleTitle}>{example}</Section>
+        {explanation ? <Section title={explanationTitle}>{explanation}</Section> : null}
+        {example ? <Section title={exampleTitle}>{example}</Section> : null}
 
-        <Section title="자주 묻는 질문">
-          <dl className="flex flex-col gap-5">
-            {faqs.map((faq) => (
-              <div key={faq.question}>
-                <dt className="text-[16px] font-extrabold tracking-[-0.03em] text-[#121417]">{faq.question}</dt>
-                <dd className="mt-1.5 text-[15px] leading-7 text-[#3f4754]">{faq.answer}</dd>
-              </div>
-            ))}
-          </dl>
-        </Section>
+        {faqs.length > 0 ? (
+          <Section title="자주 묻는 질문">
+            <dl className="flex flex-col gap-5">
+              {faqs.map((faq) => (
+                <div key={faq.question}>
+                  <dt className="text-[16px] font-extrabold tracking-[-0.03em] text-[#121417]">{faq.question}</dt>
+                  <dd className="mt-1.5 text-[15px] leading-7 text-[#3f4754]">{faq.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+        ) : null}
 
-        <Section title="출처">
-          <ul className="flex flex-col gap-2">
-            {sources.map((link) => (
-              <li key={link.href}>
-                <SourceLink link={link} />
-              </li>
-            ))}
-          </ul>
-        </Section>
+        {sources.length > 0 ? (
+          <Section title="출처">
+            <ul className="flex flex-col gap-2">
+              {sources.map((link) => (
+                <li key={link.href}>
+                  <SourceLink link={link} />
+                </li>
+              ))}
+            </ul>
+          </Section>
+        ) : null}
 
         <ToolRelatedFooter toolId={toolId} />
       </div>
@@ -179,7 +187,7 @@ export function ToolShell({
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="rounded-[22px] border border-[#e8edf3] bg-white px-5 py-6 shadow-[0_8px_28px_rgba(18,20,23,0.04)] sm:px-8 sm:py-8">
       <h2 className="text-[18px] font-extrabold tracking-[-0.03em] text-[#121417] sm:text-[20px]">{title}</h2>

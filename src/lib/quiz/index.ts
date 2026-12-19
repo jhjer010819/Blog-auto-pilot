@@ -20,6 +20,17 @@ export function quizHubPath(quiz: ChoiceQuizDef) {
   return `/quiz/${quiz.slug}/`;
 }
 
+/** 설명 글을 안내 페이지로 옮기고 단계 페이지에는 퀴즈만 두는 퀴즈. 하나씩 켜 나간다. */
+export const SIMPLE_QUIZ_SLUGS: readonly string[] = ["english"];
+
+export function isSimpleQuiz(quiz: ChoiceQuizDef) {
+  return SIMPLE_QUIZ_SLUGS.includes(quiz.slug);
+}
+
+export function quizGuidePath(quiz: ChoiceQuizDef) {
+  return `/quiz/${quiz.slug}/guide/`;
+}
+
 export function levelPath(quiz: ChoiceQuizDef, level: LevelId) {
   return `/quiz/${quiz.slug}/${LEVEL_META[level].slug}/`;
 }

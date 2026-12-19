@@ -4,7 +4,16 @@ import { notFound } from "next/navigation";
 import { ChoiceLevelPicker, sampleItems } from "@/components/choice-quiz-parts";
 import { QUIZ_SECTION, ToolShell } from "@/components/tool-shell";
 import { pageUrl } from "@/lib/paths";
-import { CHOICE_QUIZZES, getChoiceQuiz, LEVEL_IDS, LEVEL_META, levelPath, quizHubPath } from "@/lib/quiz";
+import {
+  CHOICE_QUIZZES,
+  getChoiceQuiz,
+  isSimpleQuiz,
+  LEVEL_IDS,
+  LEVEL_META,
+  levelPath,
+  quizGuidePath,
+  quizHubPath,
+} from "@/lib/quiz";
 
 export const dynamicParams = false;
 
@@ -30,6 +39,7 @@ export default async function ChoiceQuizHubPage({ params }: Props) {
   const quiz = getChoiceQuiz((await params).quiz);
   if (!quiz) notFound();
   const path = quizHubPath(quiz);
+  const simple = isSimpleQuiz(quiz);
 
   return (
     <ToolShell
@@ -38,13 +48,14 @@ export default async function ChoiceQuizHubPage({ params }: Props) {
       path={path}
       accent={quiz.theme.accent}
       kicker={`${quiz.emoji} ${quiz.subject} · 초급 · 중급 · 고급`}
-      faqs={quiz.hubFaqs}
-      sources={quiz.sources.map((source) => ({ ...source, external: true }))}
+      faqs={simple ? [] : quiz.hubFaqs}
+      sources={simple ? [] : quiz.sources.map((source) => ({ ...source, external: true }))}
       toolId={quiz.toolId}
       section={QUIZ_SECTION}
       explanationTitle={`${quiz.name}는 이렇게 해요`}
       exampleTitle="단계별 문제 미리 보기"
       explanation={
+        simple ? undefined : (
         <>
           {quiz.hubIntro.map((text) => (
             <p key={text}>{text}</p>
@@ -55,6 +66,7 @@ export default async function ChoiceQuizHubPage({ params }: Props) {
             <li>열 문제가 끝나면 점수와 문제별 풀이를 확인하고 다시 도전합니다.</li>
           </ol>
         </>
+        )
       }
       example={
         <div className="space-y-4">
@@ -82,6 +94,16 @@ export default async function ChoiceQuizHubPage({ params }: Props) {
               </Link>
             </div>
           ))}
+          {simple ? (
+            <p className="border-t border-[#eef2f6] pt-3 text-[14px]">
+              <Link
+                href={quizGuidePath(quiz)}
+                className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline"
+              >
+                {quiz.name} 안내 · 단계별 범위와 부모님 도움말 →
+              </Link>
+            </p>
+          ) : null}
         </div>
       }
     >

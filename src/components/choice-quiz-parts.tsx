@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { stableOptions } from "@/lib/quiz/engine";
-import { levelPath, neighborLevels, quizHubPath } from "@/lib/quiz";
+import { levelPath, neighborLevels, quizGuidePath, quizHubPath } from "@/lib/quiz";
 import { LEVEL_IDS, LEVEL_META, levelPool, type ChoiceItem, type ChoiceQuizDef, type LevelId } from "@/lib/quiz/types";
 
 /** 단계 페이지와 허브에서 보여 주는 대표 문제. 풀 전체에서 일정 간격으로 고른다. */
@@ -99,6 +99,51 @@ export function ChoiceLevelNav({ quiz, level }: { quiz: ChoiceQuizDef; level: Le
         <span className="mx-2 text-[#cbd5e1]">·</span>
         <Link href="/quiz/" className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline">
           다른 퀴즈 보기
+        </Link>
+      </p>
+    </nav>
+  );
+}
+
+/** 퀴즈만 있는 단계 페이지 아래의 작은 길잡이: 단계 칩과 안내·다른 퀴즈 링크. */
+export function ChoiceLevelChips({ quiz, level }: { quiz: ChoiceQuizDef; level: LevelId }) {
+  const { theme } = quiz;
+  return (
+    <nav aria-label="다른 단계" className="px-1">
+      <ul className="flex flex-wrap justify-center gap-2">
+        {LEVEL_IDS.map((item) => {
+          const current = item === level;
+          const text = `${quiz.levels[item].emoji} ${LEVEL_META[item].label}`;
+          return (
+            <li key={item}>
+              {current ? (
+                <span
+                  aria-current="page"
+                  className="grid h-11 place-items-center rounded-full px-4 text-[14px] font-extrabold text-white"
+                  style={{ background: theme.accent }}
+                >
+                  {text}
+                </span>
+              ) : (
+                <Link
+                  href={levelPath(quiz, item)}
+                  className="grid h-11 place-items-center rounded-full px-4 text-[14px] font-bold"
+                  style={{ border: `1.5px solid ${theme.border}`, color: theme.text, background: "#fff" }}
+                >
+                  {text}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-3 text-center text-[14px]">
+        <Link href={quizGuidePath(quiz)} className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline">
+          {quiz.name} 안내
+        </Link>
+        <span className="mx-2 text-[#cbd5e1]">·</span>
+        <Link href="/quiz/" className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline">
+          다른 퀴즈
         </Link>
       </p>
     </nav>
