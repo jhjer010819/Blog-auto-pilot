@@ -4,7 +4,6 @@ import { PostBrowser } from "@/components/post-browser";
 import { categoriesInUse, categoryFromSlug, categorySlug, MIN_INDEXED_CATEGORY_POSTS } from "@/lib/categories";
 import { pageUrl, categoryPath } from "@/lib/paths";
 import { getPosts } from "@/lib/posts";
-import { getListedPosts } from "@/lib/topic";
 
 type CategoryPageProps = {
   params: Promise<{ category: string }>;
@@ -22,7 +21,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   if (!name) return { title: "없는 분류" };
   const description = `${name} 글을 모았습니다.`;
   const canonical = pageUrl(categoryPath(slug));
-  const count = getListedPosts().filter((post) => post.category === name).length;
+  const count = getPosts().filter((post) => post.category === name).length;
   return {
     title: name,
     description,
@@ -36,7 +35,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const { category: slug } = await params;
   const name = categoryFromSlug(slug);
   if (!name) notFound();
-  const posts = getListedPosts().filter((post) => post.category === name);
+  const posts = getPosts().filter((post) => post.category === name);
 
   return (
     <main className="flex-1 bg-[#f4f7fb]">
