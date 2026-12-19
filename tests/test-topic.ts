@@ -86,17 +86,19 @@ eq(
 const listed = getListedPosts();
 const all = getPosts();
 eq(all.length >= 29, true, "전체 글은 29편 이상이다");
+eq(all.length, 30, "블로그 목록에 올릴 전체 글은 30편이다");
 eq(
   listed.map((post) => post.slug).sort(),
   [
     "2026-2027jeolgi-eorini-inpeulluenza-muryo-yebangjeopjong-daesang-gigan-2hoe-jeopjong-annae",
     "2027hagnyeondo-chodeunghakgyo-chwihak-tongjiseo-balgeup-sigi-yebisojip-iphak-yeongi-sincheong-bangbeop",
+    "ai-seumateupon-gwaijon-bumo-jagajindan",
     "chodeung-neulbom-hakgyo-sincheong-bangbeop-daesang-unyeong-sigan-biyong-banghak-jung-iyong",
     "nintendo-switch-online-paemilli-peullaen",
     "switch-bohoja-seoljeong",
     "yukahyujik-geubyeo-sincheong-jagyeok-yogeon",
   ],
-  "현재 저장소의 목록 글은 초등·육아 6편이다",
+  "홈 최신 글 후보는 초등·육아 7편이다",
 );
 eq(
   all.some((post) => post.slug === "nginx-502-bad-gateway-oryu-wonin-haegyeol-bangbeop-5gaji"),
