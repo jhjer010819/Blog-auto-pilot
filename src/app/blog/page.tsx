@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { PostBrowser } from "@/components/post-browser";
-import { getListedPosts } from "@/lib/topic";
+import { getPosts } from "@/lib/posts";
 import { serializeJsonLd, SITE_NAME, SITE_URL } from "@/lib/site";
 import { postPath } from "@/lib/paths";
 
 const title = "블로그";
-const description = "초등·육아와 아이 일상에 도움이 되는 안내를 모았습니다.";
+const description = "블로그에 올라온 글을 모았습니다.";
 const canonical = `${SITE_URL}/blog/`;
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const posts = getListedPosts();
+  const posts = getPosts();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",

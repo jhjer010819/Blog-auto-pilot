@@ -2,12 +2,13 @@ import { postPath } from "./paths";
 import { getPosts, type Post, type PostLink } from "./posts";
 
 /**
- * 홈 최신 글, /blog/ 목록, 분류·관련 글 목록에 올릴지 정하는 규칙.
+ * 홈 최신 글과 관련 글에 올릴지 정하는 규칙.
+ * /blog/ 목록과 분류 페이지는 이 필터를 쓰지 않고 모든 글을 보여 준다.
  * 글 URL과 사이트맵에서는 빼지 않는다. listed로 개별 글을 예외 처리할 수 있다.
  *
  * 분류만으로는 구분할 수 없다. 교육·건강·IT·정부혜택에 주제 밖 글이 함께 있다.
- * 자동화 파이프라인이 제목·설명에 아래 키워드를 넣으면 새 글은 목록에 자동으로 오른다.
- * 키워드가 부족하면 원고 front matter에 listed: true, 빼려면 listed: false.
+ * 자동화 파이프라인이 제목·설명에 아래 키워드를 넣으면 새 글은 홈 목록에 자동으로 오른다.
+ * 키워드가 부족하면 원고 front matter에 listed: true, 홈에서 빼려면 listed: false.
  */
 export const ON_TOPIC_KEYWORDS = [
   "초등",

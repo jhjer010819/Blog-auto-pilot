@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { categorySlug, indexedCategories } from "@/lib/categories";
 import { getPosts } from "@/lib/posts";
-import { getIndexablePosts, getListedPosts } from "@/lib/topic";
+import { getIndexablePosts } from "@/lib/topic";
 import { CHOSUNG_HUB_PATH, GRADES, gradePath } from "@/lib/chosung-words";
 import { SITE_URL } from "@/lib/site";
 import { TOOL_INTROS } from "@/lib/tool-intros";
@@ -11,15 +11,14 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getPosts();
-  const listed = getListedPosts();
   const newest = posts[0]?.date;
 
   return [
     { url: `${SITE_URL}/`, lastModified: newest },
     { url: `${SITE_URL}/blog/`, lastModified: newest },
-    ...indexedCategories(listed).map((category) => ({
+    ...indexedCategories(posts).map((category) => ({
       url: `${SITE_URL}/blog/category/${categorySlug(category)}/`,
-      lastModified: listed.find((post) => post.category === category)?.date,
+      lastModified: posts.find((post) => post.category === category)?.date,
     })),
     ...getIndexablePosts().map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}/`,
