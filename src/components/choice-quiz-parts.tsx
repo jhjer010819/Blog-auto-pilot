@@ -169,7 +169,16 @@ export function ChoiceLevelPicker({ quiz, simple = false }: { quiz: ChoiceQuizDe
       aria-label="단계 고르기"
       className="rounded-[28px] border border-[#e8edf3] bg-white px-4 py-5 shadow-[0_8px_28px_rgba(18,20,23,0.04)] sm:px-8 sm:py-7"
     >
-      <h2 className="text-[18px] font-extrabold tracking-[-0.03em] text-[#121417] sm:text-[20px]">단계를 골라 시작해요</h2>
+      {simple ? (
+        <div>
+          <p className="text-[14px] font-bold" style={{ color: theme.text }}>
+            {quiz.emoji} {quiz.name}
+          </p>
+          <h2 className="mt-0.5 text-[20px] font-extrabold tracking-[-0.03em] text-[#121417]">단계를 골라 시작해요</h2>
+        </div>
+      ) : (
+        <h2 className="text-[18px] font-extrabold tracking-[-0.03em] text-[#121417] sm:text-[20px]">단계를 골라 시작해요</h2>
+      )}
       <ul className="mt-4 grid gap-3">
         {LEVEL_IDS.map((level) => {
           const data = quiz.levels[level];
@@ -196,7 +205,7 @@ export function ChoiceLevelPicker({ quiz, simple = false }: { quiz: ChoiceQuizDe
                   </span>
                   <span className="mt-0.5 block text-[13px] leading-5 text-[#5c6675]">{data.tagline}</span>
                   {simple ? (
-                    <SampleLine item={data.items[0]} color={theme.text} />
+                    <SampleLine item={shortestItem(data.items)} color={theme.text} />
                   ) : (
                     <span className="mt-1 block text-[13px] font-semibold text-[#8b93a1]">
                       {levelPool(data).length}문제 중 10문제 · 보기 {data.items[0].wrong.length + 1}개
@@ -221,6 +230,12 @@ export function ChoiceLevelPicker({ quiz, simple = false }: { quiz: ChoiceQuizDe
       ) : null}
     </section>
   );
+}
+
+/** 카드 한 줄에 다 들어가는 첫 문제를 예시로 고른다(앞쪽 문제가 그 단계를 잘 보여 준다). 없으면 가장 짧은 문제. */
+function shortestItem(items: ChoiceItem[]) {
+  const size = (item: ChoiceItem) => (item.show ?? item.q).length + item.answer.length;
+  return items.find((item) => size(item) <= 22) ?? items.reduce((best, item) => (size(item) < size(best) ? item : best));
 }
 
 /** 단계 카드 안의 예시 한 줄: "예) 🍎 → apple" */

@@ -51,6 +51,7 @@ export default async function ChoiceQuizHubPage({ params }: Props) {
       sources={simple ? [] : quiz.sources.map((source) => ({ ...source, external: true }))}
       toolId={quiz.toolId}
       section={QUIZ_SECTION}
+      hideHeader={simple}
       explanationTitle={`${quiz.name}는 이렇게 해요`}
       exampleTitle="단계별 문제 미리 보기"
       explanation={
