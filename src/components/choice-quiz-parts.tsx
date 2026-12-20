@@ -162,7 +162,7 @@ function NavButton({ quiz, href, label }: { quiz: ChoiceQuizDef; href: string; l
   );
 }
 
-export function ChoiceLevelPicker({ quiz }: { quiz: ChoiceQuizDef }) {
+export function ChoiceLevelPicker({ quiz, simple = false }: { quiz: ChoiceQuizDef; simple?: boolean }) {
   const { theme } = quiz;
   return (
     <section
@@ -174,7 +174,7 @@ export function ChoiceLevelPicker({ quiz }: { quiz: ChoiceQuizDef }) {
         {LEVEL_IDS.map((level) => {
           const data = quiz.levels[level];
           return (
-            <li key={level}>
+            <li key={level} className="min-w-0">
               <Link
                 href={levelPath(quiz, level)}
                 className="flex min-h-[96px] items-center gap-4 rounded-[26px] px-4 py-3.5 active:scale-[0.99]"
@@ -195,15 +195,40 @@ export function ChoiceLevelPicker({ quiz }: { quiz: ChoiceQuizDef }) {
                     </span>
                   </span>
                   <span className="mt-0.5 block text-[13px] leading-5 text-[#5c6675]">{data.tagline}</span>
-                  <span className="mt-1 block text-[13px] font-semibold text-[#8b93a1]">
-                    {levelPool(data).length}문제 중 10문제 · 보기 {data.items[0].wrong.length + 1}개
-                  </span>
+                  {simple ? (
+                    <SampleLine item={data.items[0]} color={theme.text} />
+                  ) : (
+                    <span className="mt-1 block text-[13px] font-semibold text-[#8b93a1]">
+                      {levelPool(data).length}문제 중 10문제 · 보기 {data.items[0].wrong.length + 1}개
+                    </span>
+                  )}
                 </span>
               </Link>
             </li>
           );
         })}
       </ul>
+      {simple ? (
+        <p className="mt-4 text-center text-[14px]">
+          <Link href={quizGuidePath(quiz)} className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline">
+            {quiz.name} 안내
+          </Link>
+          <span className="mx-2 text-[#cbd5e1]">·</span>
+          <Link href="/quiz/" className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline">
+            다른 퀴즈
+          </Link>
+        </p>
+      ) : null}
     </section>
+  );
+}
+
+/** 단계 카드 안의 예시 한 줄: "예) 🍎 → apple" */
+function SampleLine({ item, color }: { item: ChoiceItem; color: string }) {
+  return (
+    <span className="mt-1 block truncate text-[14px] font-bold text-[#3f4754]">
+      <span className="mr-1 text-[12px] font-semibold text-[#8b93a1]">예)</span>
+      {item.show ?? item.q} <span style={{ color }}>→ {item.answer}</span>
+    </span>
   );
 }

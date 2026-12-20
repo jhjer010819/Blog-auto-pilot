@@ -11,7 +11,6 @@ import {
   LEVEL_IDS,
   LEVEL_META,
   levelPath,
-  quizGuidePath,
   quizHubPath,
 } from "@/lib/quiz";
 
@@ -69,6 +68,7 @@ export default async function ChoiceQuizHubPage({ params }: Props) {
         )
       }
       example={
+        simple ? undefined : (
         <div className="space-y-4">
           {LEVEL_IDS.map((level) => (
             <div key={level}>
@@ -94,20 +94,11 @@ export default async function ChoiceQuizHubPage({ params }: Props) {
               </Link>
             </div>
           ))}
-          {simple ? (
-            <p className="border-t border-[#eef2f6] pt-3 text-[14px]">
-              <Link
-                href={quizGuidePath(quiz)}
-                className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline"
-              >
-                {quiz.name} 안내 · 단계별 범위와 부모님 도움말 →
-              </Link>
-            </p>
-          ) : null}
         </div>
+        )
       }
     >
-      <ChoiceLevelPicker quiz={quiz} />
+      <ChoiceLevelPicker quiz={quiz} simple={simple} />
     </ToolShell>
   );
 }

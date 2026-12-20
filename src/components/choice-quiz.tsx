@@ -14,11 +14,22 @@ function isPicture(text: string) {
   return /^[\p{Extended_Pictographic}\u200d\ufe0f\s]+$/u.test(text) && text.length <= 6;
 }
 
-function praise(score: number, masterName: string) {
-  if (score === CHOICE_QUESTIONS_PER_PLAY) return `만점이에요! 진짜 ${masterName}예요 😄`;
-  if (score >= 8) return "대단해요! 거의 다 맞혔어요.";
-  if (score >= 5) return "잘했어요! 틀린 문제는 풀이를 다시 읽어 봐요.";
+function praise(score: number, total: number, masterName: string) {
+  if (score === total) return `만점이에요! 진짜 ${masterName}예요 😄`;
+  if (score >= total * 0.8) return "대단해요! 거의 다 맞혔어요.";
+  if (score >= total * 0.5) return "잘했어요! 틀린 문제는 풀이를 다시 읽어 봐요.";
   return "괜찮아요. 풀이를 읽고 한 번 더 도전해 봐요!";
+}
+
+function resultEmoji(score: number, total: number) {
+  return score === total ? "😄" : score >= total * 0.8 ? "🌟" : score >= total * 0.5 ? "😊" : "💪";
+}
+
+/** 연속 정답 수: 방금 푼 문제부터 거꾸로 센다. */
+function streakOf(list: Answered[]) {
+  let count = 0;
+  for (let i = list.length - 1; i >= 0 && list[i].correct; i--) count++;
+  return count;
 }
 
 export function ChoiceQuiz({
@@ -31,6 +42,7 @@ export function ChoiceQuiz({
   hubHref,
   hubLabel,
   nextLevel,
+  quick = false,
 }: {
   items: ChoiceItem[];
   theme: QuizTheme;
@@ -42,8 +54,13 @@ export function ChoiceQuiz({
   hubHref: string;
   hubLabel: string;
   nextLevel?: LevelLinkInfo;
+  /** 시작 카드 없이 바로 1번 문제, 연속 정답 표시, 결과에서 ‘10문제 더’·‘틀린 문제만 다시’. */
+  quick?: boolean;
 }) {
   const [phase, setPhase] = useState<"ready" | "play" | "result">("ready");
+  const [retryRound, setRetryRound] = useState(false);
+  const seenRef = useRef<Set<string>>(new Set());
+  const skipScroll = useRef(false);
   const [questions, setQuestions] = useState<DrawnQuestion[]>([]);
   const [index, setIndex] = useState(0);
   const [answered, setAnswered] = useState<Answered[]>([]);
@@ -61,22 +78,53 @@ export function ChoiceQuiz({
       firstRender.current = false;
       return;
     }
+    if (skipScroll.current) {
+      skipScroll.current = false;
+      return;
+    }
     rootRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   }, [phase]);
 
   useEffect(() => {
     if (phase !== "play") return;
+    if (quick && index === 0 && !locked && answered.length === 0 && !retryRound) return;
     if (locked) nextRef.current?.focus({ preventScroll: true });
     else firstOptionRef.current?.focus({ preventScroll: true });
-  }, [phase, index, locked]);
+  }, [phase, index, locked, quick, answered.length, retryRound]);
 
-  function start() {
-    setQuestions(drawChoiceQuestions(items));
+  function begin(next: DrawnQuestion[], retry = false) {
+    for (const item of next) seenRef.current.add(itemKey(item));
+    setQuestions(next);
+    setRetryRound(retry);
     setIndex(0);
     setAnswered([]);
     setPicked(null);
     setPhase("play");
   }
+
+  /** 이번 방문에서 아직 안 나온 문제부터 뽑는다. 모자라면 처음부터 다시 섞는다. */
+  function start() {
+    const fresh = items.filter((item) => !seenRef.current.has(itemKey(item)));
+    if (fresh.length < CHOICE_QUESTIONS_PER_PLAY) {
+      seenRef.current.clear();
+      begin(drawChoiceQuestions(items));
+      return;
+    }
+    begin(drawChoiceQuestions(fresh));
+  }
+
+  function retryWrong() {
+    const wrong = answered.filter((item) => !item.correct).map((item) => item.entry);
+    begin(drawChoiceQuestions(wrong, wrong.length), true);
+  }
+
+  useEffect(() => {
+    if (!quick) return;
+    skipScroll.current = true;
+    start();
+    // 첫 화면에서 한 번만 바로 시작한다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function choose(option: string) {
     if (!current || locked) return;
@@ -94,7 +142,50 @@ export function ChoiceQuiz({
   }
 
   const score = answered.filter((item) => item.correct).length;
+  const wrongCount = answered.length - score;
   const lastCorrect = locked && picked === current?.answer;
+  const streak = quick ? streakOf(answered) : 0;
+
+  const actions = (
+    <div className="flex flex-col gap-2">
+      {quick && wrongCount > 0 ? (
+        <button
+          type="button"
+          onClick={retryWrong}
+          className="h-16 w-full rounded-full text-[18px] font-extrabold active:translate-y-[2px]"
+          style={{ background: "#fff", color: theme.deep, border: `2px solid ${theme.accent}`, boxShadow: `0 4px 0 ${theme.border}` }}
+        >
+          틀린 문제만 다시 풀기 ({wrongCount})
+        </button>
+      ) : null}
+      <button
+        type="button"
+        onClick={start}
+        className="h-16 w-full rounded-full text-[18px] font-extrabold text-white active:translate-y-[2px]"
+        style={{ background: theme.accent, boxShadow: `0 4px 0 ${theme.deep}` }}
+      >
+        {quick ? "새 문제 10개 더 풀기" : "다시 도전하기"}
+      </button>
+      <div className={`grid gap-2 ${nextLevel ? "grid-cols-2" : "grid-cols-1"}`}>
+        <Link
+          href={hubHref}
+          className="grid h-14 place-items-center rounded-[22px] text-[15px] font-extrabold"
+          style={{ background: theme.soft, color: theme.text, border: `1.5px solid ${theme.border}` }}
+        >
+          {hubLabel}
+        </Link>
+        {nextLevel ? (
+          <Link
+            href={nextLevel.href}
+            className="grid h-14 place-items-center rounded-[22px] text-[15px] font-extrabold"
+            style={{ background: theme.soft, color: theme.text, border: `1.5px solid ${theme.border}` }}
+          >
+            {nextLevel.label} 도전 {nextLevel.emoji}
+          </Link>
+        ) : null}
+      </div>
+    </div>
+  );
 
   return (
     <section
@@ -103,7 +194,9 @@ export function ChoiceQuiz({
       className="scroll-mt-20 rounded-[28px] bg-white px-4 py-6 shadow-[0_8px_28px_rgba(18,20,23,0.04)] sm:px-8 sm:py-8"
       style={{ border: `2px solid ${theme.border}`, background: `linear-gradient(180deg, ${theme.soft} 0%, #ffffff 88px)` }}
     >
-      {phase === "ready" ? (
+      {phase === "ready" && quick ? <div className="min-h-[520px]" aria-hidden="true" /> : null}
+
+      {phase === "ready" && !quick ? (
         <div className="flex flex-col items-center gap-4 py-2 text-center">
           <span
             className="grid h-[72px] w-[72px] place-items-center rounded-[24px] bg-white text-[36px] leading-none"
@@ -137,8 +230,17 @@ export function ChoiceQuiz({
           <div>
             <div className="flex items-center justify-between text-[14px] font-bold text-[#5c6675]">
               <span>
-                {levelEmoji} {levelLabel}
+                {levelEmoji} {retryRound ? "틀린 문제 다시 풀기" : levelLabel}
               </span>
+              {streak >= 3 ? (
+                <span
+                  key={streak}
+                  className="chosung-pop rounded-full px-2.5 py-0.5 text-[13px] font-extrabold text-white"
+                  style={{ background: theme.accent }}
+                >
+                  🔥 {streak}연속!
+                </span>
+              ) : null}
               <span style={{ color: theme.text }}>
                 {index + 1} / {questions.length}
               </span>
@@ -261,17 +363,19 @@ export function ChoiceQuiz({
         <div className="flex flex-col gap-5">
           <div className="text-center">
             <p className="text-[28px] leading-none" aria-hidden="true">
-              {score === CHOICE_QUESTIONS_PER_PLAY ? "😄" : score >= 8 ? "🌟" : score >= 5 ? "😊" : "💪"}
+              {resultEmoji(score, answered.length)}
             </p>
             <p className="mt-2 text-[14px] font-bold text-[#5c6675]">
-              {levelEmoji} {title} 결과
+              {levelEmoji} {title} {retryRound ? "틀린 문제 다시 풀기 " : ""}결과
             </p>
             <p className="mt-1 text-[52px] font-extrabold leading-none tracking-[-0.04em]" style={{ color: theme.accent }}>
               {score}
               <span className="text-[24px] text-[#8b93a1]"> / {answered.length}</span>
             </p>
-            <p className="mt-3 text-[16px] font-bold text-[#121417]">{praise(score, masterName)}</p>
+            <p className="mt-3 text-[16px] font-bold text-[#121417]">{praise(score, answered.length, masterName)}</p>
           </div>
+
+          {quick ? actions : null}
 
           <ol className="border-t" style={{ borderColor: theme.border }}>
             {answered.map(({ entry, picked: choice, correct }, position) => (
@@ -298,34 +402,7 @@ export function ChoiceQuiz({
             ))}
           </ol>
 
-          <div className="flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={start}
-              className="h-16 w-full rounded-full text-[18px] font-extrabold text-white active:translate-y-[2px]"
-              style={{ background: theme.accent, boxShadow: `0 4px 0 ${theme.deep}` }}
-            >
-              다시 도전하기
-            </button>
-            <div className={`grid gap-2 ${nextLevel ? "grid-cols-2" : "grid-cols-1"}`}>
-              <Link
-                href={hubHref}
-                className="grid h-14 place-items-center rounded-[22px] text-[15px] font-extrabold"
-                style={{ background: theme.soft, color: theme.text, border: `1.5px solid ${theme.border}` }}
-              >
-                {hubLabel}
-              </Link>
-              {nextLevel ? (
-                <Link
-                  href={nextLevel.href}
-                  className="grid h-14 place-items-center rounded-[22px] text-[15px] font-extrabold"
-                  style={{ background: theme.soft, color: theme.text, border: `1.5px solid ${theme.border}` }}
-                >
-                  {nextLevel.label} 도전 {nextLevel.emoji}
-                </Link>
-              ) : null}
-            </div>
-          </div>
+          {quick ? null : actions}
         </div>
       ) : null}
     </section>
