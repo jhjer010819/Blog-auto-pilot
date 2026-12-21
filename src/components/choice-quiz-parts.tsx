@@ -219,15 +219,37 @@ export function ChoiceLevelPicker({ quiz, simple = false }: { quiz: ChoiceQuizDe
       </ul>
       {simple ? (
         <p className="mt-4 text-center text-[14px]">
-          <Link href={quizGuidePath(quiz)} className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline">
-            {quiz.name} 안내
-          </Link>
-          <span className="mx-2 text-[#cbd5e1]">·</span>
           <Link href="/quiz/" className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline">
-            다른 퀴즈
+            다른 퀴즈 보기
           </Link>
         </p>
       ) : null}
+    </section>
+  );
+}
+
+/** 퀴즈만 남긴 허브 아래의 짧은 요약. 자세한 글은 안내 페이지로 보낸다. */
+export function ChoiceQuizSummary({ quiz }: { quiz: ChoiceQuizDef }) {
+  if (!quiz.hubSummary?.length) return null;
+  return (
+    <section
+      aria-label={`${quiz.name} 소개`}
+      className="rounded-[22px] border border-[#e8edf3] bg-white px-5 py-5 shadow-[0_8px_28px_rgba(18,20,23,0.04)] sm:px-8"
+    >
+      <h2 className="text-[16px] font-extrabold tracking-[-0.03em] text-[#121417]">{quiz.name}는 이런 퀴즈예요</h2>
+      <ul className="mt-2 space-y-1.5 text-[14px] leading-6 text-[#3f4754]">
+        {quiz.hubSummary.map((text) => (
+          <li key={text} className="flex gap-2">
+            <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: quiz.theme.accent }} />
+            <span>{text}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-[14px]">
+        <Link href={quizGuidePath(quiz)} className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline">
+          단계별 범위와 부모님 도움말 보기 →
+        </Link>
+      </p>
     </section>
   );
 }

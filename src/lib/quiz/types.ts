@@ -63,6 +63,8 @@ export type ChoiceQuizDef = {
   hubDescription: string;
   hubLead: string;
   hubIntro: string[];
+  /** 퀴즈만 남긴 허브 아래에 붙는 짧은 요약(2~3줄). 자세한 글은 안내 페이지에 있다. */
+  hubSummary?: string[];
   hubFaqs: FaqItem[];
   /** 결과 화면 칭찬 문구 앞에 붙는 말: "속담 박사" */
   masterName: string;

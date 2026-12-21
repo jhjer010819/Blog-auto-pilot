@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChoiceLevelPicker, sampleItems } from "@/components/choice-quiz-parts";
+import { ChoiceLevelPicker, ChoiceQuizSummary, sampleItems } from "@/components/choice-quiz-parts";
 import { QUIZ_SECTION, ToolShell } from "@/components/tool-shell";
 import { pageUrl } from "@/lib/paths";
 import {
@@ -100,6 +100,7 @@ export default async function ChoiceQuizHubPage({ params }: Props) {
       }
     >
       <ChoiceLevelPicker quiz={quiz} simple={simple} />
+      {simple ? <ChoiceQuizSummary quiz={quiz} /> : null}
     </ToolShell>
   );
 }
