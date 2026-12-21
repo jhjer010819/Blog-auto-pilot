@@ -234,14 +234,16 @@ export function ChoiceLevelPicker({ quiz, simple = false }: { quiz: ChoiceQuizDe
 
 /** 카드 한 줄에 다 들어가는 첫 문제를 예시로 고른다(앞쪽 문제가 그 단계를 잘 보여 준다). 없으면 가장 짧은 문제. */
 function shortestItem(items: ChoiceItem[]) {
-  const size = (item: ChoiceItem) => (item.show ?? item.q).length + item.answer.length;
-  return items.find((item) => size(item) <= 22) ?? items.reduce((best, item) => (size(item) < size(best) ? item : best));
+  // 한글은 영문보다 폭이 넓어 두 칸으로 센다.
+  const width = (text: string) => [...text].reduce((sum, ch) => sum + (/[\u3131-\uD7A3]/.test(ch) ? 2 : 1), 0);
+  const size = (item: ChoiceItem) => width(item.show ?? item.q) + width(item.answer);
+  return items.find((item) => size(item) <= 28) ?? items.reduce((best, item) => (size(item) < size(best) ? item : best));
 }
 
 /** 단계 카드 안의 예시 한 줄: "예) 🍎 → apple" */
 function SampleLine({ item, color }: { item: ChoiceItem; color: string }) {
   return (
-    <span className="mt-1 block truncate text-[14px] font-bold text-[#3f4754]">
+    <span data-sample-line className="mt-1 block text-[14px] font-bold leading-6 text-[#3f4754]">
       <span className="mr-1 text-[12px] font-semibold text-[#8b93a1]">예)</span>
       {item.show ?? item.q} <span style={{ color }}>→ {item.answer}</span>
     </span>

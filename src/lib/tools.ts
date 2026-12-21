@@ -192,6 +192,19 @@ export const QUIZZES: Tool[] = [
     topicKeywords: ["사마귀", "곤충", "과학"],
     relatedToolIds: ["kidgame", "fieldtrip"],
   },
+  {
+    id: "nonsense-quiz",
+    name: "넌센스 퀴즈",
+    description: "물고기의 반대말은? 가족과 함께 웃으며 푸는 세 단계 말장난 퀴즈입니다.",
+    href: "/quiz/nonsense/",
+    live: true,
+    image: "/images/tools/nonsense-quiz-cover.png",
+    thumb: "/images/tools/nonsense-quiz-thumb.png",
+    imageAlt: "넌센스 퀴즈 일러스트",
+    theme: { accent: "#7c3aed", soft: "#f5f3ff", text: "#6d28d9", border: "#ddd6fe" },
+    topicKeywords: ["넌센스", "난센스", "수수께끼", "말장난", "퀴즈"],
+    relatedToolIds: ["chosung-quiz", "english-quiz"],
+  },
 ];
 
 /** 홈 목록 순서: 시간표, 닌텐도, 입학, 예방접종, 체험학습. 타로는 /tools/에만 둔다. */
