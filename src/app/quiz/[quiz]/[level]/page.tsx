@@ -122,6 +122,7 @@ export default async function ChoiceQuizLevelPage({ params }: Props) {
         hubHref={quizHubPath(quiz)}
         hubLabel="다른 단계 고르기"
         quick={simple}
+        typed={Boolean(data.typed)}
         nextLevel={
           next ? { href: levelPath(quiz, next), label: LEVEL_META[next].label, emoji: quiz.levels[next].emoji } : undefined
         }

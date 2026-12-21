@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { CHOICE_QUESTIONS_PER_PLAY, drawChoiceQuestions, itemKey, type DrawnQuestion } from "@/lib/quiz/engine";
 import type { ChoiceItem, QuizTheme } from "@/lib/quiz/types";
+import { isTypedCorrect, typedHint } from "@/lib/quiz/typed";
 
 type Answered = { entry: DrawnQuestion; picked: string; correct: boolean };
+
+const GAVE_UP = "모르겠어요";
 
 export type LevelLinkInfo = { href: string; label: string; emoji: string };
 
@@ -43,6 +46,7 @@ export function ChoiceQuiz({
   hubLabel,
   nextLevel,
   quick = false,
+  typed = false,
 }: {
   items: ChoiceItem[];
   theme: QuizTheme;
@@ -56,6 +60,8 @@ export function ChoiceQuiz({
   nextLevel?: LevelLinkInfo;
   /** 시작 카드 없이 바로 1번 문제, 연속 정답 표시, 결과에서 ‘10문제 더’·‘틀린 문제만 다시’. */
   quick?: boolean;
+  /** 보기 없이 답을 직접 쓴다. 한 번 틀리면 초성 힌트, 두 번째에 정답 공개. */
+  typed?: boolean;
 }) {
   const [phase, setPhase] = useState<"ready" | "play" | "result">("ready");
   const [retryRound, setRetryRound] = useState(false);
@@ -68,6 +74,9 @@ export function ChoiceQuiz({
   const rootRef = useRef<HTMLElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const firstOptionRef = useRef<HTMLButtonElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [typedText, setTypedText] = useState("");
+  const [missed, setMissed] = useState(0);
   const firstRender = useRef(true);
 
   const current = questions[index];
@@ -89,8 +98,9 @@ export function ChoiceQuiz({
     if (phase !== "play") return;
     if (quick && index === 0 && !locked && answered.length === 0 && !retryRound) return;
     if (locked) nextRef.current?.focus({ preventScroll: true });
+    else if (typed) inputRef.current?.focus({ preventScroll: true });
     else firstOptionRef.current?.focus({ preventScroll: true });
-  }, [phase, index, locked, quick, answered.length, retryRound]);
+  }, [phase, index, locked, quick, answered.length, retryRound, typed]);
 
   function begin(next: DrawnQuestion[], retry = false) {
     for (const item of next) seenRef.current.add(itemKey(item));
@@ -99,6 +109,8 @@ export function ChoiceQuiz({
     setIndex(0);
     setAnswered([]);
     setPicked(null);
+    setTypedText("");
+    setMissed(0);
     setPhase("play");
   }
 
@@ -132,6 +144,32 @@ export function ChoiceQuiz({
     setAnswered((list) => [...list, { entry: current, picked: option, correct: option === current.answer }]);
   }
 
+  function lockTyped(value: string, correct: boolean) {
+    if (!current) return;
+    setPicked(value);
+    setAnswered((list) => [...list, { entry: current, picked: value, correct }]);
+  }
+
+  function submitTyped(event: FormEvent) {
+    event.preventDefault();
+    if (!current || locked) return;
+    const value = typedText.trim();
+    if (!value) {
+      inputRef.current?.focus();
+      return;
+    }
+    if (isTypedCorrect(value, current)) {
+      lockTyped(value, true);
+      return;
+    }
+    if (missed === 0) {
+      setMissed(1);
+      inputRef.current?.select();
+      return;
+    }
+    lockTyped(value, false);
+  }
+
   function goNext() {
     if (index + 1 >= questions.length) {
       setPhase("result");
@@ -139,11 +177,13 @@ export function ChoiceQuiz({
     }
     setIndex(index + 1);
     setPicked(null);
+    setTypedText("");
+    setMissed(0);
   }
 
   const score = answered.filter((item) => item.correct).length;
   const wrongCount = answered.length - score;
-  const lastCorrect = locked && picked === current?.answer;
+  const lastCorrect = locked && Boolean(answered[answered.length - 1]?.correct);
   const streak = quick ? streakOf(answered) : 0;
 
   const actions = (
@@ -288,6 +328,53 @@ export function ChoiceQuiz({
             ) : null}
           </div>
 
+          {typed ? (
+            <form onSubmit={submitTyped} className="flex flex-col gap-2.5" noValidate>
+              {locked ? null : (
+                <>
+                  <div className="flex gap-2">
+                    <input
+                      ref={inputRef}
+                      key={`${index}-${retryRound}`}
+                      value={typedText}
+                      onChange={(event) => setTypedText(event.target.value)}
+                      aria-label="정답 쓰기"
+                      placeholder="정답을 써 보세요"
+                      autoComplete="off"
+                      autoCorrect="off"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                      enterKeyHint="done"
+                      className={`h-14 min-w-0 flex-1 rounded-[18px] bg-white px-4 text-[18px] font-bold text-[#121417] outline-none ${missed ? "chosung-shake" : ""}`}
+                      style={{ border: `2px solid ${missed ? "#f87171" : theme.border}` }}
+                    />
+                    <button
+                      type="submit"
+                      className="h-14 shrink-0 rounded-[18px] px-5 text-[17px] font-extrabold text-white active:translate-y-[2px]"
+                      style={{ background: theme.accent, boxShadow: `0 3px 0 ${theme.deep}` }}
+                    >
+                      확인
+                    </button>
+                  </div>
+                  {missed ? (
+                    <p className="text-center text-[15px] font-bold text-[#b91c1c]" role="status">
+                      아쉬워요! 초성 힌트: <span style={{ color: theme.deep }}>{typedHint(current.answer)}</span>
+                    </p>
+                  ) : (
+                    <p className="text-center text-[13px] text-[#8b93a1]">띄어쓰기는 상관없어요. 한 번 틀리면 초성 힌트가 나와요.</p>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => lockTyped(GAVE_UP, false)}
+                    className="self-center px-3 py-1 text-[14px] font-bold underline underline-offset-4"
+                    style={{ color: theme.text }}
+                  >
+                    {GAVE_UP} · 정답 보기
+                  </button>
+                </>
+              )}
+            </form>
+          ) : (
           <ul className="grid gap-2.5" aria-label="보기">
             {current.options.map((option, position) => {
               const isAnswer = option === current.answer;
@@ -333,6 +420,7 @@ export function ChoiceQuiz({
               );
             })}
           </ul>
+          )}
 
           <div role="status" aria-live="polite" className="min-h-[28px]">
             {locked ? (
@@ -388,7 +476,9 @@ export function ChoiceQuiz({
                   </span>
                   <span className="mt-0.5 block text-[16px] font-extrabold tracking-[-0.02em] text-[#121417]">{entry.answer}</span>
                   {!correct ? (
-                    <span className="mt-0.5 block text-[13px] font-semibold text-[#b91c1c]">내가 고른 답: {choice}</span>
+                    <span className="mt-0.5 block text-[13px] font-semibold text-[#b91c1c]">
+                      {typed ? (choice === GAVE_UP ? "모르겠어요" : `내가 쓴 답: ${choice}`) : `내가 고른 답: ${choice}`}
+                    </span>
                   ) : null}
                   <span className="mt-0.5 block text-[13px] leading-5 text-[#5c6675]">{entry.explain}</span>
                 </span>

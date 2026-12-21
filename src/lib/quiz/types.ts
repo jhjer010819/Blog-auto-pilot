@@ -22,6 +22,8 @@ export type ChoiceItem = {
   wrong: string[];
   /** 정답 풀이. 답을 고른 뒤와 결과 화면, 미리 보기의 정답 보기에서 보여 준다. */
   explain: string;
+  /** 직접 쓰는 단계에서 정답으로 함께 받는 다른 표기(19만, 유에스비 등). */
+  alt?: string[];
 };
 
 export type QuizTheme = {
@@ -46,6 +48,8 @@ export type QuizLevel = {
   items: ChoiceItem[];
   /** 풀 때만 섞여 나오는 추가 문제. 미리 보기에는 나오지 않아 페이지 내용은 그대로다. */
   moreItems?: ChoiceItem[];
+  /** true면 보기 없이 답을 직접 쓴다(주관식). 한 번 틀리면 초성 힌트가 나온다. */
+  typed?: boolean;
 };
 
 export type ChoiceQuizDef = {
