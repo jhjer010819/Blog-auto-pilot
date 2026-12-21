@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PostBrowser } from "@/components/post-browser";
 import { categoriesInUse, categoryFromSlug, categorySlug, MIN_INDEXED_CATEGORY_POSTS } from "@/lib/categories";
 import { pageUrl, categoryPath } from "@/lib/paths";
+import { getExternalPosts } from "@/lib/external-posts";
 import { getPosts } from "@/lib/posts";
 import { pageOpenGraph } from "@/lib/site";
 
@@ -40,7 +41,13 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   return (
     <main className="flex-1 bg-[#f4f7fb]">
-      <PostBrowser title={name} lede={`${name} 글`} posts={posts} active={name} />
+      <PostBrowser
+        title={name}
+        lede={`${name} 글`}
+        posts={posts}
+        externals={getExternalPosts().filter((ext) => ext.category === name)}
+        active={name}
+      />
     </main>
   );
 }
