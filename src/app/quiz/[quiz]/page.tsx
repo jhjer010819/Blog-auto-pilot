@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ChoiceLevelPicker, ChoiceQuizSummary, sampleItems } from "@/components/choice-quiz-parts";
 import { QUIZ_SECTION, ToolShell } from "@/components/tool-shell";
 import { pageUrl } from "@/lib/paths";
+import { toolOgImage } from "@/lib/tools";
+import { pageOpenGraph, pageTwitter } from "@/lib/site";
 import {
   CHOICE_QUIZZES,
   getChoiceQuiz,
@@ -30,7 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: quiz.hubTitle,
     description: quiz.hubDescription,
     alternates: { canonical },
-    openGraph: { title: quiz.hubTitle, description: quiz.hubDescription, url: canonical },
+    openGraph: pageOpenGraph({ title: quiz.hubTitle, description: quiz.hubDescription, url: canonical, image: toolOgImage(quiz.toolId) }),
+    twitter: pageTwitter({ title: quiz.hubTitle, description: quiz.hubDescription, image: toolOgImage(quiz.toolId) }),
   };
 }
 

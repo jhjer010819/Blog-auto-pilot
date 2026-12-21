@@ -7,6 +7,8 @@ import { pageUrl } from "@/lib/paths";
 import { CHOICE_QUIZZES, getChoiceQuiz, isSimpleQuiz, LEVEL_IDS, LEVEL_META, levelPath, quizGuidePath, quizHubPath } from "@/lib/quiz";
 import { QUIZ_GUIDES } from "@/lib/quiz/guides";
 import { levelFaqs } from "@/lib/quiz/level-faqs";
+import { toolOgImage } from "@/lib/tools";
+import { pageOpenGraph, pageTwitter } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -28,7 +30,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${quiz.name} 안내: 단계별 범위와 부모님 도움말`;
   const description = `${quiz.name} 초급·중급·고급에서 다루는 범위, 대표 낱말, 단계별 차이와 부모님 도움말을 한곳에 모았습니다.`;
   const canonical = pageUrl(quizGuidePath(quiz));
-  return { title, description, alternates: { canonical }, openGraph: { title, description, url: canonical } };
+  const image = toolOgImage(quiz.toolId);
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: pageOpenGraph({ title, description, url: canonical, image }),
+    twitter: pageTwitter({ title, description, image }),
+  };
 }
 
 export default async function ChoiceQuizGuidePage({ params }: Props) {

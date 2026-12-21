@@ -7,7 +7,8 @@ import { chosungLetters } from "@/lib/chosung";
 import { GRADE_INFO, HUB_FAQS } from "@/lib/chosung-info";
 import { CHOSUNG_HUB_PATH, GRADES, gradePath } from "@/lib/chosung-words";
 import { pageUrl } from "@/lib/paths";
-import { getQuiz } from "@/lib/tools";
+import { getQuiz, toolOgImage } from "@/lib/tools";
+import { pageOpenGraph, pageTwitter } from "@/lib/site";
 
 const tool = getQuiz("chosung-quiz")!;
 const title = "초등 어휘력 초성 퀴즈 (1~6학년)";
@@ -20,7 +21,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical },
-  openGraph: { title, description, url: canonical },
+  openGraph: pageOpenGraph({ title, description, url: canonical, image: toolOgImage("chosung-quiz") }),
+    twitter: pageTwitter({ title, description, image: toolOgImage("chosung-quiz") }),
 };
 
 export default function ChosungQuizHubPage() {

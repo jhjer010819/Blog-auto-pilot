@@ -8,6 +8,8 @@ import { pageUrl } from "@/lib/paths";
 import { QUIZ_GUIDES } from "@/lib/quiz/guides";
 import { levelFaqs } from "@/lib/quiz/level-faqs";
 import { levelPool } from "@/lib/quiz/types";
+import { toolOgImage } from "@/lib/tools";
+import { pageOpenGraph, pageTwitter } from "@/lib/site";
 import {
   CHOICE_QUIZZES,
   getChoiceQuiz,
@@ -47,7 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical },
-    openGraph: { title, description, url: canonical },
+    openGraph: pageOpenGraph({ title, description, url: canonical, image: toolOgImage(quiz.toolId) }),
+    twitter: pageTwitter({ title, description, image: toolOgImage(quiz.toolId) }),
   };
 }
 

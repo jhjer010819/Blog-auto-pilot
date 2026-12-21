@@ -4,6 +4,7 @@ import { PostBrowser } from "@/components/post-browser";
 import { categoriesInUse, categoryFromSlug, categorySlug, MIN_INDEXED_CATEGORY_POSTS } from "@/lib/categories";
 import { pageUrl, categoryPath } from "@/lib/paths";
 import { getPosts } from "@/lib/posts";
+import { pageOpenGraph } from "@/lib/site";
 
 type CategoryPageProps = {
   params: Promise<{ category: string }>;
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     description,
     alternates: { canonical },
     ...(count < MIN_INDEXED_CATEGORY_POSTS ? { robots: { index: false, follow: true } } : {}),
-    openGraph: { title: name, description, url: canonical },
+    openGraph: pageOpenGraph({ title: name, description, url: canonical }),
   };
 }
 

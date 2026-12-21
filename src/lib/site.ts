@@ -4,7 +4,7 @@ export const SITE_URL = "https://mymallow.cloud";
 export const SITE_NAME = "마이멜로";
 export const SITE_DESCRIPTION =
   "아이와 부모의 오늘을 가볍고 부드럽게. 생활 정보와 바로 쓰는 도구를 모았습니다.";
-export const DEFAULT_OG_IMAGE = "/og-default.png";
+export const DEFAULT_OG_IMAGE = "/og-mymallow.png";
 export const DEFAULT_OG_WIDTH = 1200;
 export const DEFAULT_OG_HEIGHT = 630;
 export const LOGO_IMAGE = "/logo.png";
@@ -22,6 +22,22 @@ export const defaultOgImage = {
   height: DEFAULT_OG_HEIGHT,
   alt: SITE_NAME,
 };
+
+export type OgImage = { url: string; width: number; height: number; alt: string };
+
+/**
+ * 페이지별 openGraph. 페이지에서 openGraph를 주면 레이아웃 값이 통째로 바뀌어
+ * 이미지와 사이트 이름이 빠지므로, 늘 이 함수로 기본값을 채운다.
+ */
+export function pageOpenGraph({ image, ...og }: { title?: string; description?: string; url: string; image?: OgImage }) {
+  return { type: "website" as const, locale: "ko_KR", siteName: SITE_NAME, images: [image ?? defaultOgImage], ...og };
+}
+
+/** 대표 이미지가 따로 있는 페이지의 트위터(엑스) 카드. */
+export function pageTwitter({ title, description, image }: { title?: string; description?: string; image?: OgImage }) {
+  const picked = image ?? defaultOgImage;
+  return { card: "summary_large_image" as const, title, description, images: [{ url: picked.url, alt: picked.alt }] };
+}
 
 export function absoluteUrl(pathOrUrl: string) {
   if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;

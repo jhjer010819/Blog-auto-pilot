@@ -224,6 +224,12 @@ export const FEATURED_TOOLS = HOME_TOOLS.filter((tool) => tool.id !== "timetable
 export const FEATURED_TOOL = FEATURED_TOOLS[0] ?? HOME_TOOLS[0];
 
 /** 툴과 퀴즈를 함께 찾는다. 관련 링크는 둘을 섞어 고를 수 있다. */
+/** 도구·퀴즈 표지(960×540)를 링크 미리보기 이미지로 쓴다. */
+export function toolOgImage(id: string) {
+  const tool = getTool(id);
+  return tool?.image ? { url: tool.image, width: 960, height: 540, alt: tool.imageAlt } : undefined;
+}
+
 export function getTool(id: string) {
   return TOOLS.find((tool) => tool.id === id) ?? QUIZZES.find((quiz) => quiz.id === id);
 }

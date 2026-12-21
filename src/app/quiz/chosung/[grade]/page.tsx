@@ -8,7 +8,8 @@ import { QUIZ_SECTION, ToolShell, type FaqItem } from "@/components/tool-shell";
 import { GRADE_INFO, GRADE_THEME } from "@/lib/chosung-info";
 import { CHOSUNG_HUB_PATH, GRADES, gradeFromSlug, gradePath, gradeSlug, WORDS_BY_GRADE } from "@/lib/chosung-words";
 import { pageUrl } from "@/lib/paths";
-import { getQuiz } from "@/lib/tools";
+import { getQuiz, toolOgImage } from "@/lib/tools";
+import { pageOpenGraph, pageTwitter } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -32,7 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical },
-    openGraph: { title, description, url: canonical },
+    openGraph: pageOpenGraph({ title, description, url: canonical, image: toolOgImage("chosung-quiz") }),
+    twitter: pageTwitter({ title, description, image: toolOgImage("chosung-quiz") }),
   };
 }
 

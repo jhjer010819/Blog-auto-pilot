@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { ToolShell, type FaqItem } from "@/components/tool-shell";
 import { VaccinationCalculator } from "@/components/vaccination-calculator";
 import { pageUrl } from "@/lib/paths";
-import { TOOLS } from "@/lib/tools";
+import { toolOgImage, TOOLS } from "@/lib/tools";
+import { pageOpenGraph, pageTwitter } from "@/lib/site";
 
 const tool = TOOLS.find((item) => item.id === "yebangjeopjong")!;
 const title = tool.name;
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical },
-  openGraph: { title, description, url: canonical },
+  openGraph: pageOpenGraph({ title, description, url: canonical, image: toolOgImage("yebangjeopjong") }),
+    twitter: pageTwitter({ title, description, image: toolOgImage("yebangjeopjong") }),
 };
 
 const faqs: FaqItem[] = [

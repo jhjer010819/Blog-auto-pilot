@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { pageUrl } from "@/lib/paths";
+import { pageOpenGraph, pageTwitter } from "@/lib/site";
 
 export function infoMetadata(title: string, description: string, path: string): Metadata {
   const canonical = pageUrl(path);
@@ -8,15 +9,8 @@ export function infoMetadata(title: string, description: string, path: string): 
     title,
     description,
     alternates: { canonical },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-    },
-    twitter: {
-      title,
-      description,
-    },
+    openGraph: pageOpenGraph({ title, description, url: canonical }),
+    twitter: pageTwitter({ title, description }),
   };
 }
 

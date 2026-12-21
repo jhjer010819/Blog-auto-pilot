@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PostBrowser } from "@/components/post-browser";
 import { getPosts } from "@/lib/posts";
-import { serializeJsonLd, SITE_NAME, SITE_URL } from "@/lib/site";
+import { pageOpenGraph, serializeJsonLd, SITE_NAME, SITE_URL } from "@/lib/site";
 import { postPath } from "@/lib/paths";
 
 const title = "블로그";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical },
-  openGraph: { title, description, url: canonical },
+  openGraph: pageOpenGraph({ title, description, url: canonical }),
 };
 
 export default function BlogPage() {

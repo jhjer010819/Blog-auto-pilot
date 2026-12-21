@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { ToolShell } from "@/components/tool-shell";
 import { pageUrl } from "@/lib/paths";
-import { getTool } from "@/lib/tools";
+import { getTool, toolOgImage } from "@/lib/tools";
 import { getToolIntro, type ToolIntro } from "@/lib/tool-intros";
+import { pageOpenGraph, pageTwitter } from "@/lib/site";
 
 export function toolIntroMetadata(toolId: string): Metadata {
   const intro = getToolIntro(toolId)!;
@@ -11,7 +12,8 @@ export function toolIntroMetadata(toolId: string): Metadata {
     title: intro.title,
     description: intro.description,
     alternates: { canonical },
-    openGraph: { title: intro.title, description: intro.description, url: canonical },
+    openGraph: pageOpenGraph({ title: intro.title, description: intro.description, url: canonical, image: toolOgImage(toolId) }),
+    twitter: pageTwitter({ title: intro.title, description: intro.description, image: toolOgImage(toolId) }),
   };
 }
 

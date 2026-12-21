@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageUrl, postPath } from "@/lib/paths";
 import { getPost, getPosts } from "@/lib/posts";
+import { pageOpenGraph } from "@/lib/site";
 
 type LegacyPostProps = {
   params: Promise<{ slug: string }>;
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: LegacyPostProps): Promise<Met
     description: post.description,
     alternates: { canonical },
     robots: { index: false, follow: true },
-    openGraph: { url: canonical, title: post.title, description: post.description },
+    openGraph: pageOpenGraph({ url: canonical, title: post.title, description: post.description }),
   };
 }
 

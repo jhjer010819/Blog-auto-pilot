@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { HomeSections } from "@/components/home-sections";
 import { getPosts } from "@/lib/posts";
-import { publisherOrganization, serializeJsonLd, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { pageOpenGraph, serializeJsonLd, SITE_DESCRIPTION, SITE_NAME, SITE_URL, publisherOrganization } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/` },
-  openGraph: { url: `${SITE_URL}/` },
+  openGraph: pageOpenGraph({ url: `${SITE_URL}/` }),
 };
 
 const websiteJsonLd = {
