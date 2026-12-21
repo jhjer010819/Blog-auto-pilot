@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PostBrowser } from "@/components/post-browser";
+import { getExternalPosts } from "@/lib/external-posts";
 import { getPosts } from "@/lib/posts";
 import { pageOpenGraph, serializeJsonLd, SITE_NAME, SITE_URL } from "@/lib/site";
 import { postPath } from "@/lib/paths";
@@ -34,7 +35,7 @@ export default function BlogPage() {
   return (
     <main className="flex-1 bg-[#f4f7fb]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
-      <PostBrowser title="블로그" lede={description} posts={posts} />
+      <PostBrowser title="블로그" lede={description} posts={posts} externals={getExternalPosts()} />
     </main>
   );
 }
