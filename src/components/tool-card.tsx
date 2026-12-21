@@ -24,7 +24,7 @@ export function ToolCard({ tool, eager = false }: { tool: Tool; eager?: boolean 
         </span>
         {tool.live && tool.href ? (
           <span className="mt-auto pt-3 text-[13px] font-bold" style={{ color: tool.theme.text }}>
-            {tool.introHref ? "사용법 보기 →" : isExternalTool(tool) ? "사이트로 이동 →" : "바로 가기 →"}
+            {isExternalTool(tool) ? "바로 열기 ↗" : "바로 가기 →"}
           </span>
         ) : (
           <span className="mt-auto pt-3 text-[13px] font-semibold text-[#8b93a1]">곧 열립니다</span>
@@ -38,11 +38,25 @@ export function ToolCard({ tool, eager = false }: { tool: Tool; eager?: boolean 
   const style = { border: `1px solid ${tool.theme.border}` };
 
   if (tool.live && tool.href) {
+    // 카드는 도구로 바로 간다. 사용법 안내가 있으면 카드 아래 작은 링크로만 둔다.
     if (tool.introHref) {
       return (
-        <Link href={tool.introHref} className={className} style={style}>
-          {card}
-        </Link>
+        <div className={`${className} hover:translate-y-0`} style={style}>
+          <a
+            href={tool.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-1 flex-col transition duration-200 hover:opacity-95"
+          >
+            {card}
+          </a>
+          <Link
+            href={tool.introHref}
+            className="-mt-2 self-start px-4 pb-4 text-[12.5px] font-semibold text-[#8b93a1] underline-offset-2 hover:underline"
+          >
+            사용법·업데이트 노트
+          </Link>
+        </div>
       );
     }
     if (isExternalTool(tool)) {
