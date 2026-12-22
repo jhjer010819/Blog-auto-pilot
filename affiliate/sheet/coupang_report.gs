@@ -3,7 +3,7 @@
  *
  * 키는 코드에 적지 않는다. 프로젝트 설정 > 스크립트 속성에 두 개를 넣는다.
  *   COUPANG_ACCESS_KEY, COUPANG_SECRET_KEY
- * 그다음 "처음설정" 함수를 한 번 실행하면 지난 실적을 채우고 매일 자동 실행을 건다.
+ * 그다음 "setup" 함수를 한 번 실행하면 지난 실적을 채우고 매일 자동 실행을 건다.
  *
  * 만드는 탭: 쿠팡 일별 / 쿠팡 주문 / 쿠팡 월별. 다른 탭은 건드리지 않는다.
  * 이 세 탭은 스크립트가 다시 쓰므로 손으로 적은 내용은 지워질 수 있다.
@@ -15,21 +15,21 @@ var MAX_SPAN = 28;          // 쿠팡은 한 번에 30일까지만 준다
 var NO_CHANNEL = '(채널 없음)';
 var API = '/v2/providers/affiliate_open_api/apis/openapi/v1/reports/';
 
-var DAILY = { name: '쿠팡 일별', head: ['날짜', '채널', '클릭', '주문', '취소', '판매금액', '수수료'] };
+var DAILY = { name: '쿠팡 일별', head: ['날짜', '채널', '클릭', '주문', '취소', '판매금액(취소 반영)', '수수료(취소 반영)'] };
 var ORDERS = { name: '쿠팡 주문', head: ['날짜', '구분', '채널', '상품', '카테고리', '수량', '판매금액', '수수료율(%)', '수수료'] };
-var MONTHLY = { name: '쿠팡 월별', head: ['월', '채널', '클릭', '주문', '취소', '판매금액', '수수료'] };
+var MONTHLY = { name: '쿠팡 월별', head: ['월', '채널', '클릭', '주문', '취소', '판매금액(취소 반영)', '수수료(취소 반영)'] };
 
 /** 처음 한 번만 실행한다. 다시 실행해도 자동 실행이 겹치지 않는다. */
-function 처음설정() {
+function setup() {
   update_(FIRST_DAY);
   ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (t.getHandlerFunction() === '매일갱신') ScriptApp.deleteTrigger(t);
+    if (t.getHandlerFunction() === 'dailyUpdate') ScriptApp.deleteTrigger(t);
   });
-  ScriptApp.newTrigger('매일갱신').timeBased().everyDays(1).atHour(6).inTimezone('Asia/Seoul').create();
+  ScriptApp.newTrigger('dailyUpdate').timeBased().everyDays(1).atHour(6).inTimezone('Asia/Seoul').create();
 }
 
 /** 자동 실행이 부르는 함수. 지금 바로 새로 받고 싶을 때 직접 실행해도 된다. */
-function 매일갱신() {
+function dailyUpdate() {
   var from = addDays_(today_(), -REFRESH_DAYS);
   update_(from < FIRST_DAY ? FIRST_DAY : from);
 }
@@ -56,9 +56,7 @@ function update_(from) {
 }
 
 function orderRow_(r, kind) {
-  // 상품 이름이 수식으로 읽히지 않게 한다.
-  var name = String(r.productName || '').replace(/^[=+\-@]/, "'$&");
-  return [dash_(r.date), kind, r.subId || NO_CHANNEL, name, r.categoryName || '', r.quantity, r.gmv, r.commissionRate, r.commission];
+  return [dash_(r.date), kind, r.subId || NO_CHANNEL, r.productName || '', r.categoryName || '', r.quantity, r.gmv, r.commissionRate, r.commission];
 }
 
 /** from 이후는 새로 받은 자료로 바꾸고, 그 전 자료는 그대로 둔다. */
@@ -69,6 +67,10 @@ function merge_(tab, fresh, from) {
   kept.forEach(function (row) { row[0] = asDay_(row[0]); });
   var rows = kept.filter(function (row) { return row[0] && row[0] < from; }).concat(fresh);
   rows.sort(function (a, b) { return a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0; });
+  // 글자가 수식으로 읽히지 않게 한다. 시트에서 다시 읽은 줄도 마찬가지다.
+  rows = rows.map(function (row) {
+    return row.map(function (v) { return typeof v === 'string' ? v.replace(/^[=+@-]/, "'$&") : v; });
+  });
   write_(tab, rows);
   return rows;
 }
@@ -102,7 +104,7 @@ function write_(tab, rows) {
   var extra = sheet.getLastRow() - rows.length - 1;
   if (extra > 0) sheet.getRange(rows.length + 2, 1, extra, width).clearContent();
   tab.head.forEach(function (h, i) {
-    if (h === '판매금액' || h === '수수료') sheet.getRange(2, i + 1, sheet.getMaxRows() - 1, 1).setNumberFormat('#,##0');
+    if (/^(판매금액|수수료)(\(취소 반영\))?$/.test(h)) sheet.getRange(2, i + 1, sheet.getMaxRows() - 1, 1).setNumberFormat('#,##0');
   });
 }
 
