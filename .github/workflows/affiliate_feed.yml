@@ -27,4 +27,4 @@ jobs:
         env:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
-        run: python affiliate/probe_reports.py
+        run: node affiliate/probe_sheet.js
