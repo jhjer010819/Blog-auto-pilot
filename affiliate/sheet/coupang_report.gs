@@ -25,7 +25,8 @@ function setup() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'dailyUpdate') ScriptApp.deleteTrigger(t);
   });
-  ScriptApp.newTrigger('dailyUpdate').timeBased().everyDays(1).atHour(6).inTimezone('Asia/Seoul').create();
+  // 쿠팡은 전날 실적을 아침에는 아직 주지 않아서 저녁에 받는다.
+  ScriptApp.newTrigger('dailyUpdate').timeBased().everyDays(1).atHour(20).inTimezone('Asia/Seoul').create();
 }
 
 /** 자동 실행이 부르는 함수. 지금 바로 새로 받고 싶을 때 직접 실행해도 된다. */
