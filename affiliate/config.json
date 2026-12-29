@@ -10,7 +10,27 @@
       "maxSearchesPerRun": 40,
       "refreshDays": 21,
       "fallbackKeyword": "닌텐도 스위치 타이틀",
-      "fallbackLabel": "쿠팡에서 스위치 타이틀 보러가기"
+      "fallbackLabel": "쿠팡에서 스위치 타이틀 보러가기",
+      "overrides": {
+        "pokemon_pokopia": {
+          "keyword": "닌텐도 스위치2 포켓몬 포코피아",
+          "retry": "포켓몬 포코피아 한국어판",
+          "titles": [
+            "포켓몬 포코피아"
+          ]
+        },
+        "nintendo_sports": {
+          "keyword": "닌텐도 스위치 스포츠 한글판",
+          "retry": "Nintendo Switch Sports 패키지"
+        },
+        "kirby_air_riders": {
+          "keyword": "닌텐도 스위치2 커비의 에어라이더",
+          "retry": "별의 커비 에어라이더 한국어판",
+          "titles": [
+            "커비 에어라이더"
+          ]
+        }
+      }
     }
   }
 }

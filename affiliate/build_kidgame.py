@@ -52,13 +52,24 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^0-9A-Za-z가-힣+&]", " ", text)).strip()
 
 
+# config.json의 sites.kidgame.overrides: 게임 이름이 쿠팡 상품 이름과 다르게 적혀 못 찾는 게임만 손으로 맞춘다.
+#   "keyword": 첫 검색어, "retry": 두 번째 검색어, "titles": 상품 이름과 맞춰 볼 이름을 더한다.
+OVERRIDES: dict[str, dict] = {}
+
+
 def keyword_for(game: dict, prefix: str) -> str:
+    override = OVERRIDES.get(game.get("id", ""), {})
+    if override.get("keyword"):
+        return clean(override["keyword"])
     title = (game.get("title") or game.get("store_title") or "").strip()
     return clean(f"{prefix} {title}")
 
 
 def retry_keyword(game: dict) -> str:
     """첫 검색에서 못 찾았을 때 한 번 더 찾아볼 검색어."""
+    override = OVERRIDES.get(game.get("id", ""), {})
+    if override.get("retry"):
+        return clean(override["retry"])
     title, store = game.get("title") or "", game.get("store_title") or ""
     if store and clean(store) != clean(title):
         return clean(f"{store} 스위치")
@@ -66,7 +77,8 @@ def retry_keyword(game: dict) -> str:
 
 
 def titles_for(game: dict) -> list[str]:
-    return [t for t in (game.get("title"), game.get("store_title")) if t]
+    extra = OVERRIDES.get(game.get("id", ""), {}).get("titles", [])
+    return [t for t in (*extra, game.get("title"), game.get("store_title")) if t]
 
 
 def main() -> int:
@@ -76,6 +88,7 @@ def main() -> int:
 
     config = load_json(ROOT / "affiliate" / "config.json", {})
     site = config["sites"]["kidgame"]
+    OVERRIDES.update(site.get("overrides", {}))
     out_path = ROOT / site["output"]
     report_path = ROOT / "affiliate" / "reports" / "kidgame-last-run.json"
     sub_id = site.get("subId", "")
