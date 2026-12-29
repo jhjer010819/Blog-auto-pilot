@@ -7,7 +7,7 @@
     "subId": "Kidgamemallow",
     "label": "쿠팡에서 스위치 타이틀 보러가기"
   },
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-29",
   "links": {
     "animal_crossing": {
       "url": "https://link.coupang.com/a/juLrtivTau",
@@ -404,10 +404,16 @@
       "matchVersion": 3
     },
     "kirby_air_riders": {
-      "url": "https://link.coupang.com/a/juLrGhgWvQ",
-      "keyword": "닌텐도 스위치 커비의 에어 라이더",
+      "url": "https://link.coupang.com/a/jRGM5fS1OS",
+      "keyword": "닌텐도 스위치2 커비의 에어라이더",
       "subId": "Kidgamemallow",
-      "searchedAt": "2026-12-15",
+      "product": {
+        "url": "https://link.coupang.com/re/AFFSDP?lptag=AF7694438&subid=Kidgamemallow&pageKey=9191853641&itemId=27126978540&vendorItemId=94046944240&traceid=V0-153-7f1bbeacbc9194d4&requestid=20261229100735333315992220&token=31850C%7CGM&pt=0&slot=1",
+        "name": "닌텐도 스위치2 커비의 에어 라이더",
+        "image": "https://ads-partners.coupang.com/image1/48L8etrVk1sY5jdX42wF3JPg3kw1nXFxKFDO5SkDsbCesgwzVEAutAAxOlmrnR7VnRYlSb5fPGyKoYzNKY7-Ju1yqcxDZAOgZAw8P_TWh7--cKvlwNk9z48yzF7ps3H0xiGkpOFl7qvtD0bJwIGREa70af336UCRA6VB_J47dr-Ij90XzXNlz-jS72IP69oUmCmNaRGdFqO5rEyl8y9gEJGS5bHb1d5l2FeFpZbUUREeFE_5u07AB_dJqwzfHMncNoFFSvrewdxR7VlY6vEdty02njVd3g2pQteLrPilQGXYR4s8ze6LjOCxGhgTfgzBZT2bMJCx6PaWpJgmUhomoQalqQTAoBvttU-My7Aqc8f23eFTziirMPWkDHRRkL-gp3XWqZJCGuMiwyYSSVkv116uZ2xNv6uMfHFM9DJZsaklegvXdZ591Ew6GHVCoXPll4reXLNcUA-s1DfoVXbcil-btSv4YMkhGixzikmcf8tZecj9_XEcdXcLUwc1HN0dkGX7AtT1JCL5gfeHx6ZjyrtzwNv4w_xbNMvZtAtw8Au8W9nPatPRrgTUZiV3",
+        "rocket": false
+      },
+      "searchedAt": "2026-12-29",
       "matchVersion": 3
     },
     "kirby_discovery": {
@@ -913,10 +919,16 @@
       "matchVersion": 3
     },
     "nintendo_sports": {
-      "url": "https://link.coupang.com/a/juLrtu0eTk",
-      "keyword": "닌텐도 스위치 닌텐도 스위치 스포츠",
+      "url": "https://link.coupang.com/a/jRGM5bJD2G",
+      "keyword": "닌텐도 스위치 스포츠 한글판",
       "subId": "Kidgamemallow",
-      "searchedAt": "2026-12-15",
+      "product": {
+        "url": "https://link.coupang.com/re/AFFSDP?lptag=AF7694438&subid=Kidgamemallow&pageKey=7894981684&itemId=21623798675&vendorItemId=90994911074&traceid=V0-153-e3e936e66d2cdd5e&requestid=20261229100738731027920006&token=31850C%7CMIXED&pt=0&slot=9",
+        "name": "스위치1,2모두 가능/ 닌텐도 스위치 스포츠+나유타 16in 스포츠 올인원키트 세트 패밀리팩",
+        "image": "https://ads-partners.coupang.com/image1/2p8paNWMfiLKdM6I2oJPqP_NS6dVNx85Sg3iFmu2YlHbztvTnNc6xJf0DbhBfCREGJ77D6bh-t83qa1D8Rjn2GsDuo3PXmlrx0ikK8b4UUNYbwz8_Z1lCS2ZtzHHi5-Dgn7Lq6jwmSSWns9SxJKRLMXcDeS8Fohk4ec0lnvzYIMF1TbzL5_8AEH3tfD_ePhe764GuNMGWZ8vsJ3yU-_h1IjDwBiKZYXf874uinPtgjVawAm5HPBOFFri9ck93Eon3t4AYxexXckxzwNgkVB03hqfGCpzXZe2LcNg1z_X0lKOn07x1zwZ3_V-OpNboIREtDxvYWUjzcNo_llKNxwHScxUmpIz8hoR0c_vprtuMW39sZ9e_o-CAq_gBuU2RWMGDTsjiHjFLqLn-pzwpo7MTMXrHMH6PYgoqsx-jJlTWrGmQexodZNPcJUO_dalHCSdRuQMbGLhbkHyMfLOZDYwycPiMSKlNAU58fxl8aw4rsBb9Q26f1o31-J25LaV_5TZmt-GNKmuN-5fI_CkMf98xx4J-wtMROaGQ5849PmXUiK6l9MGKKFmpdLttnEHpQss",
+        "rocket": false
+      },
+      "searchedAt": "2026-12-29",
       "matchVersion": 3
     },
     "nsmbu_deluxe": {
@@ -1117,10 +1129,16 @@
       "matchVersion": 3
     },
     "pokemon_pokopia": {
-      "url": "https://link.coupang.com/a/juLYzyvoey",
-      "keyword": "닌텐도 스위치 Pok mon Pokopia",
+      "url": "https://link.coupang.com/a/jRGM5iVsAe",
+      "keyword": "닌텐도 스위치2 포켓몬 포코피아",
       "subId": "Kidgamemallow",
-      "searchedAt": "2026-12-15",
+      "product": {
+        "url": "https://link.coupang.com/re/AFFSDP?lptag=AF7694438&subid=Kidgamemallow&pageKey=9414707050&itemId=27975199444&vendorItemId=94722594715&traceid=V0-153-3df7c9cfc7a0c0f4&requestid=20261229100740483263021155&token=31850C%7CMIXED&pt=0&slot=6",
+        "name": "닌텐도 스위치2 포켓몬 포코피아 포켓몬 포코피아",
+        "image": "https://ads-partners.coupang.com/image1/5Lm-cyEAsEdKM5MU5H8rg5qrbACSYkLidTsT0g3_rMSsCxcT4RraahD2qsGEMKsmRzS8T2_86hWOJOhAhdzpNZUcY8pOVlTk84iDdEWdVF_-JP-Wj4Av_EfBe7K78T-ve-iG9y6hNCpnSUmBINCUkJ8EOIhcJ1fmt2LmwKkIpVhA8yy8gKHmmmifEjcbGUNm3MPeC61d-W3dhbqhTu-heK6YV6Ty2sByQ4brYrVNUkQTN2qmUz3QimembRr-vA5WHAaDwbUYCj5uwDogJyLJPWUBvh_7wRqxJSKX9zBDWMtzE__zKSLbInM9wSgd1nRz30f-2wr0DZXHjefoC8cit1cktse0aCoMLFJFPHwhk5f2oQEXqGJTr1y6qXhqU6yB49SRIlDrDfOsSynJGPijch-vvzM1Zfj10O_4pYmunBC37g9RuKspslSdgjgCu2CkQ_CVWKvevgJMoanT8_1DYnAXUxjpi2dpyOw2DhbGVBNONDRdxF4rtEGC1fVIn40wYma-K1Xgutmiuyu6DX1SXGnIXDAqdtTEa-UWH9i2BDOLLEBGBH6m5pYi-wpkzmz4TQ==",
+        "rocket": false
+      },
+      "searchedAt": "2026-12-29",
       "matchVersion": 3
     },
     "pokemon_scarlet": {
