@@ -919,9 +919,15 @@
       "matchVersion": 3
     },
     "nintendo_sports": {
-      "url": "https://link.coupang.com/a/jRGVI5gPkq",
-      "keyword": "닌텐도 스위치 스포츠 한국어",
+      "url": "https://link.coupang.com/a/jRG1cFEYa4",
+      "keyword": "닌텐도 스위치 스포츠 타이틀",
       "subId": "Kidgamemallow",
+      "product": {
+        "url": "https://link.coupang.com/re/AFFSDP?lptag=AF7694438&subid=Kidgamemallow&pageKey=7844531546&itemId=21364152431&vendorItemId=95398460360&traceid=V0-153-bb3ad33af1837e07&requestid=20261229101046330143179398&token=31850C%7CGM&pt=0&slot=10",
+        "name": "닌텐도 스위치 스포츠 한국어",
+        "image": "https://ads-partners.coupang.com/image1/HjmNpDg_Zaec0PgTHrvj25DMP8D84cv3yYS4uo_WiyRrNNG0NnJfd7k8RetLCNKj20Xhf8WZDhZrY_HDeCMpdC2yiCR0IbSKqq4qLusuR3-97ee8LveSJ6PVCHH-l79V7ftfQUozumOMdp03Y3SZQy_w7qqBgPPSN3zt3t06DcUw10EpGRK-SMHAiJcGJJ9mnR-otwSWPjh0GL9xTEVnHGqJn85h-qvq84x-CKJ_XxDUDUXMs4ee3OzMiWsnY3yxwfuAH8IWNMDhHIzs_JN5ehjf4qzQMJkX6d5wZXYGbAXkSD--Fc1bWZtxHt8i9o933qrMC2qp4VS0_IiZ6EMTxWmFtL8yhkM1Vfap9sYnu4iA-9tULvHEfuij6HFnVJk05P4RxShwQ4LdmyYlfqlC48FI69XerhrZn4DkPuODbFDf-dMcJMJcU-gRpi5euckZdqDigd3dw0yhurMW96_zgGfZQIpORRilbAC0XpjkSYUeODWw1TMBCl_uPetLzKGcCzM9gV7F9b0XCzzsdSW5zATPK2QZZmBDGycUwsLC1blC-Ojjeu76QYFChz82uA==",
+        "rocket": false
+      },
       "searchedAt": "2026-12-29",
       "matchVersion": 3
     },
