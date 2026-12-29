@@ -1,291 +1,99 @@
 {
   "date": "2026-12-29",
   "searched": {
-    "kirby_air_riders": {
-      "keyword": "닌텐도 스위치2 커비의 에어라이더",
-      "picked": "닌텐도 스위치2 커비의 에어 라이더",
-      "candidates": [
-        {
-          "name": "닌텐도 스위치2 커비의 에어 라이더",
-          "score": 1.0,
-          "rocket": false,
-          "switch2": true,
-          "abroad": false,
-          "rank": 0,
-          "rejected": null
-        },
-        {
-          "name": "닌텐도 스위치 2 커비의 에어라이더+스위치2용 화면보호필름 스위치2 전용 게임팩패키지",
-          "score": 1.0,
-          "rocket": false,
-          "switch2": true,
-          "abroad": false,
-          "rank": 1,
-          "rejected": "제외어:필름"
-        },
-        {
-          "name": "오리지널 디자인 BOX가 들어간 커비의 에어 라이더 - Switch 2  닌텐도 정품 Nintendo Switch 2 Pro 컨트롤러 Amazon.co.jp 한정 특전 오리지널 넥",
-          "score": 1.0,
-          "rocket": false,
-          "switch2": true,
-          "abroad": false,
-          "rank": 2,
-          "rejected": "제외어:컨트롤러"
-        },
-        {
-          "name": "닌텐도 스위치2 본체+별의커비 에어라이더",
-          "score": 1.0,
-          "rocket": false,
-          "switch2": true,
-          "abroad": false,
-          "rank": 3,
-          "rejected": "제외어:본체"
-        },
-        {
-          "name": "닌텐도 스위치 커비의 드림 뷔페 다운로드 번호 동봉 패키지",
-          "score": 0.5,
-          "rocket": false,
-          "switch2": false,
-          "abroad": false,
-          "rank": 4,
-          "rejected": "이름 불일치(0.50)"
-        },
-        {
-          "name": "닌텐도 스위치 2 커비의 에어라이더 일본 버전",
-          "score": 1.0,
-          "rocket": false,
-          "switch2": true,
-          "abroad": true,
-          "rank": 5,
-          "rejected": null
-        },
-        {
-          "name": "닌텐도 스위치2 요시와 신기한 도감 타이틀",
-          "score": 0.0,
-          "rocket": false,
-          "switch2": true,
-          "abroad": false,
-          "rank": 6,
-          "rejected": "이름 불일치(0.00)"
-        },
-        {
-          "name": "[닌텐도 스위치2] 본체 일반판+필수 악세사리 풀 세트+별의 커비 에어라이더",
-          "score": 1.0,
-          "rocket": false,
-          "switch2": true,
-          "abroad": false,
-          "rank": 7,
-          "rejected": "제외어:본체"
-        },
-        {
-          "name": "닌텐도 스위치 역전재판 456 오도로키 셀렉션",
-          "score": 0.0,
-          "rocket": true,
-          "switch2": false,
-          "abroad": false,
-          "rank": 8,
-          "rejected": "이름 불일치(0.00)"
-        },
-        {
-          "name": "닌텐도 스위치2 스타폭스",
-          "score": 0.0,
-          "rocket": true,
-          "switch2": true,
-          "abroad": false,
-          "rank": 9,
-          "rejected": "이름 불일치(0.00)"
-        }
-      ]
-    },
     "nintendo_sports": {
-      "keyword": "Nintendo Switch Sports 패키지",
-      "picked": "스위치1,2모두 가능/ 닌텐도 스위치 스포츠+나유타 16in 스포츠 올인원키트 세트 패밀리팩",
+      "keyword": "닌텐도 스위치 스포츠 타이틀",
+      "picked": "닌텐도 스위치 스포츠 + 겜맥 스포츠킷 세트",
       "candidates": [
-        {
-          "name": "닌텐도스위치 및 OLED 호환 조이콘, 화이트+화이트, 1세트, HS-SW506",
-          "score": 0.0,
-          "rocket": true,
-          "switch2": false,
-          "abroad": false,
-          "rank": 0,
-          "rejected": "제외어:조이콘"
-        },
-        {
-          "name": "닌텐도스위치 및 OLED 호환 조이콘, 퍼플+오렌지, 1세트, HS-SW506",
-          "score": 0.0,
-          "rocket": true,
-          "switch2": false,
-          "abroad": false,
-          "rank": 1,
-          "rejected": "제외어:조이콘"
-        },
-        {
-          "name": "호후 닌텐도 스위치2 수납 보관 EVA 휴대용 스위백, 베이지, 1개, 단일상품",
-          "score": 0.0,
-          "rocket": true,
-          "switch2": true,
-          "abroad": false,
-          "rank": 2,
-          "rejected": "이름 불일치(0.00)"
-        },
-        {
-          "name": "닌텐도 스위치 OLED 엑세서리 세트, 1개, 단일상품",
-          "score": 0.0,
-          "rocket": true,
-          "switch2": false,
-          "abroad": false,
-          "rank": 3,
-          "rejected": "제외어:엑세서리"
-        },
-        {
-          "name": "닌텐도 스위치2 고강도 흠집방지 강화유리 2매, 1세트, 투명, 닌텐도 스위치2용",
-          "score": 0.0,
-          "rocket": true,
-          "switch2": true,
-          "abroad": false,
-          "rank": 4,
-          "rejected": "이름 불일치(0.00)"
-        },
-        {
-          "name": "이이네 닌텐도 스위치 게임 타이틀 브릭 수납장 12p",
-          "score": 0.0,
-          "rocket": true,
-          "switch2": false,
-          "abroad": false,
-          "rank": 5,
-          "rejected": "이름 불일치(0.00)"
-        },
-        {
-          "name": "닌텐도 스위치2 스포츠 리조트+스포츠 키트 20in1 올인원 세트 패밀리팩 패키지",
-          "score": 0.0,
-          "rocket": false,
-          "switch2": true,
-          "abroad": false,
-          "rank": 6,
-          "rejected": "이름 불일치(0.00)"
-        },
-        {
-          "name": "닌텐도 스위치 레그 스트랩",
-          "score": 0.0,
-          "rocket": false,
-          "switch2": false,
-          "abroad": false,
-          "rank": 7,
-          "rejected": "이름 불일치(0.00)"
-        },
         {
           "name": "스위치1,2모두 가능/ 닌텐도 스위치 스포츠+나유타 16in 스포츠 올인원키트 세트 패밀리팩",
           "score": 1.0,
           "rocket": false,
           "switch2": false,
           "abroad": false,
-          "rank": 8,
+          "rank": 0,
+          "rejected": "제외어:올인원"
+        },
+        {
+          "name": "닌텐도 스위치 스포츠 + 사은품 액정보호필름 오늘출발 홈트게임 운동게임",
+          "score": 1.0,
+          "rocket": false,
+          "switch2": false,
+          "abroad": false,
+          "rank": 1,
+          "rejected": "제외어:필름"
+        },
+        {
+          "name": "닌텐도 스위치2 스포츠 리조트",
+          "score": 0.0,
+          "rocket": true,
+          "switch2": true,
+          "abroad": false,
+          "rank": 2,
+          "rejected": "이름 불일치(0.00)"
+        },
+        {
+          "name": "해피플러스 닌텐도 스위치 스포츠 + 올인원 악세사리 패밀리 세트 [ 스위치 1/2 겸용 ]",
+          "score": 1.0,
+          "rocket": true,
+          "switch2": false,
+          "abroad": false,
+          "rank": 3,
+          "rejected": "제외어:악세사리"
+        },
+        {
+          "name": "닌텐도 스위치 스포츠 + 겜맥 스포츠킷 세트",
+          "score": 1.0,
+          "rocket": true,
+          "switch2": false,
+          "abroad": false,
+          "rank": 4,
           "rejected": null
         },
         {
-          "name": "닌텐도 스위치 스포츠",
+          "name": "닌텐도 스위치 스포츠+스위치2 조이콘 전용 12in1키트 스포츠악세서리+게임팩 패키지",
+          "score": 1.0,
+          "rocket": false,
+          "switch2": true,
+          "abroad": false,
+          "rank": 5,
+          "rejected": "제외어:조이콘"
+        },
+        {
+          "name": "닌텐도 스위치2 스포츠 리조트 게임팩+리조트용 20in1 악세서리 키트",
+          "score": 0.0,
+          "rocket": true,
+          "switch2": true,
+          "abroad": false,
+          "rank": 6,
+          "rejected": "제외어:키트"
+        },
+        {
+          "name": "닌텐도 스위치2 스포츠 + 17in1 올인원 액세서리 키트 패키지 (스위치1도 가능)",
+          "score": 0.0,
+          "rocket": true,
+          "switch2": true,
+          "abroad": false,
+          "rank": 7,
+          "rejected": "제외어:액세서리"
+        },
+        {
+          "name": "닌텐도 스위치2 스포츠 리조트+올인원 스포츠 악세사리 패키지",
+          "score": 0.0,
+          "rocket": true,
+          "switch2": true,
+          "abroad": false,
+          "rank": 8,
+          "rejected": "제외어:악세사리"
+        },
+        {
+          "name": "닌텐도 스위치 스포츠 한국어",
           "score": 1.0,
           "rocket": false,
           "switch2": false,
           "abroad": false,
           "rank": 9,
           "rejected": null
-        }
-      ]
-    },
-    "pokemon_pokopia": {
-      "keyword": "닌텐도 스위치2 포켓몬 포코피아",
-      "picked": "닌텐도 스위치2 포켓몬 포코피아 포켓몬 포코피아",
-      "candidates": [
-        {
-          "name": "[오늘출발] 닌텐도 스위치2 포켓몬 포코피아+익스팬션 패스 합본팩 키카드 정품, NSW2 포코피아+익스팬션패스 합본팩",
-          "score": 1.0,
-          "rocket": false,
-          "switch2": true,
-          "abroad": false,
-          "rank": 0,
-          "rejected": "제외어:익스팬션"
-        },
-        {
-          "name": "닌텐도 스위치 Switch2 케이스 커버 휴대용 수납가방 포코피아, 1개, 본체케이스, 화이트",
-          "score": 0.5,
-          "rocket": true,
-          "switch2": true,
-          "abroad": false,
-          "rank": 1,
-          "rejected": "제외어:케이스"
-        },
-        {
-          "name": "닌텐도 스위치 Switch2 케이스 커버 휴대용 수납가방 포코피아, 1개, 파우치, 블랙",
-          "score": 0.5,
-          "rocket": true,
-          "switch2": true,
-          "abroad": false,
-          "rank": 2,
-          "rejected": "제외어:케이스"
-        },
-        {
-          "name": "닌텐도 스위치 Switch2 케이스 풀세트 커버 휴대용 수납가방 포코피아, 1개, 5종 풀세트, 화이트",
-          "score": 0.5,
-          "rocket": true,
-          "switch2": true,
-          "abroad": false,
-          "rank": 3,
-          "rejected": "제외어:케이스"
-        },
-        {
-          "name": "닌텐도 스위치 Switch2 케이스 풀세트 커버 휴대용 수납가방 포코피아, 1개, 5종 풀세트, 블랙",
-          "score": 0.5,
-          "rocket": true,
-          "switch2": true,
-          "abroad": false,
-          "rank": 4,
-          "rejected": "제외어:케이스"
-        },
-        {
-          "name": "닌텐도 스위치2 포켓몬 포코피아 포켓몬 포코피아",
-          "score": 1.0,
-          "rocket": false,
-          "switch2": true,
-          "abroad": false,
-          "rank": 5,
-          "rejected": null
-        },
-        {
-          "name": "닌텐도 스위치 2 본체 + 포켓몬 포코피아 세트",
-          "score": 1.0,
-          "rocket": false,
-          "switch2": true,
-          "abroad": false,
-          "rank": 6,
-          "rejected": "제외어:본체"
-        },
-        {
-          "name": "닌텐도 스위치2 포켓몬 포코피아+익스팬션패스 합본판 디지털특전 2종 포함",
-          "score": 1.0,
-          "rocket": false,
-          "switch2": true,
-          "abroad": false,
-          "rank": 7,
-          "rejected": "제외어:익스팬션"
-        },
-        {
-          "name": "닌텐도 스위치2+포켓몬 포코피아+나유타 필수 13개 액세사리풀패키지",
-          "score": 1.0,
-          "rocket": false,
-          "switch2": true,
-          "abroad": false,
-          "rank": 8,
-          "rejected": null
-        },
-        {
-          "name": "Nintendo 닌텐도 포켓몬 포코아 포켓몬 [스위치2]",
-          "score": 0.5,
-          "rocket": false,
-          "switch2": true,
-          "abroad": false,
-          "rank": 9,
-          "rejected": "이름 불일치(0.50)"
         }
       ]
     }
