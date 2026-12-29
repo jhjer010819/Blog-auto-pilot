@@ -1,30 +1,5 @@
 {
   "date": "2026-12-29",
-  "searched": {
-    "nintendo_sports": {
-      "keyword": "닌텐도 스위치 스포츠 타이틀",
-      "picked": "닌텐도 스위치 스포츠 한국어",
-      "candidates": [
-        {
-          "name": "닌텐도 스위치2 스포츠 리조트",
-          "score": 0.0,
-          "rocket": true,
-          "switch2": true,
-          "abroad": false,
-          "rank": 0,
-          "rejected": "이름 불일치(0.00)"
-        },
-        {
-          "name": "닌텐도 스위치 스포츠 한국어",
-          "score": 1.0,
-          "rocket": false,
-          "switch2": false,
-          "abroad": false,
-          "rank": 1,
-          "rejected": null
-        }
-      ]
-    }
-  },
+  "searched": {},
   "stoppedBy": null
 }
