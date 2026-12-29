@@ -2,98 +2,71 @@
   "date": "2026-12-29",
   "searched": {
     "nintendo_sports": {
-      "keyword": "닌텐도 스위치 스포츠 타이틀",
-      "picked": "닌텐도 스위치 스포츠 + 겜맥 스포츠킷 세트",
+      "keyword": "스위치 스포츠 게임 칩",
+      "picked": null,
       "candidates": [
         {
-          "name": "스위치1,2모두 가능/ 닌텐도 스위치 스포츠+나유타 16in 스포츠 올인원키트 세트 패밀리팩",
-          "score": 1.0,
-          "rocket": false,
+          "name": "플렉튼 고탄력 통기성 손목보호대 2P",
+          "score": 0.0,
+          "rocket": true,
           "switch2": false,
           "abroad": false,
           "rank": 0,
-          "rejected": "제외어:올인원"
+          "rejected": "제외어:보호"
         },
         {
-          "name": "닌텐도 스위치 스포츠 + 사은품 액정보호필름 오늘출발 홈트게임 운동게임",
-          "score": 1.0,
-          "rocket": false,
+          "name": "백설 사골 육수에는 1분링 20개입",
+          "score": 0.0,
+          "rocket": true,
           "switch2": false,
           "abroad": false,
           "rank": 1,
-          "rejected": "제외어:필름"
+          "rejected": "스위치 상품 아님"
         },
         {
-          "name": "닌텐도 스위치2 스포츠 리조트",
+          "name": "닌텐도 스위치 잇 테이크 투",
           "score": 0.0,
           "rocket": true,
-          "switch2": true,
+          "switch2": false,
           "abroad": false,
           "rank": 2,
           "rejected": "이름 불일치(0.00)"
         },
         {
-          "name": "해피플러스 닌텐도 스위치 스포츠 + 올인원 악세사리 패밀리 세트 [ 스위치 1/2 겸용 ]",
-          "score": 1.0,
-          "rocket": true,
+          "name": "닌텐도 스위치 리듬 천국 미라클 스타즈",
+          "score": 0.0,
+          "rocket": false,
           "switch2": false,
           "abroad": false,
           "rank": 3,
-          "rejected": "제외어:악세사리"
+          "rejected": "이름 불일치(0.00)"
         },
         {
-          "name": "닌텐도 스위치 스포츠 + 겜맥 스포츠킷 세트",
-          "score": 1.0,
+          "name": "닌텐도 스위치 오버쿡 올유캔잇 한글판",
+          "score": 0.0,
           "rocket": true,
           "switch2": false,
           "abroad": false,
           "rank": 4,
-          "rejected": null
+          "rejected": "이름 불일치(0.00)"
         },
         {
-          "name": "닌텐도 스위치 스포츠+스위치2 조이콘 전용 12in1키트 스포츠악세서리+게임팩 패키지",
-          "score": 1.0,
+          "name": "닌텐도 스위치 MLB 더 쇼 26 The show 실물칩",
+          "score": 0.0,
           "rocket": false,
-          "switch2": true,
+          "switch2": false,
           "abroad": false,
           "rank": 5,
-          "rejected": "제외어:조이콘"
+          "rejected": "이름 불일치(0.00)"
         },
         {
-          "name": "닌텐도 스위치2 스포츠 리조트 게임팩+리조트용 20in1 악세서리 키트",
+          "name": "닌텐도 스위치2 마인크래프트 던전스 2",
           "score": 0.0,
           "rocket": true,
           "switch2": true,
           "abroad": false,
           "rank": 6,
-          "rejected": "제외어:키트"
-        },
-        {
-          "name": "닌텐도 스위치2 스포츠 + 17in1 올인원 액세서리 키트 패키지 (스위치1도 가능)",
-          "score": 0.0,
-          "rocket": true,
-          "switch2": true,
-          "abroad": false,
-          "rank": 7,
-          "rejected": "제외어:액세서리"
-        },
-        {
-          "name": "닌텐도 스위치2 스포츠 리조트+올인원 스포츠 악세사리 패키지",
-          "score": 0.0,
-          "rocket": true,
-          "switch2": true,
-          "abroad": false,
-          "rank": 8,
-          "rejected": "제외어:악세사리"
-        },
-        {
-          "name": "닌텐도 스위치 스포츠 한국어",
-          "score": 1.0,
-          "rocket": false,
-          "switch2": false,
-          "abroad": false,
-          "rank": 9,
-          "rejected": null
+          "rejected": "이름 불일치(0.00)"
         }
       ]
     }
