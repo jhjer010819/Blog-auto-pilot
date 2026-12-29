@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import { CHOICE_QUESTIONS_PER_PLAY, drawChoiceQuestions, itemKey, type DrawnQuestion } from "@/lib/quiz/engine";
 import type { ChoiceItem, QuizTheme } from "@/lib/quiz/types";
 import { isTypedCorrect, typedHint } from "@/lib/quiz/typed";
+import { challengeText, QuizShareButton } from "./quiz-share";
 
 type Answered = { entry: DrawnQuestion; picked: string; correct: boolean };
 
@@ -462,6 +463,14 @@ export function ChoiceQuiz({
             </p>
             <p className="mt-3 text-[16px] font-bold text-[#121417]">{praise(score, answered.length, masterName)}</p>
           </div>
+
+          {retryRound ? null : (
+            <QuizShareButton
+              text={challengeText(`${levelEmoji} ${title}`, score, answered.length)}
+              color={theme.text}
+              deep={theme.deep}
+            />
+          )}
 
           {quick ? actions : null}
 

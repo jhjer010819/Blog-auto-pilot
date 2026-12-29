@@ -4,7 +4,7 @@ import { pageUrl } from "@/lib/paths";
 import { absoluteUrl, pageOpenGraph, pageTwitter, serializeJsonLd, SITE_NAME, SITE_URL } from "@/lib/site";
 import { QUIZZES } from "@/lib/tools";
 
-const title = "퀴즈";
+const title = "초등 퀴즈 모음 (영단어·넌센스·속담·초성)";
 const ogTitle = "초등 퀴즈 모음";
 const ogImage = { url: "/images/quiz-og.png", width: 1200, height: 630, alt: "마이멜로 초등 퀴즈 모음" };
 const description =

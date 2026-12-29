@@ -11,6 +11,7 @@ import {
   type QuizWord,
 } from "@/lib/chosung";
 import { GRADE_THEME } from "@/lib/chosung-info";
+import { challengeText, QuizShareButton } from "./quiz-share";
 import { CHOSUNG_HUB_PATH, gradePath, WORDS_BY_GRADE, type Grade } from "@/lib/chosung-words";
 
 type Status = "correct" | "hinted" | "revealed" | "skipped";
@@ -337,6 +338,12 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
             </p>
             <p className="mt-3 text-[16px] font-bold text-[#121417]">{praise(score)}</p>
           </div>
+
+          <QuizShareButton
+            text={challengeText(`${theme.emoji} ${grade}학년 초성 퀴즈`, score, answered.length)}
+            color={theme.accent}
+            deep={theme.accent}
+          />
 
           <ol className="border-t" style={{ borderColor: theme.border }}>
             {answered.map(({ entry, status }, position) => {
