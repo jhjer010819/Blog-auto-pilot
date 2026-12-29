@@ -53,7 +53,8 @@ def clean(text: str) -> str:
 
 
 # config.json의 sites.kidgame.overrides: 게임 이름이 쿠팡 상품 이름과 다르게 적혀 못 찾는 게임만 손으로 맞춘다.
-#   "keyword": 첫 검색어, "retry": 두 번째 검색어, "titles": 상품 이름과 맞춰 볼 이름을 더한다.
+#   "keyword": 첫 검색어, "retry": 두 번째 검색어, "titles": 상품 이름과 맞춰 볼 이름을 더한다,
+#   "exclude": 이 게임에서만 뺄 낱말(묶음 상품이 많은 게임).
 OVERRIDES: dict[str, dict] = {}
 
 
@@ -144,6 +145,9 @@ def main() -> int:
             for keyword in tried:
                 used += 1
                 products = client.search(keyword, limit=10, sub_id=sub_id)
+                banned = [w.lower() for w in OVERRIDES.get(gid, {}).get("exclude", [])]
+                if banned:
+                    products = [p for p in products if not any(w in str(p.get("productName") or "").lower() for w in banned)]
                 best, candidates = pick(products, others[gid], [t for o, t in others.items() if o != gid])
                 if best or used >= budget:
                     break
