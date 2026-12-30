@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ToolShell } from "@/components/tool-shell";
 import { pageUrl } from "@/lib/paths";
-import { getTool, toolActionName, toolOgImage } from "@/lib/tools";
+import { getTool, toolOgImage } from "@/lib/tools";
 import { getToolIntro, type ToolIntro } from "@/lib/tool-intros";
 import { pageOpenGraph, pageTwitter } from "@/lib/site";
 
@@ -9,7 +9,7 @@ export function toolIntroMetadata(toolId: string): Metadata {
   const intro = getToolIntro(toolId)!;
   const canonical = pageUrl(intro.path);
   return {
-    title: toolId === "timetable" ? { absolute: intro.title } : intro.title,
+    title: intro.title,
     description: intro.description,
     alternates: { canonical },
     openGraph: pageOpenGraph({ title: intro.title, description: intro.description, url: canonical, image: toolOgImage(toolId) }),
@@ -48,7 +48,7 @@ export function ToolIntroPage({ toolId }: { toolId: string }) {
       accent={accent}
       kicker="툴 안내"
       faqs={intro.faqs}
-      sources={[{ title: `${toolActionName(tool)} 열기 (${new URL(tool.href!).host})`, href: tool.href!, external: true }]}
+      sources={[{ title: `${tool.name} 열기 (${new URL(tool.href!).host})`, href: tool.href!, external: true }]}
       toolId={tool.id}
       explanationTitle="이 도구가 하는 일"
       exampleTitle="이렇게 사용해요"
@@ -134,7 +134,7 @@ export function ToolIntroPage({ toolId }: { toolId: string }) {
           className="mt-4 inline-grid h-14 min-w-[220px] place-items-center rounded-full px-8 text-[16px] font-extrabold text-white"
           style={{ background: accent }}
         >
-          {toolActionName(tool)} 열기 →
+          {tool.name} 열기 →
         </a>
       </section>
     </ToolShell>

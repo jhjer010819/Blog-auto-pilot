@@ -227,7 +227,7 @@ export const TOOL_INTROS: ToolIntro[] = [
   {
     toolId: "timetable",
     path: "/tools/timetable/",
-    title: "초등 시간표 | 마이멜로",
+    title: "초등 시간표 사용 안내",
     description:
       "학교 수업, 방과후, 학원, 셔틀 시간을 분 단위로 한 장에 정리하고 이미지로 저장하거나 카카오톡으로 공유하는 초등 시간표 도구의 사용법과 대상을 안내합니다.",
     lede: "학교, 방과후, 학원, 셔틀 시간을 한 장으로 정리하는 시간표 도구예요.",
