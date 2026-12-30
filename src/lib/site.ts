@@ -2,6 +2,7 @@
 // GitHub Pages CNAME stays blog.mymallow.cloud until the domain is moved.
 export const SITE_URL = "https://mymallow.cloud";
 export const SITE_NAME = "마이멜로";
+export const SITE_ALTERNATE_NAME = "MyMallow";
 export const SITE_DESCRIPTION =
   "체험학습 신청서·보고서 문장, 초등 시간표, 영단어·넌센스 퀴즈, 닌텐도 게임 추천, 입학·예방접종 계산기를 무료로 바로 써요. 부모를 위한 육아·교육 정보도 함께 모았습니다.";
 /** 첫 화면 제목. ‘마이멜로’만으로는 검색에서 다른 이름과 겹쳐서, 무엇을 하는 곳인지 앞에 붙인다. */
@@ -60,6 +61,7 @@ export function publisherOrganization() {
   return {
     "@type": "Organization",
     name: SITE_NAME,
+    alternateName: SITE_ALTERNATE_NAME,
     url: `${SITE_URL}/`,
     logo: {
       "@type": "ImageObject",

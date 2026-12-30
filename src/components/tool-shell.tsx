@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
-import { serializeJsonLd, SITE_NAME, SITE_URL } from "@/lib/site";
+import { serializeJsonLd, SITE_ALTERNATE_NAME, SITE_NAME, SITE_URL } from "@/lib/site";
 import { ToolRelatedFooter } from "./tool-related-footer";
 
 export type FaqItem = { question: string; answer: string };
@@ -39,7 +39,7 @@ export function toolJsonLd({
         inLanguage: "ko-KR",
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
-        publisher: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
+        publisher: { "@type": "Organization", name: SITE_NAME, alternateName: SITE_ALTERNATE_NAME, url: `${SITE_URL}/` },
       },
       ...(faqs.length > 0
         ? [
