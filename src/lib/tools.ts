@@ -216,7 +216,20 @@ export const QUIZZES: Tool[] = [
     imageAlt: "세계 나라·수도 퀴즈 일러스트",
     theme: { accent: "#0369a1", soft: "#f0f9ff", text: "#075985", border: "#bae6fd" },
     topicKeywords: ["세계", "나라", "수도", "지리", "국기", "퀴즈"],
-    relatedToolIds: ["chosung-quiz", "english-quiz"],
+    relatedToolIds: ["pokemon-quiz", "chosung-quiz"],
+  },
+  {
+    id: "pokemon-quiz",
+    name: "포켓몬 퀴즈",
+    description: "피카츄의 타입부터 물·불꽃 상성, 관동·성도 지방까지 맞히는 세 단계 퀴즈입니다.",
+    href: "/quiz/pokemon/",
+    live: true,
+    image: "/images/tools/pokemon-quiz-cover.png",
+    thumb: "/images/tools/pokemon-quiz-thumb.png",
+    imageAlt: "포켓몬 퀴즈 일러스트",
+    theme: { accent: "#ca8a04", soft: "#fefce8", text: "#a16207", border: "#fde047" },
+    topicKeywords: ["포켓몬", "피카츄", "타입", "진화", "퀴즈"],
+    relatedToolIds: ["world-quiz", "nonsense-quiz"],
   },
 ];
 

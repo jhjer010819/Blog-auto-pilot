@@ -28,8 +28,8 @@ function eq(actual: unknown, expected: unknown, label: string) {
 
 eq(
   CHOICE_QUIZZES.map((quiz) => quiz.slug),
-  ["proverb", "idiom", "spelling", "english", "mantis", "nonsense", "world"],
-  "고르는 퀴즈 일곱 개",
+  ["proverb", "idiom", "spelling", "english", "mantis", "nonsense", "world", "pokemon"],
+  "고르는 퀴즈 여덟 개",
 );
 eq(levelFromSlug("beginner"), "beginner", "slug -> 단계");
 eq(levelFromSlug("grade-1"), undefined, "없는 단계");
@@ -91,7 +91,7 @@ for (const quiz of CHOICE_QUIZZES) {
   }
 }
 
-eq(QUIZZES.map((quiz) => quiz.id), ["chosung-quiz", "proverb-quiz", "idiom-quiz", "spelling-quiz", "english-quiz", "mantis-quiz", "nonsense-quiz", "world-quiz"], "퀴즈 목록 순서");
+eq(QUIZZES.map((quiz) => quiz.id), ["chosung-quiz", "proverb-quiz", "idiom-quiz", "spelling-quiz", "english-quiz", "mantis-quiz", "nonsense-quiz", "world-quiz", "pokemon-quiz"], "퀴즈 목록 순서");
 
 // ---- 단계 안내 글(guide) ----
 function guideText(guide: LevelGuide) {
@@ -134,7 +134,7 @@ for (const grade of GRADES) {
   const words = WORDS_BY_GRADE[grade].map((item) => item.word);
   for (const example of guide.examples) check(words.includes(example), `${id}: 예시 "${example}"가 ${grade}학년 낱말이다`);
 }
-eq(allGuides.length, 27, "안내 글은 단계 페이지 27개 모두에 있다");
+eq(allGuides.length, 30, "안내 글은 단계 페이지 30개 모두에 있다");
 for (const { id, guide } of allGuides) {
   check(guide.covers.length >= 120, `${id}: covers가 충분히 길다 (${guide.covers.length}자)`);
   check(guide.compare.length >= 120, `${id}: compare가 충분히 길다 (${guide.compare.length}자)`);
