@@ -251,6 +251,11 @@ export function getQuiz(id: string) {
   return QUIZZES.find((quiz) => quiz.id === id);
 }
 
+/** 퀴즈 화면에서는 제목 아래 한 줄 설명을 보여 주지 않는다. 설명 문구는 메타·관련 데이터에만 남긴다. */
+export function isQuiz(tool: Pick<Tool, "id">) {
+  return QUIZZES.some((quiz) => quiz.id === tool.id);
+}
+
 export function isExternalTool(tool: Tool) {
   return Boolean(tool.external && tool.href);
 }

@@ -203,7 +203,6 @@ export function ChoiceLevelPicker({ quiz, simple = false }: { quiz: ChoiceQuizDe
                       {LEVEL_META[level].grades}
                     </span>
                   </span>
-                  <span className="mt-0.5 block text-[13px] leading-5 text-[#5c6675]">{data.tagline}</span>
                   {simple ? (
                     <SampleLine item={shortestItem(data.items)} color={theme.text} />
                   ) : (

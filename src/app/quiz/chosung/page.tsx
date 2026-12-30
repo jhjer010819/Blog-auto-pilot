@@ -4,7 +4,7 @@ import { sampleWords } from "@/components/chosung-parts";
 import { GradePicker } from "@/components/chosung-parts";
 import { QUIZ_SECTION, ToolShell } from "@/components/tool-shell";
 import { chosungLetters } from "@/lib/chosung";
-import { GRADE_INFO, HUB_FAQS } from "@/lib/chosung-info";
+import { HUB_FAQS } from "@/lib/chosung-info";
 import { CHOSUNG_HUB_PATH, GRADES, gradePath } from "@/lib/chosung-words";
 import { pageUrl } from "@/lib/paths";
 import { getQuiz, toolOgImage } from "@/lib/tools";
@@ -83,7 +83,6 @@ export default function ChosungQuizHubPage() {
                 <Link href={gradePath(grade)} className="hover:text-[#a21caf]">
                   {grade}학년
                 </Link>
-                <span className="ml-2 text-[13px] font-semibold text-[#6b7280]">{GRADE_INFO[grade].tagline}</span>
               </h3>
               <p className="mt-1 text-[15px] leading-7">
                 {sampleWords(grade, 3).map((entry, i) => (

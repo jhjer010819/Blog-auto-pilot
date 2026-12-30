@@ -88,7 +88,6 @@ export function ToolShell({
   parents = [],
   section = TOOLS_SECTION,
   hideHeader = false,
-  hideDescription = false,
 }: {
   name: string;
   description: string;
@@ -107,10 +106,10 @@ export function ToolShell({
   section?: Crumb;
   /** 머리 카드를 화면에서 감춘다. 제목(h1)은 검색엔진·화면 읽기용으로 남긴다. */
   hideHeader?: boolean;
-  /** 머리 카드의 한 줄 설명만 화면에서 뺀다. 메타 설명과 구조화 데이터는 그대로 둔다. */
-  hideDescription?: boolean;
 }) {
   const jsonLd = toolJsonLd({ name, description, path, faqs, parents, section });
+  /** 퀴즈 페이지는 제목 아래 한 줄 설명을 화면에 두지 않는다. 메타·구조화 데이터의 description은 그대로다. */
+  const hideDescription = path === "/quiz/" || path.startsWith("/quiz/");
 
   return (
     <main className="flex-1 bg-[#f4f7fb]">
