@@ -164,14 +164,15 @@ function NavButton({ quiz, href, label }: { quiz: ChoiceQuizDef; href: string; l
   );
 }
 
-export function ChoiceLevelPicker({ quiz }: { quiz: ChoiceQuizDef }) {
+export function ChoiceLevelPicker({ quiz, title }: { quiz: ChoiceQuizDef; title: string }) {
   const { theme } = quiz;
   return (
     <section
       aria-label="단계 고르기"
       className="rounded-[28px] border border-[#e8edf3] bg-white px-4 py-5 shadow-[0_8px_28px_rgba(18,20,23,0.04)] sm:px-8 sm:py-7"
     >
-      <ul className="grid gap-3">
+      <h1 className="text-[1.55rem] font-extrabold leading-[1.35] tracking-[-0.03em] text-[#121417] sm:text-[2rem]">{title}</h1>
+      <ul className="mt-4 grid gap-3">
         {LEVEL_IDS.map((level) => {
           const data = quiz.levels[level];
           return (

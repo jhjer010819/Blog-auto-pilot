@@ -88,7 +88,7 @@ export function ToolShell({
   parents = [],
   section = TOOLS_SECTION,
   hideHeader = false,
-  hideKicker = false,
+  omitHeader = false,
   afterRelated,
   jsonLdFaqs,
   hideRelatedPosts = false,
@@ -110,8 +110,8 @@ export function ToolShell({
   section?: Crumb;
   /** 머리 카드를 화면에서 감춘다. 제목(h1)은 검색엔진·화면 읽기용으로 남긴다. */
   hideHeader?: boolean;
-  /** 머리 카드의 작은 분류 줄을 감춘다. 제목만 남긴다. */
-  hideKicker?: boolean;
+  /** 머리 카드를 그리지 않는다. 제목(h1)은 본문 쪽에서 직접 둔다. */
+  omitHeader?: boolean;
   /** 관련 링크 다음에 붙는 낮은 주목도의 안내. */
   afterRelated?: ReactNode;
   /** 화면에 보이는 FAQ와 구조화 데이터가 다를 때 쓴다. 없으면 faqs를 그대로 쓴다. */
@@ -155,19 +155,19 @@ export function ToolShell({
           </ol>
         </nav>
 
-        {hideHeader ? (
+        {omitHeader ? null : hideHeader ? (
           <h1 className="sr-only">{name}</h1>
         ) : (
           <header className="overflow-hidden rounded-[22px] border border-[#e8edf3] bg-white shadow-[0_10px_32px_rgba(18,20,23,0.05)]">
             <div className="h-[5px]" style={{ background: accent }} />
             <div className="px-5 py-6 sm:px-8 sm:py-8">
-              {hideKicker || !kicker ? null : (
+              {kicker ? (
                 <p className="text-[14px] font-bold" style={{ color: accent }}>
                   {kicker}
                 </p>
-              )}
+              ) : null}
               <h1
-                className={`${hideKicker || !kicker ? "" : "mt-2 "}text-[1.55rem] font-extrabold leading-[1.35] tracking-[-0.03em] text-[#121417] sm:text-[2rem]`}
+                className={`${kicker ? "mt-2 " : ""}text-[1.55rem] font-extrabold leading-[1.35] tracking-[-0.03em] text-[#121417] sm:text-[2rem]`}
               >
                 {name}
               </h1>

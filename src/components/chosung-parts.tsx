@@ -112,13 +112,14 @@ function NavLink({ href, label, grade }: { href: string; label: string; grade: G
   );
 }
 
-export function GradePicker() {
+export function GradePicker({ title }: { title: string }) {
   return (
     <section
       aria-label="학년 고르기"
       className="rounded-[28px] border border-[#e8edf3] bg-white px-4 py-5 shadow-[0_8px_28px_rgba(18,20,23,0.04)] sm:px-8 sm:py-7"
     >
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <h1 className="text-[1.55rem] font-extrabold leading-[1.35] tracking-[-0.03em] text-[#121417] sm:text-[2rem]">{title}</h1>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {GRADES.map((grade) => {
           const theme = GRADE_THEME[grade];
           return (

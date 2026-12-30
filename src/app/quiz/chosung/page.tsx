@@ -33,11 +33,11 @@ export default function ChosungQuizHubPage() {
       sources={[]}
       toolId={tool.id}
       section={QUIZ_SECTION}
-      hideKicker
+      omitHeader
       hideRelatedPosts
       afterRelated={<QuizGuideLink href={CHOSUNG_GUIDE_PATH} label={quizGuideLabel("초성 퀴즈")} />}
     >
-      <GradePicker />
+      <GradePicker title={tool.name} />
     </ToolShell>
   );
 }

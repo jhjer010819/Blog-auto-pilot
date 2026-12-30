@@ -44,11 +44,11 @@ export default async function ChoiceQuizHubPage({ params }: Props) {
       sources={[]}
       toolId={quiz.toolId}
       section={QUIZ_SECTION}
-      hideKicker
+      omitHeader
       hideRelatedPosts
       afterRelated={<QuizGuideLink href={quizGuidePath(quiz)} label={quizGuideLabel(quiz.name)} />}
     >
-      <ChoiceLevelPicker quiz={quiz} />
+      <ChoiceLevelPicker quiz={quiz} title={quiz.name} />
     </ToolShell>
   );
 }
