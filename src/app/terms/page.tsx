@@ -9,7 +9,7 @@ export const metadata = infoMetadata(
 
 export default function TermsPage() {
   return (
-    <InfoPage kicker="약관" title="이용약관" lede="시행일 2026년 11월 12일">
+    <InfoPage kicker="약관" title="이용약관" lede="시행일 2026년 11월 12일 · 개정일 2026년 12월 31일">
       <p>
         이 약관은 마이멜로(MyMallow, 이하 “운영자”)가 제공하는 사이트(
         <a href="https://mymallow.cloud/">https://mymallow.cloud/</a>, 이하 “사이트”)의 이용 조건을
@@ -37,11 +37,10 @@ export default function TermsPage() {
       </p>
       <h2>광고와 제휴</h2>
       <p>
-        현재 페이지에는 광고 단위를 넣지 않았고, 쿠팡 파트너스 등 제휴 링크도 사용하지 않습니다. 사이트는
-        Google AdSense 게시자 계정과 연결되어 있으며, 자세한 쿠키 안내는{" "}
-        <Link href="/privacy/">개인정보 처리방침</Link>에 있습니다. 광고나 제휴 링크를 추가하는 경우,
-        제휴 링크로 구매가 발생하면 운영자가 수수료를 받을 수 있음을 해당 글과 개인정보 처리방침에
-        알립니다.
+        현재 목록과 글 화면에는 광고 단위를 넣지 않았습니다. 일부 페이지와 도구에는 쿠팡 파트너스 제휴
+        링크와 광고가 포함되어 있으며, 제휴 링크로 구매가 발생하면 운영자가 수수료를 받을 수 있습니다.
+        수수료는 구매자의 결제 금액에 더해지지 않습니다. 사이트는 Google AdSense 게시자 계정과 연결되어
+        있으며, 자세한 쿠키와 제휴 안내는 <Link href="/privacy/">개인정보 처리방침</Link>에 있습니다.
       </p>
       <h2>책임의 한계</h2>
       <p>
