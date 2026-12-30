@@ -2,6 +2,7 @@ import Link from "next/link";
 import { homePosts } from "@/lib/home";
 import type { Post } from "@/lib/posts";
 import { SITE_NAME } from "@/lib/site";
+import { homeQuizzes } from "@/lib/quiz-nav";
 import { FEATURED_TOOLS, HOME_TOOLS, isExternalTool, QUIZZES, type Tool } from "@/lib/tools";
 import { HomeToolCarousel } from "./home-tool-carousel";
 import { MediaImage } from "./media-image";
@@ -126,7 +127,7 @@ function QuizList() {
         </Link>
       </div>
       <ul className="border-t border-[#e8edf3]">
-        {QUIZZES.map((quiz) => (
+        {homeQuizzes().map((quiz) => (
           <li key={quiz.id}>
             <ToolRow tool={quiz} />
           </li>

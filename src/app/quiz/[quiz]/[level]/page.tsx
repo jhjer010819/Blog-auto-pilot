@@ -84,6 +84,7 @@ export default async function ChoiceQuizLevelPage({ params }: Props) {
       section={QUIZ_SECTION}
       parents={[{ name: quiz.name, path: quizHubPath(quiz) }]}
       hideHeader={simple}
+      hideDescription
       explanationTitle={`${meta.label}(${meta.grades}) 수준`}
       exampleTitle={`${meta.label} 문제 미리 보기`}
       explanation={
@@ -121,6 +122,8 @@ export default async function ChoiceQuizLevelPage({ params }: Props) {
         masterName={quiz.masterName}
         hubHref={quizHubPath(quiz)}
         hubLabel="다른 단계 고르기"
+        quizId={quiz.toolId}
+        band={level}
         quick={simple}
         typed={Boolean(data.typed)}
         nextLevel={

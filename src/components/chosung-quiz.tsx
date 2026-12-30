@@ -11,6 +11,7 @@ import {
   type QuizWord,
 } from "@/lib/chosung";
 import { GRADE_THEME } from "@/lib/chosung-info";
+import { QuizResultMore } from "./quiz-result-more";
 import { challengeText, QuizShareButton } from "./quiz-share";
 import { CHOSUNG_HUB_PATH, gradePath, WORDS_BY_GRADE, type Grade } from "@/lib/chosung-words";
 
@@ -345,38 +346,6 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
             deep={theme.accent}
           />
 
-          <ol className="border-t" style={{ borderColor: theme.border }}>
-            {answered.map(({ entry, status }, position) => {
-              const good = status === "correct" || status === "hinted";
-              return (
-                <li key={entry.word} className="flex items-start gap-3 border-b py-3" style={{ borderColor: theme.border }}>
-                  <span className="mt-0.5 w-5 shrink-0 text-right text-[13px] font-bold text-[#8b93a1]">
-                    {position + 1}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-baseline gap-x-2">
-                      <span className="text-[17px] font-extrabold tracking-[-0.03em] text-[#121417]">{entry.word}</span>
-                      <span className="text-[13px] font-bold tracking-[0.1em]" style={{ color: theme.text }}>
-                        {chosungLetters(entry.word).join("")}
-                      </span>
-                    </span>
-                    <span className="mt-0.5 block text-[13px] leading-5 text-[#6b7280]">{entry.hint}</span>
-                  </span>
-                  <span
-                    className="mt-0.5 shrink-0 rounded-full px-2.5 py-1 text-[12px] font-extrabold"
-                    style={
-                      good
-                        ? { background: theme.soft, color: theme.deep }
-                        : { background: "#f1f5f9", color: "#475569" }
-                    }
-                  >
-                    {STATUS_LABEL[status]}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-
           <div className="flex flex-col gap-2">
             <button
               type="button"
@@ -421,6 +390,40 @@ export function ChosungQuiz({ grade }: { grade: Grade }) {
               )}
             </div>
           </div>
+
+          <QuizResultMore quizId="chosung-quiz" band={grade} />
+
+          <ol className="border-t" style={{ borderColor: theme.border }}>
+            {answered.map(({ entry, status }, position) => {
+              const good = status === "correct" || status === "hinted";
+              return (
+                <li key={entry.word} className="flex items-start gap-3 border-b py-3" style={{ borderColor: theme.border }}>
+                  <span className="mt-0.5 w-5 shrink-0 text-right text-[13px] font-bold text-[#8b93a1]">
+                    {position + 1}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-baseline gap-x-2">
+                      <span className="text-[17px] font-extrabold tracking-[-0.03em] text-[#121417]">{entry.word}</span>
+                      <span className="text-[13px] font-bold tracking-[0.1em]" style={{ color: theme.text }}>
+                        {chosungLetters(entry.word).join("")}
+                      </span>
+                    </span>
+                    <span className="mt-0.5 block text-[13px] leading-5 text-[#6b7280]">{entry.hint}</span>
+                  </span>
+                  <span
+                    className="mt-0.5 shrink-0 rounded-full px-2.5 py-1 text-[12px] font-extrabold"
+                    style={
+                      good
+                        ? { background: theme.soft, color: theme.deep }
+                        : { background: "#f1f5f9", color: "#475569" }
+                    }
+                  >
+                    {STATUS_LABEL[status]}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       ) : null}
     </section>
