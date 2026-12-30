@@ -2,8 +2,10 @@ import { relatedItemsFor } from "@/lib/related";
 import { PostRow } from "./post-row";
 import { ToolRow } from "./tool-row";
 
-export function ToolRelatedFooter({ toolId }: { toolId: string }) {
-  const { tools, posts } = relatedItemsFor(toolId);
+export function ToolRelatedFooter({ toolId, hidePosts = false }: { toolId: string; hidePosts?: boolean }) {
+  const related = relatedItemsFor(toolId);
+  const tools = related.tools;
+  const posts = hidePosts ? [] : related.posts;
   if (tools.length === 0 && posts.length === 0) return null;
 
   return (
