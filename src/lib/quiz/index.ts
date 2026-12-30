@@ -4,10 +4,11 @@ import { MANTIS_QUIZ } from "./mantis";
 import { NONSENSE_QUIZ } from "./nonsense";
 import { PROVERB_QUIZ } from "./proverb";
 import { SPELLING_QUIZ } from "./spelling";
+import { WORLD_QUIZ } from "./world";
 import { LEVEL_IDS, LEVEL_META, type ChoiceQuizDef, type LevelId } from "./types";
 
 /** 고르는 문제 방식의 퀴즈. 초성 퀴즈(직접 쓰는 방식, 6학년 단계)는 따로 둔다. */
-export const CHOICE_QUIZZES: ChoiceQuizDef[] = [PROVERB_QUIZ, IDIOM_QUIZ, SPELLING_QUIZ, ENGLISH_QUIZ, MANTIS_QUIZ, NONSENSE_QUIZ];
+export const CHOICE_QUIZZES: ChoiceQuizDef[] = [PROVERB_QUIZ, IDIOM_QUIZ, SPELLING_QUIZ, ENGLISH_QUIZ, MANTIS_QUIZ, NONSENSE_QUIZ, WORLD_QUIZ];
 
 export function getChoiceQuiz(slug: string) {
   return CHOICE_QUIZZES.find((quiz) => quiz.slug === slug);
