@@ -4,11 +4,11 @@ import { pageUrl } from "@/lib/paths";
 import { absoluteUrl, pageOpenGraph, pageTwitter, serializeJsonLd, SITE_NAME, SITE_URL } from "@/lib/site";
 import { QUIZZES } from "@/lib/tools";
 
-const title = "초등 퀴즈 모음 (영단어·넌센스·속담·초성·수도)";
+const title = "초등 퀴즈 모음 (영단어·넌센스·속담·초성·수도·포켓몬)";
 const ogTitle = "초등 퀴즈 모음";
 const ogImage = { url: "/images/quiz-og.png", width: 1200, height: 630, alt: "마이멜로 초등 퀴즈 모음" };
 const description =
-  "초등학생이 가볍게 풀어 보는 마이멜로 퀴즈 모음입니다. 초성, 속담, 사자성어, 맞춤법, 영단어, 넌센스, 사마귀 과학, 세계 나라·수도 퀴즈를 학년과 단계에 맞춰 한 판에 열 문제씩 풀 수 있어요.";
+  "초등학생이 가볍게 풀어 보는 마이멜로 퀴즈 모음입니다. 초성, 속담, 사자성어, 맞춤법, 영단어, 넌센스, 사마귀 과학, 세계 나라·수도, 포켓몬 퀴즈를 학년과 단계에 맞춰 한 판에 열 문제씩 풀 수 있어요.";
 const canonical = pageUrl("/quiz/");
 
 export const metadata: Metadata = {

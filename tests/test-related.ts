@@ -28,7 +28,7 @@ eq(
   ["timetable", "kidgame", "chodeung-iphak", "yebangjeopjong", "fieldtrip"],
   "홈 툴 순서는 시간표, 닌텐도, 입학, 예방접종, 체험학습이다",
 );
-eq(QUIZZES.map((quiz) => quiz.id), ["chosung-quiz", "proverb-quiz", "idiom-quiz", "spelling-quiz", "english-quiz", "mantis-quiz", "nonsense-quiz", "world-quiz"], "퀴즈 목록: 초성 + 고르는 퀴즈 일곱");
+eq(QUIZZES.map((quiz) => quiz.id), ["chosung-quiz", "proverb-quiz", "idiom-quiz", "spelling-quiz", "english-quiz", "mantis-quiz", "nonsense-quiz", "world-quiz", "pokemon-quiz"], "퀴즈 목록: 초성 + 고르는 퀴즈 여덟");
 eq(QUIZZES.every((quiz) => !TOOLS.some((tool) => tool.id === quiz.id)), true, "퀴즈는 툴 목록에 섞이지 않는다");
 for (const quiz of QUIZZES) {
   eq(quiz.relatedToolIds.every((id) => Boolean(getTool(id)) && id !== quiz.id), true, `${quiz.id}: 관련 링크 id가 모두 있다`);
@@ -45,6 +45,11 @@ eq(homeQuizzes().length, Math.min(HOME_QUIZ_LIMIT, QUIZZES.length), "홈 퀴즈�
 eq(quizPlayHref(getTool("idiom-quiz")!, "beginner"), "/quiz/idiom/beginner/", "초급 결과의 다른 퀴즈는 같은 초급으로 간다");
 eq(quizPlayHref(getTool("chosung-quiz")!, "intermediate"), "/quiz/chosung/grade-3/", "중급 결과의 초성 퀴즈는 3학년으로 간다");
 eq(quizPlayHref(getTool("proverb-quiz")!, 1), "/quiz/proverb/beginner/", "1학년 초성 결과의 속담 퀴즈는 초급으로 간다");
+eq(quizPlayHref(getTool("pokemon-quiz")!, "beginner"), "/quiz/pokemon/beginner/", "초급 결과의 포켓몬 퀴즈는 같은 초급으로 간다");
+eq(otherQuizzesFor("pokemon-quiz").map((quiz) => quiz.id).slice(0, 2), ["world-quiz", "nonsense-quiz"], "포켓몬 결과의 다른 퀴즈는 관련 퀴즈부터 고른다");
+eq(otherQuizzesFor("world-quiz").some((quiz) => quiz.id === "pokemon-quiz"), true, "세계 퀴즈 결과의 다른 퀴즈에 포켓몬이 나온다");
+eq(relatedToolsFor(getTool("pokemon-quiz")!).map((tool) => tool.id), ["world-quiz", "nonsense-quiz"], "포켓몬 관련 링크는 세계·넌센스 퀴즈다");
+eq(relatedToolsFor(getTool("world-quiz")!).map((tool) => tool.id), ["pokemon-quiz", "chosung-quiz"], "세계 퀴즈 관련 링크에 포켓몬이 있다");
 eq(TOOLS.some((tool) => tool.id === "chosung-quiz"), false, "초성 퀴즈는 툴 목록에서 빠졌다");
 eq(getTool("chosung-quiz")?.href, "/quiz/chosung/", "초성 퀴즈 주소는 /quiz/chosung/ 이다");
 
