@@ -97,7 +97,7 @@ export const TOOLS: Tool[] = [
   },
   {
     id: "timetable",
-    name: "초등 시간표",
+    name: "초등 시간표 | 마이멜로",
     description: "아이 하루 시간표를 짜는 도구입니다.",
     href: "https://timetable.mymallow.cloud/",
     live: true,
@@ -271,4 +271,9 @@ export function isQuiz(tool: Pick<Tool, "id">) {
 
 export function isExternalTool(tool: Tool) {
   return Boolean(tool.external && tool.href);
+}
+
+/** 버튼·출처처럼 ‘|’가 어색한 자리에서는 붙여 쓴 이름을 쓴다. */
+export function toolActionName(tool: Pick<Tool, "id" | "name">) {
+  return tool.id === "timetable" ? "마이멜로 초등 시간표" : tool.name;
 }
