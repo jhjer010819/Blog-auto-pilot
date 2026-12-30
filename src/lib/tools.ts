@@ -125,7 +125,7 @@ export const QUIZZES: Tool[] = [
     imageAlt: "초등 어휘력 초성 퀴즈 일러스트",
     theme: { accent: "#c026d3", soft: "#fdf4ff", text: "#a21caf", border: "#f5d0fe" },
     topicKeywords: ["어휘", "초성", "퀴즈", "낱말", "국어", "한글", "맞춤법"],
-    relatedToolIds: ["chodeung-iphak", "kidgame"],
+    relatedToolIds: ["spelling-quiz", "proverb-quiz"],
   },
   {
     id: "proverb-quiz",
@@ -177,7 +177,7 @@ export const QUIZZES: Tool[] = [
     imageAlt: "초등 영단어 퀴즈 일러스트",
     theme: { accent: "#be185d", soft: "#fdf2f8", text: "#9d174d", border: "#fbcfe8" },
     topicKeywords: ["영어", "영단어", "파닉스"],
-    relatedToolIds: ["chosung-quiz", "chodeung-iphak"],
+    relatedToolIds: ["nonsense-quiz", "chosung-quiz"],
   },
   {
     id: "mantis-quiz",
@@ -190,7 +190,7 @@ export const QUIZZES: Tool[] = [
     imageAlt: "사마귀 과학 퀴즈 일러스트",
     theme: { accent: "#3f7d1c", soft: "#f1f9e8", text: "#365f14", border: "#c5e5a5" },
     topicKeywords: ["사마귀", "곤충", "과학"],
-    relatedToolIds: ["kidgame", "fieldtrip"],
+    relatedToolIds: ["nonsense-quiz", "chosung-quiz"],
   },
   {
     id: "nonsense-quiz",

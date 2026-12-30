@@ -88,6 +88,7 @@ export function ToolShell({
   parents = [],
   section = TOOLS_SECTION,
   hideHeader = false,
+  hideDescription = false,
 }: {
   name: string;
   description: string;
@@ -106,6 +107,8 @@ export function ToolShell({
   section?: Crumb;
   /** 머리 카드를 화면에서 감춘다. 제목(h1)은 검색엔진·화면 읽기용으로 남긴다. */
   hideHeader?: boolean;
+  /** 머리 카드의 한 줄 설명만 화면에서 뺀다. 메타 설명과 구조화 데이터는 그대로 둔다. */
+  hideDescription?: boolean;
 }) {
   const jsonLd = toolJsonLd({ name, description, path, faqs, parents, section });
 
@@ -153,7 +156,7 @@ export function ToolShell({
               <h1 className="mt-2 text-[1.55rem] font-extrabold leading-[1.35] tracking-[-0.03em] text-[#121417] sm:text-[2rem]">
                 {name}
               </h1>
-              <p className="mt-3 text-[15px] leading-7 text-[#5c6675]">{description}</p>
+              {hideDescription ? null : <p className="mt-3 text-[15px] leading-7 text-[#5c6675]">{description}</p>}
             </div>
           </header>
         )}

@@ -23,7 +23,6 @@ export function QuizCard({ quiz, eager = false }: { quiz: Tool; eager?: boolean 
           <span className="block text-[18px] font-extrabold leading-snug tracking-[-0.03em] text-[#121417]">
             {quiz.name}
           </span>
-          <span className="mt-1.5 block text-[14px] leading-6 text-[#5c6675]">{quiz.description}</span>
           <span className="mt-2 inline-block text-[14px] font-bold" style={{ color: quiz.theme.text }}>
             시작하기 →
           </span>

@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { CHOICE_QUESTIONS_PER_PLAY, drawChoiceQuestions, itemKey, type DrawnQuestion } from "@/lib/quiz/engine";
-import type { ChoiceItem, QuizTheme } from "@/lib/quiz/types";
+import type { ChoiceItem, LevelId, QuizTheme } from "@/lib/quiz/types";
 import { isTypedCorrect, typedHint } from "@/lib/quiz/typed";
+import { QuizResultMore } from "./quiz-result-more";
 import { challengeText, QuizShareButton } from "./quiz-share";
 
 type Answered = { entry: DrawnQuestion; picked: string; correct: boolean };
@@ -45,6 +46,8 @@ export function ChoiceQuiz({
   masterName,
   hubHref,
   hubLabel,
+  quizId,
+  band,
   nextLevel,
   quick = false,
   typed = false,
@@ -58,6 +61,8 @@ export function ChoiceQuiz({
   masterName: string;
   hubHref: string;
   hubLabel: string;
+  quizId: string;
+  band: LevelId;
   nextLevel?: LevelLinkInfo;
   /** 시작 카드 없이 바로 1번 문제, 연속 정답 표시, 결과에서 ‘10문제 더’·‘틀린 문제만 다시’. */
   quick?: boolean;
@@ -472,7 +477,9 @@ export function ChoiceQuiz({
             />
           )}
 
-          {quick ? actions : null}
+          {actions}
+
+          <QuizResultMore quizId={quizId} band={band} />
 
           <ol className="border-t" style={{ borderColor: theme.border }}>
             {answered.map(({ entry, picked: choice, correct }, position) => (
@@ -500,8 +507,6 @@ export function ChoiceQuiz({
               </li>
             ))}
           </ol>
-
-          {quick ? null : actions}
         </div>
       ) : null}
     </section>

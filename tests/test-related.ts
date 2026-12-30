@@ -1,3 +1,4 @@
+import { HOME_QUIZ_LIMIT, homeQuizzes, otherQuizzesFor, quizPlayHref } from "../src/lib/quiz-nav";
 import { HOME_TOOLS, QUIZZES, TOOLS, getTool } from "../src/lib/tools";
 import {
   RELATED_POST_MAX,
@@ -31,7 +32,19 @@ eq(QUIZZES.map((quiz) => quiz.id), ["chosung-quiz", "proverb-quiz", "idiom-quiz"
 eq(QUIZZES.every((quiz) => !TOOLS.some((tool) => tool.id === quiz.id)), true, "퀴즈는 툴 목록에 섞이지 않는다");
 for (const quiz of QUIZZES) {
   eq(quiz.relatedToolIds.every((id) => Boolean(getTool(id)) && id !== quiz.id), true, `${quiz.id}: 관련 링크 id가 모두 있다`);
+  eq(
+    quiz.relatedToolIds.every((id) => QUIZZES.some((other) => other.id === id)),
+    true,
+    `${quiz.id}: 관련 링크는 다른 퀴즈다`,
+  );
+  const others = otherQuizzesFor(quiz.id);
+  eq(others.length, 3, `${quiz.id}: 다른 퀴즈 카드는 3개다`);
+  eq(others.every((other) => other.id !== quiz.id), true, `${quiz.id}: 다른 퀴즈에 자기 자신은 없다`);
 }
+eq(homeQuizzes().length, Math.min(HOME_QUIZ_LIMIT, QUIZZES.length), "홈 퀴즈는 최대 6개다");
+eq(quizPlayHref(getTool("idiom-quiz")!, "beginner"), "/quiz/idiom/beginner/", "초급 결과의 다른 퀴즈는 같은 초급으로 간다");
+eq(quizPlayHref(getTool("chosung-quiz")!, "intermediate"), "/quiz/chosung/grade-3/", "중급 결과의 초성 퀴즈는 3학년으로 간다");
+eq(quizPlayHref(getTool("proverb-quiz")!, 1), "/quiz/proverb/beginner/", "1학년 초성 결과의 속담 퀴즈는 초급으로 간다");
 eq(TOOLS.some((tool) => tool.id === "chosung-quiz"), false, "초성 퀴즈는 툴 목록에서 빠졌다");
 eq(getTool("chosung-quiz")?.href, "/quiz/chosung/", "초성 퀴즈 주소는 /quiz/chosung/ 이다");
 
