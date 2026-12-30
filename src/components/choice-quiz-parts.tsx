@@ -164,23 +164,14 @@ function NavButton({ quiz, href, label }: { quiz: ChoiceQuizDef; href: string; l
   );
 }
 
-export function ChoiceLevelPicker({ quiz, simple = false }: { quiz: ChoiceQuizDef; simple?: boolean }) {
+export function ChoiceLevelPicker({ quiz, title }: { quiz: ChoiceQuizDef; title: string }) {
   const { theme } = quiz;
   return (
     <section
       aria-label="단계 고르기"
       className="rounded-[28px] border border-[#e8edf3] bg-white px-4 py-5 shadow-[0_8px_28px_rgba(18,20,23,0.04)] sm:px-8 sm:py-7"
     >
-      {simple ? (
-        <div>
-          <p className="text-[14px] font-bold" style={{ color: theme.text }}>
-            {quiz.emoji} {quiz.name}
-          </p>
-          <h2 className="mt-0.5 text-[20px] font-extrabold tracking-[-0.03em] text-[#121417]">단계를 골라 시작해요</h2>
-        </div>
-      ) : (
-        <h2 className="text-[18px] font-extrabold tracking-[-0.03em] text-[#121417] sm:text-[20px]">단계를 골라 시작해요</h2>
-      )}
+      <h1 className="text-[1.55rem] font-extrabold leading-[1.35] tracking-[-0.03em] text-[#121417] sm:text-[2rem]">{title}</h1>
       <ul className="mt-4 grid gap-3">
         {LEVEL_IDS.map((level) => {
           const data = quiz.levels[level];
@@ -209,70 +200,15 @@ export function ChoiceLevelPicker({ quiz, simple = false }: { quiz: ChoiceQuizDe
                       </span>
                     )}
                   </span>
-                  {simple ? (
-                    <SampleLine item={shortestItem(data.items)} color={theme.text} />
-                  ) : (
-                    <span className="mt-1 block text-[13px] font-semibold text-[#8b93a1]">
-                      {levelPool(data).length}문제 중 10문제 · 보기 {data.items[0].wrong.length + 1}개
-                    </span>
-                  )}
+                  <span className="mt-1 block text-[13px] font-semibold text-[#8b93a1]">
+                    {levelPool(data).length}문제 중 10문제 · 보기 {data.items[0].wrong.length + 1}개
+                  </span>
                 </span>
               </Link>
             </li>
           );
         })}
       </ul>
-      {simple ? (
-        <p className="mt-4 text-center text-[14px]">
-          <Link href="/quiz/" className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline">
-            다른 퀴즈 보기
-          </Link>
-        </p>
-      ) : null}
     </section>
-  );
-}
-
-/** 퀴즈만 남긴 허브 아래의 짧은 요약. 자세한 글은 안내 페이지로 보낸다. */
-export function ChoiceQuizSummary({ quiz }: { quiz: ChoiceQuizDef }) {
-  if (!quiz.hubSummary?.length) return null;
-  return (
-    <section
-      aria-label={`${quiz.name} 소개`}
-      className="rounded-[22px] border border-[#e8edf3] bg-white px-5 py-5 shadow-[0_8px_28px_rgba(18,20,23,0.04)] sm:px-8"
-    >
-      <h2 className="text-[16px] font-extrabold tracking-[-0.03em] text-[#121417]">{quiz.name}는 이런 퀴즈예요</h2>
-      <ul className="mt-2 space-y-1.5 text-[14px] leading-6 text-[#3f4754]">
-        {quiz.hubSummary.map((text) => (
-          <li key={text} className="flex gap-2">
-            <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: quiz.theme.accent }} />
-            <span>{text}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-3 text-[14px]">
-        <Link href={quizGuidePath(quiz)} className="font-semibold text-[#0b8ec8] underline-offset-2 hover:underline">
-          단계별 범위와 부모님 도움말 보기 →
-        </Link>
-      </p>
-    </section>
-  );
-}
-
-/** 카드 한 줄에 다 들어가는 첫 문제를 예시로 고른다(앞쪽 문제가 그 단계를 잘 보여 준다). 없으면 가장 짧은 문제. */
-function shortestItem(items: ChoiceItem[]) {
-  // 한글은 영문보다 폭이 넓어 두 칸으로 센다.
-  const width = (text: string) => [...text].reduce((sum, ch) => sum + (/[\u3131-\uD7A3]/.test(ch) ? 2 : 1), 0);
-  const size = (item: ChoiceItem) => width(item.show ?? item.q) + width(item.answer);
-  return items.find((item) => size(item) <= 28) ?? items.reduce((best, item) => (size(item) < size(best) ? item : best));
-}
-
-/** 단계 카드 안의 예시 한 줄: "예) 🍎 → apple" */
-function SampleLine({ item, color }: { item: ChoiceItem; color: string }) {
-  return (
-    <span data-sample-line className="mt-1 block text-[14px] font-bold leading-6 text-[#3f4754]">
-      <span className="mr-1 text-[12px] font-semibold text-[#8b93a1]">예)</span>
-      {item.show ?? item.q} <span style={{ color }}>→ {item.answer}</span>
-    </span>
   );
 }

@@ -1,5 +1,7 @@
 import { CHOICE_QUESTIONS_PER_PLAY, drawChoiceQuestions, itemKey, stableOptions } from "../src/lib/quiz/engine";
-import { CHOICE_QUIZZES, getChoiceQuiz, levelFromSlug, levelPath, levelTitle } from "../src/lib/quiz";
+import { CHOICE_QUIZZES, getChoiceQuiz, levelFromSlug, levelPath, levelTitle, quizGuidePath } from "../src/lib/quiz";
+import { CHOSUNG_GUIDE_PATH } from "../src/lib/chosung-words";
+import sitemap from "../src/app/sitemap";
 import { LEVEL_IDS } from "../src/lib/quiz/types";
 import { getQuiz, QUIZZES } from "../src/lib/tools";
 import { quizLevels } from "../src/lib/quiz-levels";
@@ -34,6 +36,15 @@ eq(
 eq(levelFromSlug("beginner"), "beginner", "slug -> 단계");
 eq(levelFromSlug("grade-1"), undefined, "없는 단계");
 eq(levelPath(getChoiceQuiz("proverb")!, "advanced"), "/quiz/proverb/advanced/", "단계 주소");
+eq(quizGuidePath(getChoiceQuiz("proverb")!), "/quiz/proverb/guide/", "안내 주소");
+eq(CHOSUNG_GUIDE_PATH, "/quiz/chosung/guide/", "초성 안내 주소");
+{
+  const urls = sitemap().map((entry) => entry.url);
+  eq(urls.some((url) => url.endsWith("/quiz/chosung/guide/")), true, "사이트맵에 초성 가이드");
+  for (const quiz of CHOICE_QUIZZES) {
+    eq(urls.some((url) => url.endsWith(quizGuidePath(quiz))), true, `사이트맵에 ${quiz.slug} 가이드`);
+  }
+}
 eq(levelTitle(getChoiceQuiz("proverb")!, "beginner"), "속담 퀴즈 초급 (초등 1~2학년)", "단계 제목");
 eq(levelTitle(getChoiceQuiz("pokemon")!, "beginner"), "포켓몬 퀴즈 초급", "포켓몬 단계 제목에는 학년이 없다");
 eq(getChoiceQuiz("pokemon")!.levels.beginner.emoji, "🔥", "포켓몬 초급 불꽃");
