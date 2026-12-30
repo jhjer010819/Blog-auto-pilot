@@ -19,7 +19,7 @@ export function levelFaqs(quiz: ChoiceQuizDef, level: LevelId): FaqItem[] {
         ? `${meta.label}을 다 맞히면 ${LEVEL_META[next].label}으로 넘어가도 되나요?`
         : `${meta.label}까지 다 풀었다면 무엇을 하면 좋을까요?`,
       answer: next
-        ? `열 문제 중 여덟 개 이상을 맞혔다면 ${LEVEL_META[next].label}(${LEVEL_META[next].grades})에 도전해 볼 만합니다. 절반도 맞히기 어렵다면 ${prev ? `${LEVEL_META[prev].label}으로 돌아가 먼저 풀어 보세요.` : "결과 화면의 풀이를 함께 읽으며 한 번 더 풀어 보세요."}`
+        ? `열 문제 중 여덟 개 이상을 맞혔다면 ${LEVEL_META[next].label}${quiz.hideGradeLabels ? "" : `(${LEVEL_META[next].grades})`}에 도전해 볼 만합니다. 절반도 맞히기 어렵다면 ${prev ? `${LEVEL_META[prev].label}으로 돌아가 먼저 풀어 보세요.` : "결과 화면의 풀이를 함께 읽으며 한 번 더 풀어 보세요."}`
         : "틀린 문제의 풀이를 다시 읽고, 오늘 알게 된 것을 가족에게 퀴즈로 내 보세요. 직접 문제를 내 보면 훨씬 오래 기억에 남습니다. 다른 퀴즈에서 새로운 주제에 도전해 보는 것도 좋습니다.",
     },
   ];

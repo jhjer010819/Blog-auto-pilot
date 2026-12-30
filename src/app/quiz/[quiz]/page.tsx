@@ -78,7 +78,8 @@ export default async function ChoiceQuizHubPage({ params }: Props) {
             <div key={level}>
               <h3 className="text-[16px] font-extrabold tracking-[-0.03em] text-[#121417]">
                 <Link href={levelPath(quiz, level)} style={{ color: quiz.theme.text }}>
-                  {quiz.levels[level].emoji} {LEVEL_META[level].label} ({LEVEL_META[level].grades})
+                  {quiz.levels[level].emoji} {LEVEL_META[level].label}
+                  {quiz.hideGradeLabels ? "" : ` (${LEVEL_META[level].grades})`}
                 </Link>
               </h3>
               <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[15px] leading-7">

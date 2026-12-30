@@ -68,7 +68,9 @@ export function ChoiceLevelNav({ quiz, level }: { quiz: ChoiceQuizDef; level: Le
       <ul className="mt-3 flex flex-wrap gap-2">
         {LEVEL_IDS.map((item) => {
           const current = item === level;
-          const text = `${quiz.levels[item].emoji} ${LEVEL_META[item].label} · ${LEVEL_META[item].grades.replace("초등 ", "")}`;
+          const text = quiz.hideGradeLabels
+            ? `${quiz.levels[item].emoji} ${LEVEL_META[item].label}`
+            : `${quiz.levels[item].emoji} ${LEVEL_META[item].label} · ${LEVEL_META[item].grades.replace("초등 ", "")}`;
           return (
             <li key={item}>
               {current ? (
@@ -190,18 +192,22 @@ export function ChoiceLevelPicker({ quiz, simple = false }: { quiz: ChoiceQuizDe
                 style={{ background: theme.soft, border: `2px solid ${theme.border}` }}
               >
                 <span
-                  className="grid h-16 w-16 shrink-0 place-items-center rounded-[22px] bg-white text-[28px] leading-none"
+                  className={`grid h-16 shrink-0 place-items-center rounded-[22px] bg-white leading-none ${
+                    [...data.emoji].length > 1 ? "w-[76px] px-1 text-[16px] tracking-[-0.12em]" : "w-16 text-[28px]"
+                  }`}
                   style={{ border: `2px solid ${theme.border}`, boxShadow: `0 3px 0 ${theme.border}` }}
                   aria-hidden="true"
                 >
-                  {data.emoji}
+                  <span className="whitespace-nowrap">{data.emoji}</span>
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[18px] font-extrabold tracking-[-0.03em] text-[#121417]">
                     {LEVEL_META[level].label}
-                    <span className="ml-1.5 text-[14px] font-bold" style={{ color: theme.text }}>
-                      {LEVEL_META[level].grades}
-                    </span>
+                    {quiz.hideGradeLabels ? null : (
+                      <span className="ml-1.5 text-[14px] font-bold" style={{ color: theme.text }}>
+                        {LEVEL_META[level].grades}
+                      </span>
+                    )}
                   </span>
                   {simple ? (
                     <SampleLine item={shortestItem(data.items)} color={theme.text} />

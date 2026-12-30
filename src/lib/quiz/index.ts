@@ -45,6 +45,7 @@ export function levelFromSlug(slug: string): LevelId | undefined {
 /** 페이지 제목: "속담 퀴즈 초급 (초등 1~2학년)" — 레이아웃이 " · 마이멜로"를 붙인다. */
 export function levelTitle(quiz: ChoiceQuizDef, level: LevelId) {
   const meta = LEVEL_META[level];
+  if (quiz.hideGradeLabels) return `${quiz.name} ${meta.label}`;
   return `${quiz.name} ${meta.label} (${meta.grades})`;
 }
 

@@ -74,6 +74,8 @@ export type ChoiceQuizDef = {
   masterName: string;
   sources: { title: string; href: string }[];
   levels: Record<LevelId, QuizLevel>;
+  /** true면 초급·중급·고급 옆에 학년 이름을 붙이지 않는다. */
+  hideGradeLabels?: boolean;
 };
 
 /** 정답과 오답 보기를 함께 만드는 짧은 도우미. */
