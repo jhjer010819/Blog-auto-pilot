@@ -245,11 +245,13 @@ export function ChoiceQuiz({
       {phase === "ready" && !quick ? (
         <div className="flex flex-col items-center gap-4 py-2 text-center">
           <span
-            className="grid h-[72px] w-[72px] place-items-center rounded-[24px] bg-white text-[36px] leading-none"
+            className={`grid h-[72px] shrink-0 place-items-center rounded-[24px] bg-white leading-none ${
+              [...levelEmoji].length > 1 ? "min-w-[72px] px-2 text-[20px] tracking-[-0.12em]" : "w-[72px] text-[36px]"
+            }`}
             style={{ border: `2px solid ${theme.border}`, boxShadow: `0 4px 0 ${theme.border}` }}
             aria-hidden="true"
           >
-            {levelEmoji}
+            <span className="whitespace-nowrap">{levelEmoji}</span>
           </span>
           <div>
             <h2 className="text-[22px] font-extrabold tracking-[-0.03em] text-[#121417]">{title}, 열 문제</h2>

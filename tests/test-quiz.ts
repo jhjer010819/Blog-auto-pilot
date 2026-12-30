@@ -35,6 +35,10 @@ eq(levelFromSlug("beginner"), "beginner", "slug -> 단계");
 eq(levelFromSlug("grade-1"), undefined, "없는 단계");
 eq(levelPath(getChoiceQuiz("proverb")!, "advanced"), "/quiz/proverb/advanced/", "단계 주소");
 eq(levelTitle(getChoiceQuiz("proverb")!, "beginner"), "속담 퀴즈 초급 (초등 1~2학년)", "단계 제목");
+eq(levelTitle(getChoiceQuiz("pokemon")!, "beginner"), "포켓몬 퀴즈 초급", "포켓몬 단계 제목에는 학년이 없다");
+eq(getChoiceQuiz("pokemon")!.levels.beginner.emoji, "🔥", "포켓몬 초급 불꽃");
+eq(getChoiceQuiz("pokemon")!.levels.intermediate.emoji, "🔥🔥", "포켓몬 중급 불꽃");
+eq(getChoiceQuiz("pokemon")!.levels.advanced.emoji, "🔥🔥🔥", "포켓몬 고급 불꽃");
 
 const themes = new Set<string>();
 const emojis = new Set<string>();
@@ -63,7 +67,8 @@ for (const quiz of CHOICE_QUIZZES) {
     check(data.description.length >= 40 && data.description.length <= 160, `${label}: 메타 설명 길이 (${data.description.length})`);
 
     // 초급은 보기 세 개, 고급은 네 개. 중급은 퀴즈에 따라 세 개(맞춤법 짝) 또는 네 개이고 한 단계 안에서는 같다.
-    const optionCount = level === "beginner" ? 3 : level === "advanced" ? 4 : data.items[0].wrong.length + 1;
+    // 포켓몬은 초급·중급·고급 모두 보기 네 개다.
+    const optionCount = quiz.slug === "pokemon" ? 4 : level === "beginner" ? 3 : level === "advanced" ? 4 : data.items[0].wrong.length + 1;
     check(optionCount === 3 || optionCount === 4, `${label}: 보기 수 3~4개`);
     const answers = new Set<string>();
     for (const item of data.items) {
@@ -73,7 +78,8 @@ for (const quiz of CHOICE_QUIZZES) {
       check(new Set(item.wrong).size === item.wrong.length, `${name} 오답 보기 중복`);
       check(item.answer.trim().length > 0 && item.explain.trim().length > 0, `${name} 정답과 풀이`);
       check(!/ 아닌 /.test([item.answer, ...item.wrong].join("|")), `${name} 보기에 임시 문구`);
-      check(!answers.has(item.answer), `${label}: 정답 중복 ${item.answer}`);
+      // 포켓몬은 서로 다른 문제가 같은 답을 가질 수 있다. 다른 퀴즈는 단계 안에서 정답이 겹치지 않는다.
+      if (quiz.slug !== "pokemon") check(!answers.has(item.answer), `${label}: 정답 중복 ${item.answer}`);
       answers.add(item.answer);
       const key = itemKey(item);
       check(!keysInQuiz.has(key), `${label}: 문제 중복 (${keysInQuiz.get(key)}와 같음) ${key}`);

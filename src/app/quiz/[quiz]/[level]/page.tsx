@@ -70,7 +70,11 @@ export default async function ChoiceQuizLevelPage({ params }: Props) {
       description={data.tagline}
       path={levelPath(quiz, level)}
       accent={quiz.theme.accent}
-      kicker={`${quiz.emoji} ${quiz.subject} · ${data.emoji} ${meta.grades}`}
+      kicker={
+        quiz.hideGradeLabels
+          ? `${quiz.emoji} ${quiz.subject} · ${data.emoji} ${meta.label}`
+          : `${quiz.emoji} ${quiz.subject} · ${data.emoji} ${meta.grades}`
+      }
       faqs={faqs}
       sources={
         simple
@@ -84,7 +88,7 @@ export default async function ChoiceQuizLevelPage({ params }: Props) {
       section={QUIZ_SECTION}
       parents={[{ name: quiz.name, path: quizHubPath(quiz) }]}
       hideHeader={simple}
-      explanationTitle={`${meta.label}(${meta.grades}) 수준`}
+      explanationTitle={quiz.hideGradeLabels ? `${meta.label} 수준` : `${meta.label}(${meta.grades}) 수준`}
       exampleTitle={`${meta.label} 문제 미리 보기`}
       explanation={
         simple ? undefined : (
@@ -116,7 +120,7 @@ export default async function ChoiceQuizLevelPage({ params }: Props) {
         items={levelPool(data)}
         theme={quiz.theme}
         title={`${quiz.name} ${meta.label}`}
-        levelLabel={`${meta.label} · ${meta.grades}`}
+        levelLabel={quiz.hideGradeLabels ? meta.label : `${meta.label} · ${meta.grades}`}
         levelEmoji={data.emoji}
         masterName={quiz.masterName}
         hubHref={quizHubPath(quiz)}
