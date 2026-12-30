@@ -1,7 +1,7 @@
 import { gradePath, type Grade } from "./chosung-words";
 import { getChoiceQuizByToolId, levelPath } from "./quiz";
 import type { LevelId } from "./quiz/types";
-import { getQuiz, QUIZZES, type Tool } from "./tools";
+import { getQuiz, isQuiz, QUIZZES, type Tool } from "./tools";
 
 /** 결과 화면에서 같은 학년대로 다른 퀴즈를 열 때 쓰는 단계. */
 export type QuizBand = LevelId | Grade;
@@ -10,10 +10,6 @@ const GENERIC_KEYWORDS = new Set(["퀴즈"]);
 
 export const OTHER_QUIZ_LIMIT = 3;
 export const HOME_QUIZ_LIMIT = 6;
-
-function isQuiz(tool: Tool | undefined): tool is Tool {
-  return Boolean(tool && QUIZZES.some((quiz) => quiz.id === tool.id));
-}
 
 function bandLevel(band: QuizBand): LevelId {
   if (band === "beginner" || band === "intermediate" || band === "advanced") return band;
@@ -47,7 +43,7 @@ export function otherQuizzesFor(quizId: string, limit = OTHER_QUIZ_LIMIT): Tool[
   const seen = new Set<string>([quizId]);
 
   const take = (tool: Tool | undefined) => {
-    if (!isQuiz(tool) || seen.has(tool.id) || picked.length >= limit) return;
+    if (!tool || !isQuiz(tool) || seen.has(tool.id) || picked.length >= limit) return;
     seen.add(tool.id);
     picked.push(tool);
   };

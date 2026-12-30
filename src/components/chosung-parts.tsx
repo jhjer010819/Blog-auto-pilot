@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { chosungLetters } from "@/lib/chosung";
-import { GRADE_INFO, GRADE_THEME } from "@/lib/chosung-info";
+import { GRADE_THEME } from "@/lib/chosung-info";
 import { CHOSUNG_HUB_PATH, GRADES, gradePath, WORDS_BY_GRADE, type Grade } from "@/lib/chosung-words";
 
 /** 학년 페이지와 허브에서 보여 주는 대표 낱말. 풀 전체에서 일정 간격으로 고른다. */
@@ -142,7 +142,6 @@ export function GradePicker() {
                   <span className="block text-[18px] font-extrabold tracking-[-0.03em] text-[#121417]">
                     {grade}학년
                   </span>
-                  <span className="mt-0.5 block text-[13px] leading-5 text-[#5c6675]">{GRADE_INFO[grade].tagline}</span>
                   <span className="mt-1.5 block text-[15px] font-extrabold tracking-[0.12em]" style={{ color: theme.text }}>
                     {sampleWords(grade, 3)
                       .map((entry) => chosungLetters(entry.word).join(""))

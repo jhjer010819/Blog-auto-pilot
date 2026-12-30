@@ -80,7 +80,6 @@ export default async function ChoiceQuizHubPage({ params }: Props) {
                 <Link href={levelPath(quiz, level)} style={{ color: quiz.theme.text }}>
                   {quiz.levels[level].emoji} {LEVEL_META[level].label} ({LEVEL_META[level].grades})
                 </Link>
-                <span className="ml-2 text-[13px] font-semibold text-[#6b7280]">{quiz.levels[level].tagline}</span>
               </h3>
               <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[15px] leading-7">
                 {sampleItems(quiz.levels[level].items, 2).map((item) => (

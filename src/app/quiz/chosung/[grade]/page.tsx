@@ -74,7 +74,6 @@ export default async function ChosungQuizGradePage({ params }: Props) {
       toolId={tool.id}
       section={QUIZ_SECTION}
       parents={[{ name: "초성 퀴즈", path: CHOSUNG_HUB_PATH }]}
-      hideDescription
       explanationTitle={`${grade}학년 수준 낱말`}
       exampleTitle={`${grade}학년 문제 미리 보기`}
       explanation={
