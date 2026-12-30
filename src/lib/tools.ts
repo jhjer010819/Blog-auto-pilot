@@ -205,6 +205,19 @@ export const QUIZZES: Tool[] = [
     topicKeywords: ["넌센스", "난센스", "수수께끼", "말장난", "퀴즈"],
     relatedToolIds: ["chosung-quiz", "english-quiz"],
   },
+  {
+    id: "world-quiz",
+    name: "세계 나라·수도 퀴즈",
+    description: "일본의 도쿄부터 호주의 캔버라까지, 국기를 보고 수도를 맞히는 세 단계 퀴즈입니다.",
+    href: "/quiz/world/",
+    live: true,
+    image: "/images/tools/world-quiz-cover.png",
+    thumb: "/images/tools/world-quiz-thumb.png",
+    imageAlt: "세계 나라·수도 퀴즈 일러스트",
+    theme: { accent: "#0369a1", soft: "#f0f9ff", text: "#075985", border: "#bae6fd" },
+    topicKeywords: ["세계", "나라", "수도", "지리", "국기", "퀴즈"],
+    relatedToolIds: ["chosung-quiz", "english-quiz"],
+  },
 ];
 
 /** 홈 목록 순서: 시간표, 닌텐도, 입학, 예방접종, 체험학습. 타로는 /tools/에만 둔다. */

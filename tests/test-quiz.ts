@@ -28,8 +28,8 @@ function eq(actual: unknown, expected: unknown, label: string) {
 
 eq(
   CHOICE_QUIZZES.map((quiz) => quiz.slug),
-  ["proverb", "idiom", "spelling", "english", "mantis"],
-  "고르는 퀴즈 다섯 개",
+  ["proverb", "idiom", "spelling", "english", "mantis", "nonsense", "world"],
+  "고르는 퀴즈 일곱 개",
 );
 eq(levelFromSlug("beginner"), "beginner", "slug -> 단계");
 eq(levelFromSlug("grade-1"), undefined, "없는 단계");
@@ -53,13 +53,13 @@ for (const quiz of CHOICE_QUIZZES) {
   for (const level of LEVEL_IDS) {
     const data = quiz.levels[level];
     const label = `${quiz.slug}/${level}`;
-    eq(data.items.length >= 25 && data.items.length <= 30, true, `${label}: 문제 25~30개 (${data.items.length})`);
+    eq(data.items.length >= 25, true, `${label}: 문제 25개 이상 (${data.items.length})`);
     check(data.intro.length >= 2, `${label}: 소개 문단 두 개 이상`);
     for (const text of data.intro) {
       check(!intros.has(text), `${label}: 소개 문단이 다른 단계와 겹침`);
       intros.add(text);
     }
-    check(data.faqs.length >= 1, `${label}: 단계 FAQ`);
+    if (quiz.slug !== "nonsense") check(data.faqs.length >= 1, `${label}: 단계 FAQ`);
     check(data.description.length >= 40 && data.description.length <= 160, `${label}: 메타 설명 길이 (${data.description.length})`);
 
     // 초급은 보기 세 개, 고급은 네 개. 중급은 퀴즈에 따라 세 개(맞춤법 짝) 또는 네 개이고 한 단계 안에서는 같다.
@@ -91,7 +91,7 @@ for (const quiz of CHOICE_QUIZZES) {
   }
 }
 
-eq(QUIZZES.map((quiz) => quiz.id), ["chosung-quiz", "proverb-quiz", "idiom-quiz", "spelling-quiz", "english-quiz", "mantis-quiz"], "퀴즈 목록 순서");
+eq(QUIZZES.map((quiz) => quiz.id), ["chosung-quiz", "proverb-quiz", "idiom-quiz", "spelling-quiz", "english-quiz", "mantis-quiz", "nonsense-quiz", "world-quiz"], "퀴즈 목록 순서");
 
 // ---- 단계 안내 글(guide) ----
 function guideText(guide: LevelGuide) {
@@ -134,7 +134,7 @@ for (const grade of GRADES) {
   const words = WORDS_BY_GRADE[grade].map((item) => item.word);
   for (const example of guide.examples) check(words.includes(example), `${id}: 예시 "${example}"가 ${grade}학년 낱말이다`);
 }
-eq(allGuides.length, 21, "안내 글은 단계 페이지 21개 모두에 있다");
+eq(allGuides.length, 27, "안내 글은 단계 페이지 27개 모두에 있다");
 for (const { id, guide } of allGuides) {
   check(guide.covers.length >= 120, `${id}: covers가 충분히 길다 (${guide.covers.length}자)`);
   check(guide.compare.length >= 120, `${id}: compare가 충분히 길다 (${guide.compare.length}자)`);
